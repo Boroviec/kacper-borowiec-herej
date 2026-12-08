@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { BOARDS, INITIAL_CENTER, ROOM, boardCamera, clampCamera, isDrag, roomCamera, roomCenter } from './camera'
 import type { Board, Camera, Viewport } from './camera'
@@ -218,7 +218,15 @@ export function App() {
       >
         <div
           className={`scene ${dragging ? 'scene-dragging' : ''}`}
-          style={{ width: ROOM.width, height: ROOM.height, transform: `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.scale})` }}
+          style={{
+            width: ROOM.width,
+            height: ROOM.height,
+            '--camera-x': `${camera.x}px`,
+            '--camera-y': `${camera.y}px`,
+            '--camera-zoom-x': `${camera.x / camera.scale}px`,
+            '--camera-zoom-y': `${camera.y / camera.scale}px`,
+            '--camera-scale': camera.scale,
+          } as CSSProperties}
         >
           <RoomArt />
           {(Object.keys(BOARDS) as Board[]).map((board) => {
@@ -313,7 +321,11 @@ export function App() {
                       {projects[item].logo
                         ? <img className={`project-note-logo${item === 'zone' ? ' project-note-logo-zone' : ''}`} src={projects[item].logo} alt="" />
                         : <span className="project-note-mark">{projects[item].name}</span>}
-                      <span className="project-note-subtitle">{projects[item].subtitle}</span>
+                      <span className="project-note-subtitle">
+                        {projects[item].subtitle.split('/').map((part, index) => (
+                          <Fragment key={index}>{index > 0 && <>/<wbr /></>}{part}</Fragment>
+                        ))}
+                      </span>
                     </button>
                   ))}
                 </div>

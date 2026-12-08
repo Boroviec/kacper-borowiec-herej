@@ -134,6 +134,20 @@ describe('room interaction', () => {
       '7NTime reporting & self-invoicing',
     ])
     expect(container.querySelector('.project-note')?.getAttribute('aria-label')).toBe('Falck: Uber for Ambulance')
+    const myDarize = container.querySelectorAll<HTMLButtonElement>('.project-note')[1]
+    expect(myDarize.querySelector('.project-note-subtitle')?.textContent).toBe('Consultant attraction/retention platform')
+    expect(myDarize.querySelector('.project-note-subtitle wbr')).not.toBeNull()
+  })
+
+  it('keeps layout zoom and the fallback camera at the same position', () => {
+    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    const scene = container.querySelector<HTMLElement>('.scene')!
+    const scale = Number(scene.style.getPropertyValue('--camera-scale'))
+    for (const axis of ['x', 'y']) {
+      const position = parseFloat(scene.style.getPropertyValue(`--camera-${axis}`))
+      const zoomPosition = parseFloat(scene.style.getPropertyValue(`--camera-zoom-${axis}`))
+      expect(zoomPosition * scale).toBeCloseTo(position)
+    }
   })
 
   it('keeps board labels simple and uses the logo to return to the room', () => {
@@ -170,7 +184,7 @@ describe('room interaction', () => {
     const stage = container.querySelector<HTMLElement>('.stage')!
     const next = container.querySelector<HTMLButtonElement>('.board-testimonials')!
     const scene = container.querySelector<HTMLElement>('.scene')!
-    const originalTransform = scene.style.transform
+    const originalX = scene.style.getPropertyValue('--camera-x')
     const savedCenter = window.history.state.roomCenter
     stage.setPointerCapture = () => {}
     act(() => {
@@ -180,7 +194,7 @@ describe('room interaction', () => {
       next.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
     })
     expect(window.location.pathname).toBe('/projects')
-    expect(scene.style.transform).not.toBe(originalTransform)
+    expect(scene.style.getPropertyValue('--camera-x')).not.toBe(originalX)
     expect(window.history.state.roomCenter).toBe(savedCenter)
   })
 
@@ -348,7 +362,9 @@ describe('room interaction', () => {
     expect(stacks[1].querySelector('.testimonial-note-under')?.textContent).toContain('Third test quote')
     expect(stacks[0].querySelector('.testimonial-note-under')?.getAttribute('aria-hidden')).toBe('true')
     expect(stacks[0].querySelector('.testimonial-note-under button, .testimonial-note-under a')).toBeNull()
-    expect(stacks[0].querySelector('.testimonial-peel')?.textContent).toBe('')
+    expect(container.querySelector('.testimonial-hint')?.textContent).toContain('Next for more')
+    expect(stacks[0].querySelector('.testimonial-peel')?.textContent).toBe('Next →')
+    expect(stacks[0].querySelector('.testimonial-peel')?.getAttribute('aria-label')).toBe('Next recommendation after Test A')
     const finish = (element: HTMLElement) => {
       const event = new Event('animationend', { bubbles: true })
       Object.defineProperty(event, 'animationName', { value: 'testimonial-peel' })
