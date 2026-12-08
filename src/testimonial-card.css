@@ -22,8 +22,9 @@
 .testimonial-card-mini .testimonial-body { gap: 1px; }
 .testimonial-card-mini .testimonial-opening { height: .3em; font-size: max(7px, calc(18 * var(--screen-pixel))); }
 .testimonial-card-mini .testimonial-quote { flex: 1; min-height: 0; overflow: hidden; font-size: max(4.5px, calc(14 * var(--screen-pixel))); line-height: 1.25; }
-.testimonial-card-mini .testimonial-quote, .testimonial-quote-button { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.testimonial-quote-button { min-width: calc(44 * var(--screen-pixel)); min-height: calc(44 * var(--screen-pixel)); overflow: hidden; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.testimonial-card-mini .testimonial-quote, .testimonial-quote-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.testimonial-quote-button { display: block; min-width: calc(44 * var(--screen-pixel)); min-height: calc(44 * var(--screen-pixel)); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.testimonial-quote-preview { overflow: hidden; }
 .testimonial-quote-button:hover { text-decoration: underline; }
 .testimonial-card-mini .testimonial-attribution { flex: none; gap: 2px; min-height: calc(44 * var(--screen-pixel)); padding-top: 2px; border-top-width: .5px; }
 .testimonial-card-mini .testimonial-avatar { width: 12px; height: 12px; font-size: 4px; }

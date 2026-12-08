@@ -539,6 +539,17 @@ describe('room interaction', () => {
     expect(document.activeElement).toBe(read)
   })
 
+  it('keeps the complete highlighted quote inside the preview read target', () => {
+    const item = testimonials.find((testimonial) => testimonial.highlight)!
+    act(() => root.render(<TestimonialBoard items={[item]} />))
+    const button = container.querySelector<HTMLButtonElement>('.testimonial-quote-button')!
+    const preview = button.querySelector('.testimonial-quote-preview')!
+    expect(preview.textContent).toBe(item.quote)
+    expect(preview.querySelector('em')?.textContent).toBe(item.highlight)
+    act(() => button.click())
+    expect(document.querySelector('.testimonial-dialog blockquote')?.textContent).toBe(item.quote)
+  })
+
   it('finishes a peel if the animation completion event is missed', () => {
     vi.useFakeTimers()
     act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 3)} />))

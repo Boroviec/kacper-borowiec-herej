@@ -14,7 +14,7 @@ export function TestimonialCard({ testimonial, mini = false, decorative = false,
       <div className="testimonial-body">
         <span className="testimonial-opening" aria-hidden="true">“</span>
         <blockquote className="testimonial-quote">{onRead
-          ? <button className="testimonial-quote-button" type="button" onClick={onRead} aria-label={`Read full recommendation from ${name}: ${quote}`}>{highlighted ? <>{quote.slice(0, -highlighted.length)}<em>{highlighted}</em></> : quote}</button>
+          ? <button className="testimonial-quote-button" type="button" onClick={onRead} aria-label={`Read full recommendation from ${name}: ${quote}`}><span className="testimonial-quote-preview">{highlighted ? <>{quote.slice(0, -highlighted.length)}<em>{highlighted}</em></> : quote}</span></button>
           : highlighted ? <>{quote.slice(0, -highlighted.length)}<em>{highlighted}</em></> : quote}</blockquote>
         <figcaption className="testimonial-attribution">
           <span className="testimonial-avatar">
