@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #e7e3db; color: #242522; font: 15px/1.5 Arial, sans-serif; }
+button, input, select, textarea { font: inherit; }
+button, input, select, textarea { border: 1px solid #85867f; border-radius: 3px; }
+button { cursor: pointer; padding: 9px 14px; background: #f4f2eb; color: #242522; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+:focus-visible { outline: 3px solid #242522; outline-offset: 3px; }
+.editor { max-width: 1600px; margin: auto; padding: 32px; }
+.editor h1 { margin: 0; font-size: 24px; }
+.editor header p { margin: 5px 0 24px; }
+.editor-layout { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.editor-controls { display: grid; gap: 12px; }
+.editor-controls label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.editor-controls input:not([type="color"]), .editor-controls select, .editor-controls textarea { width: 100%; padding: 8px; background: #fff; color: #242522; }
+.editor-controls textarea { min-height: 100px; resize: vertical; }
+.editor-controls fieldset { margin: 0; border: 1px solid #aaa9a1; }
+.editor-controls legend { font-weight: 700; font-size: 13px; }
+.editor-colours { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.editor-swatch { width: 44px; height: 44px; padding: 0; }
+.editor-swatch[aria-pressed="true"] { outline: 2px solid #242522; outline-offset: 2px; }
+.editor-colours label { display: flex; align-items: center; }
+.editor-colours input { width: 44px; height: 44px; padding: 2px; }
+.editor-error { margin: 0; color: #832121; }
+.editor-preview p { margin: 0 0 8px; font-size: 13px; }
+.editor-viewport { position: relative; width: 100%; }
+.editor-preview-scale { position: absolute; top: 0; left: 0; width: 1200px; height: 675px; transform-origin: top left; }
+.export-frame { display: flex; align-items: center; justify-content: center; width: 1200px; height: 675px; }
+.export-sheet { position: relative; width: 900px; height: 535px; }
+.export-sheet::before, .export-sheet::after { content: ''; position: absolute; inset: 0; background: #b7b6ae; }
+.export-sheet::before { transform: translate(16px, 16px); background: #888980; }
+.export-sheet::after { transform: translate(8px, 8px); }
+.export-sheet .testimonial-card { position: relative; z-index: 1; width: 100%; height: 100%; padding: 44px 55px; --testimonial-accent: inherit; }
+.export-sheet .testimonial-attribution { margin-top: auto; }
+@media (max-width: 760px) {
+  .editor { padding: 16px; }
+  .editor-layout { display: flex; flex-direction: column-reverse; gap: 24px; }
+  .editor-controls, .editor-preview { width: 100%; }
+}

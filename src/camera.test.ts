@@ -1,0 +1,96 @@
+import { describe, expect, it } from 'vitest'
+import { BOARDS, DRAG_THRESHOLD, ROOM, boardCamera, clampCamera, isDrag, roomCamera, roomCenter } from './camera'
+import { pathForBoard, pathForHome, pathForProject, routeFromPath, storedCenter } from './navigation'
+
+describe('camera', () => {
+  it('keeps the room within the viewport while panning and after resizing', () => {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+      const initial = roomCamera(viewport)
+      for (const x of [-10000, 10000]) {
+        const camera = clampCamera({ ...initial, x }, viewport)
+        expect(camera.x).toBeLessThanOrEqual(0)
+        expect(camera.x + ROOM.width * camera.scale).toBeGreaterThanOrEqual(viewport.width)
+        expect(camera.y).toBeLessThanOrEqual(0)
+        expect(camera.y + ROOM.height * camera.scale).toBeGreaterThanOrEqual(viewport.height)
+        const restored = roomCamera({ width: 320, height: 700 }, roomCenter(camera, viewport))
+        expect(restored.x + ROOM.width * restored.scale).toBeGreaterThanOrEqual(320)
+      }
+    }
+  })
+
+  it('frames each board within the viewport', () => {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+      for (const board of Object.keys(BOARDS) as (keyof typeof BOARDS)[]) {
+        const camera = boardCamera(viewport, board)
+        const target = BOARDS[board]
+        expect(camera.x + target.x * camera.scale).toBeGreaterThanOrEqual(0)
+        expect(camera.x + (target.x + target.width) * camera.scale).toBeLessThanOrEqual(viewport.width)
+        expect(camera.y + target.y * camera.scale).toBeGreaterThanOrEqual(0)
+        expect(camera.y + (target.y + target.height) * camera.scale).toBeLessThanOrEqual(viewport.height)
+      }
+    }
+  })
+
+  it('keeps board labels vertically visible in a short, wide room viewport', () => {
+    const viewport = { width: 700, height: 135 }
+    const camera = roomCamera(viewport)
+    const board = BOARDS.projects
+    expect(camera.y + board.y * camera.scale).toBeGreaterThanOrEqual(0)
+    expect(camera.y + (board.y + board.height) * camera.scale).toBeLessThanOrEqual(viewport.height)
+  })
+
+  it('initially frames all three illustrated boards on a portrait viewport', () => {
+    for (const viewport of [{ width: 320, height: 600 }, { width: 390, height: 604 }]) {
+      const camera = roomCamera(viewport)
+      expect(camera.x + BOARDS.projects.x * camera.scale).toBeGreaterThanOrEqual(0)
+      expect(camera.x + (BOARDS.cv.x + BOARDS.cv.width) * camera.scale).toBeLessThanOrEqual(viewport.width)
+    }
+  })
+
+  it('keeps focused-board panning within room boundaries on mobile', () => {
+    const viewport = { width: 390, height: 604 }
+    for (const board of ['projects', 'testimonials', 'cv'] as const) {
+      const camera = boardCamera(viewport, board)
+      for (const x of [-10000, 10000]) {
+        const panned = clampCamera({ ...camera, x }, viewport)
+        expect(panned.x).toBeLessThanOrEqual(0)
+        expect(panned.x + ROOM.width * panned.scale).toBeGreaterThanOrEqual(viewport.width)
+      }
+    }
+  })
+
+  it('distinguishes a tap from a drag', () => {
+    expect(isDrag(0, 0, DRAG_THRESHOLD, 0)).toBe(false)
+    expect(isDrag(0, 0, DRAG_THRESHOLD + 1, 0)).toBe(true)
+    expect(isDrag(0, 0, 6, 6)).toBe(true)
+  })
+})
+
+describe('navigation', () => {
+  it('maps supported board paths and rejects unknown paths', () => {
+    expect(routeFromPath('/')).toBe('room')
+    for (const board of Object.keys(BOARDS) as (keyof typeof BOARDS)[]) {
+      expect(routeFromPath(pathForBoard(board))).toBe(board)
+    }
+    for (const project of ['falk', 'mydarize', 'rossmann', 'zone', 'time-reporting'] as const) {
+      expect(routeFromPath(pathForProject(project))).toBe(project)
+    }
+    expect(routeFromPath('/unknown')).toBe('not-found')
+  })
+
+  it('uses only finite stored camera positions', () => {
+    expect(storedCenter({ roomCenter: 900 })).toBe(900)
+    expect(storedCenter({ roomCenter: Infinity })).toBeUndefined()
+    expect(storedCenter(null)).toBeUndefined()
+  })
+
+  it('handles GitHub Pages base paths and direct links with trailing slashes', () => {
+    const base = '/kacper-borowiec-herej/'
+    expect(pathForHome(base)).toBe(base)
+    expect(pathForBoard('projects', base)).toBe('/kacper-borowiec-herej/projects')
+    expect(pathForProject('mydarize', base)).toBe('/kacper-borowiec-herej/projects/mydarize')
+    expect(routeFromPath(base, base)).toBe('room')
+    expect(routeFromPath('/kacper-borowiec-herej/projects/mydarize/', base)).toBe('mydarize')
+    expect(routeFromPath('/kacper-borowiec-herej-other/projects', base)).toBe('not-found')
+  })
+})
