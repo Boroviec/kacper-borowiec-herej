@@ -18,7 +18,7 @@
 .testimonial-link:hover { background: #deddd5; }
 .testimonial-link:focus-visible { outline: 3px solid #242522; outline-offset: 3px; }
 .linkedin-mark { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; border-radius: .12em; background: #292a27; color: #f4f2eb; font: 700 .8em/1 Arial, sans-serif; letter-spacing: -.08em; }
-.testimonial-card-mini { width: 100%; }
+.testimonial-card-mini { width: 100%; background: var(--board-note-paper, #f7f7f5); }
 .testimonial-card-mini .testimonial-body { gap: 2px; height: auto; }
 .testimonial-card-mini .testimonial-opening { height: .45em; font-size: max(7px, calc(22 * var(--screen-pixel))); }
 .testimonial-card-mini .testimonial-quote { flex: none; font-size: max(5.5px, calc(19 * var(--screen-pixel))); line-height: 1.3; }
