@@ -139,15 +139,36 @@ describe('room interaction', () => {
     expect(myDarize.querySelector('.project-note-subtitle wbr')).not.toBeNull()
   })
 
-  it('keeps layout zoom and the fallback camera at the same position', () => {
+  it('keeps camera translation independent from scene zoom', () => {
     act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
     const scene = container.querySelector<HTMLElement>('.scene')!
-    const scale = Number(scene.style.getPropertyValue('--camera-scale'))
+    const camera = scene.parentElement!
+    expect(camera.classList.contains('camera')).toBe(true)
     for (const axis of ['x', 'y']) {
-      const position = parseFloat(scene.style.getPropertyValue(`--camera-${axis}`))
-      const zoomPosition = parseFloat(scene.style.getPropertyValue(`--camera-zoom-${axis}`))
-      expect(zoomPosition * scale).toBeCloseTo(position)
+      expect(camera.style.getPropertyValue(`--camera-${axis}`)).toBe(scene.style.getPropertyValue(`--camera-${axis}`))
     }
+  })
+
+  it('does not close the board while its camera is moving', () => {
+    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    const scene = container.querySelector<HTMLElement>('.scene')!
+    const camera = scene.parentElement!
+    const transition = (type: string, target: HTMLElement, property: string) => {
+      const event = new Event(type, { bubbles: true })
+      Object.defineProperty(event, 'propertyName', { value: property })
+      act(() => target.dispatchEvent(event))
+    }
+    transition('transitionrun', camera, 'transform')
+    transition('transitionrun', scene, 'zoom')
+    expect(camera.classList.contains('camera-moving')).toBe(true)
+    act(() => scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+    expect(window.location.pathname).toBe('/projects')
+    transition('transitionend', camera, 'transform')
+    expect(camera.classList.contains('camera-moving')).toBe(true)
+    transition('transitioncancel', scene, 'zoom')
+    expect(camera.classList.contains('camera-moving')).toBe(false)
+    act(() => scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+    expect(window.location.pathname).toBe('/')
   })
 
   it('keeps board labels simple and uses the logo to return to the room', () => {
@@ -452,13 +473,15 @@ describe('room interaction', () => {
     expect(container.querySelector('.testimonial-list')?.getAttribute('tabindex')).toBe('0')
   })
 
-  it('uses the stationary testimonial camera while keeping other board transitions', () => {
+  it('uses the same camera for testimonial and project transitions', () => {
     const scene = container.querySelector<HTMLElement>('.scene')!
-    expect(scene.classList.contains('scene-testimonials')).toBe(false)
+    const camera = scene.parentElement!
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    expect(scene.classList.contains('scene-testimonials')).toBe(true)
+    expect(scene.parentElement).toBe(camera)
+    expect(scene.classList.contains('scene-testimonials')).toBe(false)
     act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
     expect(scene.classList.contains('scene-testimonials')).toBe(false)
+    expect(scene.parentElement).toBe(camera)
   })
 
   it('preserves long unbroken and highlighted quotes inline', () => {

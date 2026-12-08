@@ -19,6 +19,7 @@ const boardContent: Record<Board, { label: string }> = {
 
 export function App() {
   const stage = useRef<HTMLElement>(null)
+  const cameraElement = useRef<HTMLDivElement>(null)
   const boardRefs = useRef<Partial<Record<Board, HTMLButtonElement | null>>>({})
   const projectRefs = useRef<Partial<Record<Project, HTMLButtonElement | null>>>({})
   const boardHeadingRef = useRef<HTMLHeadingElement>(null)
@@ -26,6 +27,7 @@ export function App() {
   const drag = useRef<{ id: number; x: number; y: number; camera: Camera; moved: boolean } | null>(null)
   const suppressClick = useRef(false)
   const restoringFocus = useRef(false)
+  const cameraTransitions = useRef(new Set<EventTarget>())
   const [viewport, setViewport] = useState<Viewport>({ width: window.innerWidth, height: window.innerHeight })
   const [route, setRoute] = useState(() => routeFromPath(window.location.pathname))
   const routeRef = useRef(route)
@@ -33,6 +35,7 @@ export function App() {
   const [center, setCenter] = useState(() => storedCenter(history.state) ?? INITIAL_CENTER)
   const [boardOffset, setBoardOffset] = useState(0)
   const [dragging, setDragging] = useState(false)
+  const [cameraMoving, setCameraMoving] = useState(false)
   const lastBoard = useRef<Board | null>(null)
   const boardScales = useRef<Partial<Record<Board, number>>>({})
   const activeBoard = boardFromRoute(route)
@@ -68,6 +71,29 @@ export function App() {
     })
     observer.observe(element)
     return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const element = cameraElement.current
+    if (!element) return
+    const handleTransition = (event: TransitionEvent) => {
+      const target = event.target
+      if (!(target instanceof HTMLElement) ||
+        (target !== element && !target.classList.contains('scene')) ||
+        (event.propertyName !== 'transform' && event.propertyName !== 'zoom')) return
+      if (event.type === 'transitionrun') cameraTransitions.current.add(target)
+      else cameraTransitions.current.delete(target)
+      setCameraMoving(cameraTransitions.current.size > 0)
+    }
+    element.addEventListener('transitionrun', handleTransition)
+    element.addEventListener('transitionend', handleTransition)
+    element.addEventListener('transitioncancel', handleTransition)
+    return () => {
+      element.removeEventListener('transitionrun', handleTransition)
+      element.removeEventListener('transitionend', handleTransition)
+      element.removeEventListener('transitioncancel', handleTransition)
+      cameraTransitions.current.clear()
+    }
   }, [])
 
   useEffect(() => {
@@ -182,7 +208,7 @@ export function App() {
   }
 
   const onRoomClick = (event: React.MouseEvent<HTMLElement>) => {
-    if (!activeBoard || project) return
+    if (!activeBoard || project || cameraMoving) return
     const target = event.target as HTMLElement
     if (target.closest('.board, .board-detail, .header')) return
     if (suppressClick.current && event.detail !== 0) {
@@ -217,14 +243,17 @@ export function App() {
         onPointerCancel={onPointerEnd}
       >
         <div
-          className={`scene${dragging ? ' scene-dragging' : ''}${activeBoard === 'testimonials' ? ' scene-testimonials' : ''}`}
+          className={`camera${dragging ? ' camera-dragging' : ''}${cameraMoving ? ' camera-moving' : ''}`}
+          ref={cameraElement}
+          style={{ '--camera-x': `${camera.x}px`, '--camera-y': `${camera.y}px` } as CSSProperties}
+        >
+        <div
+          className={`scene${dragging ? ' scene-dragging' : ''}`}
           style={{
             width: ROOM.width,
             height: ROOM.height,
             '--camera-x': `${camera.x}px`,
             '--camera-y': `${camera.y}px`,
-            '--camera-zoom-x': `${camera.x / camera.scale}px`,
-            '--camera-zoom-y': `${camera.y / camera.scale}px`,
             '--camera-scale': camera.scale,
           } as CSSProperties}
         >
@@ -334,6 +363,7 @@ export function App() {
               {board === 'cv' && <CvPreview />}
             </section>
           ))}
+        </div>
         </div>
       </section>
 
