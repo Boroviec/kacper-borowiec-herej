@@ -38,8 +38,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .board-name, .board-preview { transition: opacity 180ms ease 220ms; }
 .board-hidden .board-name, .board-hidden .board-preview { opacity: 0; transition-delay: 0ms; }
 .board-preview { flex: 1; min-height: 0; width: 100%; pointer-events: none; }
-.board-preview-projects { display: grid; grid-template-columns: repeat(2, 40%); justify-content: center; align-content: center; gap: 4px; }
-.preview-project-note { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; aspect-ratio: 1; padding: 3px; overflow-wrap: anywhere; color: #242522; font: 4px/1.2 Arial, sans-serif; background: var(--board-note-paper); border: .5px solid #92928d; box-shadow: 1px 2px 3px #0003; }
+.board-preview-projects { display: grid; grid-template-columns: repeat(2, 40%); justify-content: center; align-content: center; gap: 4px; padding: 2px 3px; }
+.preview-project-note { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; aspect-ratio: 1; padding: 3px; overflow-wrap: anywhere; color: #242522; font: 4px/1.2 Arial, sans-serif; }
 .preview-project-logo { display: block; width: 90%; height: 7px; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(0); opacity: .8; }
 .preview-project-logo-zone { height: 11px; filter: grayscale(1); }
 .preview-project-mark { font: 700 5px/1 Arial, sans-serif; letter-spacing: -.02em; }
@@ -75,10 +75,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .board-detail-header { position: relative; flex-shrink: 0; padding-bottom: 5px; }
 .board-detail-header h1 { margin: 0; font: 400 14px/1 Georgia, serif; letter-spacing: -.04em; }
 
-.project-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 40%)); justify-content: center; align-content: safe center; gap: 4px; flex: 1; min-height: 0; overflow-y: auto; }
-.project-note { width: 100%; aspect-ratio: 1; min-height: max(0px, calc(50 * var(--screen-pixel))); display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 3px; text-align: left; padding: 4px 5px; color: #242522; background: var(--board-note-paper); border: .5px solid #92928d; box-shadow: 1px 2px 3px #0003; cursor: pointer; transition: transform 180ms ease, background 180ms ease; }
-.project-note:hover { background: #e7e7e3; }
-.board-detail .project-note:focus-visible { outline: max(.5px, calc(2 * var(--screen-pixel))) solid #242522; outline-offset: calc(-1 * max(.5px, calc(2 * var(--screen-pixel)))); box-shadow: 1px 2px 3px #0003; }
+.project-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 40%)); justify-content: center; align-content: safe center; gap: 4px; flex: 1; min-height: 0; padding: 2px 3px; overflow-y: auto; }
+.project-note { width: 100%; aspect-ratio: 1; min-height: max(0px, calc(50 * var(--screen-pixel))); display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 3px; text-align: left; padding: 4px 5px; color: #242522; cursor: pointer; transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.preview-project-note, .project-note { --note-rotation: -.8deg; border: 0; border-radius: .2px .2px .8px .2px; background: var(--board-note-paper) linear-gradient(180deg, #7777770d, transparent 22%); box-shadow: 0 .4px .7px #0002, .5px 1.5px 2px #0003; transform: rotate(var(--note-rotation)); }
+.preview-project-note:nth-child(even), .project-note:nth-child(even) { --note-rotation: 1deg; }
+.preview-project-note:nth-child(3), .project-note:nth-child(3) { --note-rotation: 1.2deg; }
+.project-note:hover { background-color: #efefed; box-shadow: 0 .5px 1px #0002, .7px 2px 3px #0004; transform: translateY(-.5px) rotate(var(--note-rotation)); }
+.board-detail .project-note:focus-visible { outline: max(.5px, calc(2 * var(--screen-pixel))) solid #242522; outline-offset: calc(-1 * max(.5px, calc(2 * var(--screen-pixel)))); }
 .project-note-logo { display: block; width: 90%; height: 11px; flex: none; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(0); opacity: .85; }
 .project-note-logo-zone { height: 16px; filter: grayscale(1); }
 .project-note-mark { font: 700 8px/1 Arial, sans-serif; letter-spacing: -.02em; }
