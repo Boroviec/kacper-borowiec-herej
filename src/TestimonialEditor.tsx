@@ -129,8 +129,7 @@ export function TestimonialEditor() {
     setExporting(true)
     setError('')
     try {
-      await document.fonts.load('36px "Instrument Serif"')
-      await document.fonts.load('italic 36px "Instrument Serif"')
+      await document.fonts.load('36px "Patrick Hand"')
       await document.fonts.ready
       await Promise.all(Array.from(frame.current.querySelectorAll('img')).map((image) => image.decode()))
       const { toPng } = await import('html-to-image')
