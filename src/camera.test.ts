@@ -50,12 +50,29 @@ describe('camera', () => {
     expect(camera.y + (board.y + board.height) * camera.scale).toBeLessThanOrEqual(viewport.height)
   })
 
+  it('frames the room lower to reveal more of the floor', () => {
+    const viewport = { width: 1440, height: 900 }
+    const camera = roomCamera(viewport)
+    const boardCenter = BOARDS.projects.y + BOARDS.projects.height / 2
+    expect(camera.y + boardCenter * camera.scale).toBeLessThan(viewport.height / 2)
+    expect(camera.y + ROOM.height * camera.scale - viewport.height).toBeLessThan(10)
+  })
+
   it('initially frames all three illustrated boards on a portrait viewport', () => {
-    for (const viewport of [{ width: 320, height: 600 }, { width: 390, height: 604 }, { width: 390, height: 844 }]) {
+    for (const viewport of [{ width: 320, height: 600 }, { width: 390, height: 604 }]) {
       const camera = roomCamera(viewport)
       expect(camera.x + BOARDS.projects.x * camera.scale).toBeGreaterThanOrEqual(-1)
       expect(camera.x + (BOARDS.cv.x + BOARDS.cv.width) * camera.scale).toBeLessThanOrEqual(viewport.width + 1)
     }
+  })
+
+  it('centers the boards on a tall viewport where the room fills the height', () => {
+    const viewport = { width: 390, height: 844 }
+    const camera = roomCamera(viewport)
+    const left = camera.x + BOARDS.projects.x * camera.scale
+    const right = camera.x + (BOARDS.cv.x + BOARDS.cv.width) * camera.scale
+    expect(Math.abs(left - (viewport.width - right))).toBeLessThan(1)
+    expect(left).toBeGreaterThan(-8)
   })
 
   it('keeps focused-board panning within room boundaries on mobile', () => {
