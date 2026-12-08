@@ -73,7 +73,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 
 .project-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 40%)); justify-content: center; align-content: safe center; gap: 4px; flex: 1; min-height: 0; overflow-y: auto; }
 .project-note { width: 100%; aspect-ratio: 1; min-height: max(0px, calc(50 * var(--screen-pixel))); display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 3px; text-align: left; padding: 4px 5px; color: #f5f4ed; background: linear-gradient(160deg, #363735, #282927); border: .5px solid #62635d; box-shadow: 2px 3px 4px #0007; cursor: pointer; transition: transform 180ms ease, background 180ms ease; }
-.project-note:hover { transform: translateY(-1px); background: #41423f; }
+.project-note:hover { background: #41423f; }
+.board-detail .project-note:focus-visible { outline: max(.5px, calc(2 * var(--screen-pixel))) solid #fff; outline-offset: calc(-1 * max(.5px, calc(2 * var(--screen-pixel)))); box-shadow: 2px 3px 4px #0007; }
 .project-note-logo { display: block; width: 90%; height: 11px; flex: none; object-fit: contain; object-position: left center; opacity: .85; }
 .project-note-logo-zone { height: 16px; }
 .project-note-mark { font: 700 8px/1 Arial, sans-serif; letter-spacing: -.02em; }

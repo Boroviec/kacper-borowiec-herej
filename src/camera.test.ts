@@ -3,8 +3,19 @@ import { BOARDS, DRAG_THRESHOLD, ROOM, boardCamera, clampCamera, isDrag, roomCam
 import { pathForBoard, pathForHome, pathForProject, routeFromPath, storedCenter } from './navigation'
 
 describe('camera', () => {
+  const viewports = [
+    { width: 375, height: 667 },
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1024, height: 768 },
+    { width: 1440, height: 900 },
+    { width: 1920, height: 1080 },
+    { width: 2440, height: 1440 },
+    { width: 844, height: 375 },
+  ]
+
   it('keeps the room within the viewport while panning and after resizing', () => {
-    for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    for (const viewport of viewports) {
       const initial = roomCamera(viewport)
       for (const x of [-10000, 10000]) {
         const camera = clampCamera({ ...initial, x }, viewport)
@@ -19,7 +30,7 @@ describe('camera', () => {
   })
 
   it('frames each board within the viewport', () => {
-    for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    for (const viewport of viewports) {
       for (const board of Object.keys(BOARDS) as (keyof typeof BOARDS)[]) {
         const camera = boardCamera(viewport, board)
         const target = BOARDS[board]

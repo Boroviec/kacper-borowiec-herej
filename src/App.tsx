@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { BOARDS, INITIAL_CENTER, ROOM, boardCamera, clampCamera, isDrag, roomCamera, roomCenter } from './camera'
 import type { Board, Camera, Viewport } from './camera'
@@ -321,7 +321,11 @@ export function App() {
                       {projects[item].logo
                         ? <img className={`project-note-logo${item === 'zone' ? ' project-note-logo-zone' : ''}`} src={projects[item].logo} alt="" />
                         : <span className="project-note-mark">{projects[item].name}</span>}
-                      <span className="project-note-subtitle">{projects[item].subtitle}</span>
+                      <span className="project-note-subtitle">
+                        {projects[item].subtitle.split('/').map((part, index) => (
+                          <Fragment key={index}>{index > 0 && <>/<wbr /></>}{part}</Fragment>
+                        ))}
+                      </span>
                     </button>
                   ))}
                 </div>

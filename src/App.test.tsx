@@ -134,6 +134,9 @@ describe('room interaction', () => {
       '7NTime reporting & self-invoicing',
     ])
     expect(container.querySelector('.project-note')?.getAttribute('aria-label')).toBe('Falck: Uber for Ambulance')
+    const myDarize = container.querySelectorAll<HTMLButtonElement>('.project-note')[1]
+    expect(myDarize.querySelector('.project-note-subtitle')?.textContent).toBe('Consultant attraction/retention platform')
+    expect(myDarize.querySelector('.project-note-subtitle wbr')).not.toBeNull()
   })
 
   it('keeps layout zoom and the fallback camera at the same position', () => {
