@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Testimonial } from './content'
 import { TestimonialCard } from './TestimonialCard'
 import peelSound from './assets/sticky-note-peel.wav'
@@ -22,6 +22,7 @@ export function TestimonialBoard({ items, scale = 1 }: { items: Testimonial[]; s
     peeling: items.slice(0, 2).map(() => null),
   }))
   const deckRef = useRef(deck)
+  const [announcement, setAnnouncement] = useState('')
   const updateDeck = (next: Deck) => {
     deckRef.current = next
     setDeck(next)
@@ -40,6 +41,7 @@ export function TestimonialBoard({ items, scale = 1 }: { items: Testimonial[]; s
       peeling: current.peeling.map((value, index) => index === slot ? replacement : value),
     })
     playPeelSound()
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) finishPeel(slot)
   }
 
   const finishPeel = (slot: number) => {
@@ -59,6 +61,7 @@ export function TestimonialBoard({ items, scale = 1 }: { items: Testimonial[]; s
       remaining,
       peeling,
     })
+    setAnnouncement(`Recommendation from ${items[visible[slot]].name}`)
   }
 
   if (items.length === 0) {
@@ -67,6 +70,7 @@ export function TestimonialBoard({ items, scale = 1 }: { items: Testimonial[]; s
 
   return (
     <div className="testimonial-list" role="region" aria-label="Testimonials" tabIndex={0}>
+      <span className="testimonial-announcement" role="status" aria-live="polite">{announcement}</span>
       {deck.visible.map((item, slot) => {
         const next = items.length === 2
           ? deck.peeling.some((value) => value !== null) ? null : deck.visible[1 - slot]
@@ -96,11 +100,16 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
   const pointer = useRef<{ id: number; x: number } | null>(null)
   const suppressClick = useRef(false)
   const finishRef = useRef(onFinish)
+  const nextButton = useRef<HTMLButtonElement>(null)
   finishRef.current = onFinish
+
+  useLayoutEffect(() => {
+    if (document.activeElement === nextButton.current) nextButton.current?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  }, [current])
 
   useEffect(() => {
     if (!peeling) return
-    const timer = window.setTimeout(() => finishRef.current(), 700)
+    const timer = window.setTimeout(() => finishRef.current(), 450)
     return () => window.clearTimeout(timer)
   }, [peeling])
 
@@ -148,10 +157,10 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
         }}
       >
         <TestimonialCard testimonial={current} mini />
-        <button type="button" className="testimonial-peel" onClick={onPeel}
-          aria-label={`Next recommendation after ${current.name}`}
-          aria-disabled={!canPeel || peeling}><span className="testimonial-peel-label">Next </span><span className="testimonial-peel-arrow" aria-hidden="true">→</span></button>
       </div>
+      <button ref={nextButton} type="button" className="testimonial-peel" onClick={onPeel}
+        aria-label={`Next recommendation after ${current.name}`}
+        aria-disabled={!canPeel || peeling}>Next <span aria-hidden="true">→</span></button>
     </section>
   )
 }

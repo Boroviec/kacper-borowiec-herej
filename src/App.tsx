@@ -308,14 +308,11 @@ export function App() {
                   <span className="board-preview board-preview-testimonials" aria-hidden="true">
                     {testimonials.slice(0, 2).map((item) => (
                       <span className="preview-testimonial-note" key={item.name}>
-                        <span className="preview-testimonial-opening">“</span>
                         <span className="preview-testimonial-quote">{item.quote}</span>
                         <span className="preview-testimonial-footer">
                           <span className="preview-testimonial-avatar">{item.photo && <img src={item.photo} alt="" />}</span>
                           <span className="preview-testimonial-name">{item.name}</span>
-                          {item.linkedin && <span className="preview-testimonial-link">in</span>}
                         </span>
-                        <span className="preview-testimonial-corner" />
                       </span>
                     ))}
                   </span>

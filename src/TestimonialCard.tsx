@@ -8,6 +8,9 @@ export function TestimonialCard({ testimonial, mini = false, decorative = false 
   const highlighted = highlight && quote.endsWith(highlight) ? highlight : ''
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
   const linkLabel = linkedin?.includes('/in/') ? `View ${name}'s LinkedIn profile` : `View ${name}'s recommendation on LinkedIn`
+  const link = linkedin && (decorative
+    ? <span className="testimonial-link">{mini ? 'LinkedIn ↗' : <><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn</>}</span>
+    : <a className="testimonial-link" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={linkLabel}>{mini ? 'LinkedIn ↗' : <><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn</>}</a>)
 
   return (
     <figure className={`testimonial-card${mini ? ' testimonial-card-mini' : ''}`}>
@@ -16,15 +19,14 @@ export function TestimonialCard({ testimonial, mini = false, decorative = false 
         <blockquote className="testimonial-quote">{highlighted ? <>{quote.slice(0, -highlighted.length)}<em>{highlighted}</em></> : quote}</blockquote>
         <figcaption className="testimonial-attribution">
           <span className="testimonial-avatar">
-            {photo ? <img src={photo} alt={name} /> : <span aria-hidden="true">{initials}</span>}
+            {photo ? <img src={photo} alt={mini ? '' : name} /> : <span aria-hidden="true">{initials}</span>}
           </span>
           <span className="testimonial-person">
             <strong className="testimonial-author">{name}</strong>
             {role && <span className="testimonial-role">{role}</span>}
+            {mini && link}
           </span>
-          {linkedin && (decorative
-            ? <span className="testimonial-link"><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn</span>
-            : <a className="testimonial-link" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={linkLabel}><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn</a>)}
+          {!mini && link}
         </figcaption>
       </div>
     </figure>
