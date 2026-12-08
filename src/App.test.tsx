@@ -372,10 +372,12 @@ describe('room interaction', () => {
     act(() => root.render(<TestimonialBoard items={testimonials} />))
     const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
     cards.forEach((card, index) => {
-      const excerpt = card.querySelector('.testimonial-subtitle')!.textContent!.replace(/…$/, '')
-      expect(testimonials[index].quote.startsWith(excerpt)).toBe(true)
+      const excerpt = card.querySelector('.testimonial-subtitle')!.textContent!.replace(/^[“]…?|…?[”]$/g, '')
+      expect(testimonials[index].quote).toContain(excerpt)
+      expect(excerpt).toBe(testimonials[index].boardExcerpt)
       expect(card.querySelectorAll('a')).toHaveLength(testimonials[index].linkedin ? 1 : 0)
     })
+    expect(container.querySelectorAll('.testimonial-hanger > .testimonial-mobile-string')).toHaveLength(7)
     expect(container.querySelector('.testimonial-list button, .testimonial-list blockquote')).toBeNull()
   })
 
@@ -387,8 +389,29 @@ describe('room interaction', () => {
     const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
     expect(cards[0].querySelector('.testimonial-print-photo')?.textContent).toBe('TP')
     expect(cards[0].querySelector('a')).toBeNull()
-    expect(cards[1].querySelector('.testimonial-subtitle')?.textContent).toBe('Fine.')
-    expect(quote.startsWith(cards[0].querySelector('.testimonial-subtitle')!.textContent!.replace(/…$/, ''))).toBe(true)
+    expect(cards[1].querySelector('.testimonial-subtitle')?.textContent).toBe('“Fine.”')
+    expect(cards[0].querySelector('.testimonial-subtitle')?.textContent).toBe(`“${quote}”`)
+    act(() => root.render(<TestimonialBoard items={[{ name: 'Test Person', quote: 'An honest quote.', boardExcerpt: 'fabricated' }]} />))
+    expect(container.querySelector('.testimonial-subtitle')?.textContent).toBe('“An honest quote.”')
+  })
+
+  it('reveals the attribution when focusing a card taller than the scroll viewport', () => {
+    let frame: FrameRequestCallback | undefined
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { frame = callback; return 1 })
+    vi.stubGlobal('cancelAnimationFrame', () => {})
+    act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 1)} />))
+    const list = container.querySelector<HTMLElement>('.testimonial-list')!
+    const link = container.querySelector<HTMLAnchorElement>('.testimonial-print-content')!
+    const author = link.querySelector<HTMLElement>('.testimonial-author')!
+    const rect = (top: number, bottom: number) => ({ top, bottom, height: bottom - top, left: 0, right: 100, width: 100, x: 0, y: top, toJSON: () => ({}) })
+    Object.defineProperty(list, 'clientHeight', { value: 100 })
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(rect(0, 100))
+    vi.spyOn(link, 'getBoundingClientRect').mockReturnValue(rect(-50, 150))
+    vi.spyOn(author, 'getBoundingClientRect').mockReturnValue(rect(120, 140))
+    act(() => link.focus())
+    expect(frame).toBeDefined()
+    act(() => frame!(0))
+    expect(list.scrollTop).toBe(40)
   })
 
   it('moves cards only for a nearby mouse and resets on leaving', () => {

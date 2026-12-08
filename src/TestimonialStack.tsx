@@ -20,17 +20,22 @@ export function TestimonialBoard({ items }: { items: Testimonial[] }) {
         const target = focused.getBoundingClientRect()
         const scale = bounds.height / element.clientHeight
         if (!scale) return
-        if (target.height > bounds.height || target.top < bounds.top) element.scrollTop += (target.top - bounds.top) / scale
+        if (target.height > bounds.height) {
+          const author = focused.querySelector('.testimonial-author')?.getBoundingClientRect()
+          if (author) element.scrollTop += (author.bottom - bounds.bottom) / scale
+        } else if (target.top < bounds.top) element.scrollTop += (target.top - bounds.top) / scale
         else if (target.bottom > bounds.bottom) element.scrollTop += (target.bottom - bounds.bottom) / scale
       })
     }
     const observer = new ResizeObserver(revealFocus)
     observer.observe(element)
     window.addEventListener('resize', revealFocus)
+    element.addEventListener('focusin', revealFocus)
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
       window.removeEventListener('resize', revealFocus)
+      element.removeEventListener('focusin', revealFocus)
     }
   }, [items.length > 0])
 
@@ -56,7 +61,12 @@ export function TestimonialBoard({ items }: { items: Testimonial[] }) {
       {Array.from({ length: Math.ceil(items.length / 4) }, (_, row) => (
         <div className="testimonial-row" key={row}>
           <svg className="testimonial-string" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 2 Q 200 48 400 2" /></svg>
-          {items.slice(row * 4, row * 4 + 4).map((item) => <TestimonialPrint key={item.name} item={item} />)}
+          {items.slice(row * 4, row * 4 + 4).map((item) => (
+            <div className="testimonial-hanger" key={item.name}>
+              <svg className="testimonial-string testimonial-mobile-string" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 2 Q 200 48 400 2" /></svg>
+              <TestimonialPrint item={item} />
+            </div>
+          ))}
         </div>
       ))}
     </div>
@@ -65,17 +75,14 @@ export function TestimonialBoard({ items }: { items: Testimonial[] }) {
 
 function TestimonialPrint({ item }: { item: Testimonial }) {
   const initials = item.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
-  const characters = Array.from(item.quote)
-  const prefix = characters.slice(0, 32).join('')
-  const lastSpace = prefix.lastIndexOf(' ')
-  const excerpt = characters.length > 32 && lastSpace >= 16 ? prefix.slice(0, lastSpace) : prefix
+  const excerpt = item.boardExcerpt && item.quote.includes(item.boardExcerpt) ? item.boardExcerpt : item.quote
   const linkLabel = item.linkedin?.includes('/in/') ? `View ${item.name}'s LinkedIn profile` : `View ${item.name}'s recommendation on LinkedIn`
   const content = <>
     <span className="testimonial-clip" aria-hidden="true" />
     <div className="testimonial-print-photo">
       {item.boardPhoto || item.photo ? <img src={item.boardPhoto || item.photo} alt="" draggable={false} /> : <span aria-hidden="true">{initials}</span>}
     </div>
-    <p className="testimonial-subtitle">{excerpt}{excerpt.length < item.quote.length && '…'}</p>
+    <p className="testimonial-subtitle">“{!item.quote.startsWith(excerpt) && '…'}{excerpt}{!item.quote.endsWith(excerpt) && '…'}”</p>
     <span className="testimonial-author">{item.name}{item.role && <> | {item.role}</>}</span>
   </>
 
