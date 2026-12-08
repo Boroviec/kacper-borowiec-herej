@@ -186,7 +186,10 @@ function useCompactNote(item: Testimonial | null, scale: number) {
       const wasCompact = element.classList.contains('is-compact')
       element.classList.remove('is-compact')
       const lineHeight = parseFloat(getComputedStyle(quote).lineHeight)
+      const readButton = quote.querySelector<HTMLElement>('.testimonial-quote-button')
+      const clipsTarget = readButton && quote.getBoundingClientRect().height + .01 < readButton.getBoundingClientRect().height
       const needsCompact = quote.clientHeight < lineHeight * 2 - 1 ||
+        clipsTarget ||
         body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1
       element.classList.toggle('is-compact', wasCompact)
       setCompact(needsCompact)

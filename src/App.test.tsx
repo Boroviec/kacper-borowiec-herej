@@ -486,6 +486,38 @@ describe('room interaction', () => {
     expect(note.classList.contains('is-compact')).toBe(false)
   })
 
+  it('falls back when the preview area would clip its minimum-sized read target', () => {
+    let quoteHeight = 38
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains('testimonial-quote') ? quoteHeight : 100
+    })
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200)
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return { height: this.classList.contains('testimonial-quote') ? quoteHeight : 44 } as DOMRect
+    })
+    const computed = window.getComputedStyle
+    vi.spyOn(window, 'getComputedStyle').mockImplementation((element) => {
+      const style = computed(element)
+      if (element.classList.contains('testimonial-quote')) Object.defineProperty(style, 'lineHeight', { value: '15px' })
+      return style
+    })
+    act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 1)} />))
+    const note = container.querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
+    expect(note.classList.contains('is-compact')).toBe(true)
+    quoteHeight = 44
+    act(() => window.dispatchEvent(new Event('resize')))
+    expect(note.classList.contains('is-compact')).toBe(false)
+  })
+
+  it('snaps testimonial camera scale while keeping other board transitions', () => {
+    const scene = container.querySelector<HTMLElement>('.scene')!
+    expect(scene.classList.contains('scene-testimonials')).toBe(false)
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
+    expect(scene.classList.contains('scene-testimonials')).toBe(true)
+    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    expect(scene.classList.contains('scene-testimonials')).toBe(false)
+  })
+
   it('preserves long unbroken quotes in the dialog and traps focus', () => {
     const quote = `Start ${'unbroken'.repeat(100)} end`
     act(() => root.render(<TestimonialBoard items={[{ name: 'Test Person', quote, linkedin: 'https://linkedin.com/in/test' }]} />))
