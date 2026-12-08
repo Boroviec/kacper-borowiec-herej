@@ -82,8 +82,8 @@ function TestimonialPrint({ item }: { item: Testimonial }) {
     <div className="testimonial-print-photo">
       {item.boardPhoto || item.photo ? <img src={item.boardPhoto || item.photo} alt="" draggable={false} /> : <span aria-hidden="true">{initials}</span>}
     </div>
-    <p className="testimonial-subtitle">“{!item.quote.startsWith(excerpt) && '…'}{excerpt}{!item.quote.endsWith(excerpt) && '…'}”</p>
-    <span className="testimonial-author">{item.name}{item.role && <> | {item.role}</>}</span>
+    <p className="testimonial-subtitle">{excerpt}</p>
+    <span className="testimonial-author">{item.name}</span>
   </>
 
   return (

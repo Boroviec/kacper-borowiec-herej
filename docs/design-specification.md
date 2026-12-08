@@ -52,8 +52,8 @@ document content are also HTML positioned on the original boards.
   each print has a square color source portrait, verbatim quote excerpt and
   smaller attribution, in that order. Some source portraits already contain
   circular crops; uncropped versions are not available in the repository.
-  Excerpts are selected for meaning from the stored quote, not cut to a fixed
-  character count; omissions are marked. In the single-column layout every
+  Captions are selected for meaning from the stored quote, not cut to a fixed
+  character count. In the single-column layout every
   print hangs from its own string.
   Prints with supplied LinkedIn URLs are whole-card links; others are static.
   Prints gently respond to nearby mouse movement unless reduced motion is

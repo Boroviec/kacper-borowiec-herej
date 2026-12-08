@@ -372,7 +372,7 @@ describe('room interaction', () => {
     act(() => root.render(<TestimonialBoard items={testimonials} />))
     const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
     cards.forEach((card, index) => {
-      const excerpt = card.querySelector('.testimonial-subtitle')!.textContent!.replace(/^[“]…?|…?[”]$/g, '')
+      const excerpt = card.querySelector('.testimonial-subtitle')!.textContent!
       expect(testimonials[index].quote).toContain(excerpt)
       expect(excerpt).toBe(testimonials[index].boardExcerpt)
       expect(card.querySelectorAll('a')).toHaveLength(testimonials[index].linkedin ? 1 : 0)
@@ -389,10 +389,10 @@ describe('room interaction', () => {
     const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
     expect(cards[0].querySelector('.testimonial-print-photo')?.textContent).toBe('TP')
     expect(cards[0].querySelector('a')).toBeNull()
-    expect(cards[1].querySelector('.testimonial-subtitle')?.textContent).toBe('“Fine.”')
-    expect(cards[0].querySelector('.testimonial-subtitle')?.textContent).toBe(`“${quote}”`)
+    expect(cards[1].querySelector('.testimonial-subtitle')?.textContent).toBe('Fine.')
+    expect(cards[0].querySelector('.testimonial-subtitle')?.textContent).toBe(quote)
     act(() => root.render(<TestimonialBoard items={[{ name: 'Test Person', quote: 'An honest quote.', boardExcerpt: 'fabricated' }]} />))
-    expect(container.querySelector('.testimonial-subtitle')?.textContent).toBe('“An honest quote.”')
+    expect(container.querySelector('.testimonial-subtitle')?.textContent).toBe('An honest quote.')
   })
 
   it('reveals the attribution when focusing a card taller than the scroll viewport', () => {
