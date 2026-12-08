@@ -67,7 +67,6 @@ export function TestimonialBoard({ items, scale = 1 }: { items: Testimonial[]; s
 
   return (
     <div className="testimonial-list" role="region" aria-label="Testimonials" tabIndex={0}>
-      <p className="testimonial-hint">Scroll to read · Next for more</p>
       {deck.visible.map((item, slot) => {
         const next = items.length === 2
           ? deck.peeling.some((value) => value !== null) ? null : deck.visible[1 - slot]
