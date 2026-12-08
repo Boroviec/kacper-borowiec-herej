@@ -1,16 +1,16 @@
-export const ROOM = { width: 1448, height: 1086 }
+export const ROOM = { width: 1448, height: 1015 }
 
 export const BOARDS = {
-  projects: { x: 487, y: 431, width: 132, height: 184 },
-  testimonials: { x: 657, y: 431, width: 140, height: 184 },
-  cv: { x: 834, y: 431, width: 132, height: 184 },
+  projects: { x: 500, y: 422, width: 129, height: 177 },
+  testimonials: { x: 670, y: 425, width: 129, height: 178 },
+  cv: { x: 842, y: 426, width: 127, height: 179 },
 } as const
 
 export type Board = keyof typeof BOARDS
 export type Viewport = { width: number; height: number }
 export type Camera = { x: number; y: number; scale: number }
 
-export const INITIAL_CENTER = ROOM.width / 2
+export const INITIAL_CENTER = (BOARDS.projects.x + BOARDS.cv.x + BOARDS.cv.width) / 2
 export const DRAG_THRESHOLD = 8
 
 const clamp = (value: number, min: number, max: number) =>

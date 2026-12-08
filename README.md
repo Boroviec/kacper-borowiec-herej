@@ -24,7 +24,7 @@ case studies live in `src/case-studies.ts`.
 Each testimonial can include a role, highlighted closing phrase, photo and LinkedIn URL alongside its quote and name.
 Click outside a focused board or activate the header logo to return to the room,
 or select another visible
-board to switch directly. Board content sits on the original illustration and
+board to switch directly. Board content sits over the scanned illustration and
 becomes interactive when that board is focused. Drag the surrounding room to
 pan while focused; select a testimonial quote to read it, or use Next to peel
 to another recommendation. The CV sheet links to its PDF and download.

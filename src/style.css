@@ -21,7 +21,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
   .scene-testimonials { transition: none; }
 }
 .scene-dragging { transition: none; }
-.room-art { display: block; width: 100%; height: 100%; filter: grayscale(1) brightness(1.13) contrast(.9); user-select: none; pointer-events: none; }
+.room-art { display: block; width: 100%; height: 100%; user-select: none; pointer-events: none; }
 
 .header { position: absolute; z-index: 4; left: 0; right: 0; top: 0; padding: 32px 4.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; pointer-events: none; }
 .wordmark { color: #272825; text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: -.06em; pointer-events: auto; }
@@ -30,10 +30,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .header-right a { color: #343531; text-decoration: none; pointer-events: auto; }
 .header-right a:hover { text-decoration: underline; }
 
-.board { position: absolute; display: flex; flex-direction: column; text-align: left; padding: 12px 10px; border: 0; background: transparent; color: #f0f0eb; cursor: pointer; transition: background 180ms ease; }
-.board:hover, .board:focus-visible { background: #ffffff19; }
+.board { position: absolute; display: flex; flex-direction: column; text-align: left; padding: 12px 10px; border: 0; background: #30312f; color: #f0f0eb; cursor: pointer; transition: background 180ms ease; }
+.board:hover, .board:focus-visible { background: #474844; }
 .board-name { font-family: Georgia, serif; font-size: 14px; letter-spacing: -.04em; }
-.board.board-hidden { pointer-events: none; background: transparent; }
+.board.board-hidden { pointer-events: none; }
 .board-name, .board-preview { transition: opacity 500ms ease; }
 .board-hidden .board-name, .board-hidden .board-preview { opacity: 0; }
 .board-preview { flex: 1; min-height: 0; width: 100%; pointer-events: none; }
@@ -66,7 +66,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .board-ui { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
 .board-message { position: absolute; bottom: 34px; left: 4.5%; max-width: 350px; color: #555751; font-size: 12px; line-height: 1.5; }
 .board-message p { margin: 6px 0; }
-.board-detail { position: absolute; display: flex; flex-direction: column; padding: 8px; color: #f0efe9; overflow: hidden; opacity: 0; transform: scale(.96); pointer-events: none; transition: opacity 500ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1); }
+.board-detail { position: absolute; display: flex; flex-direction: column; padding: 8px; background: #30312f; color: #f0efe9; overflow: hidden; opacity: 0; transform: scale(.96); pointer-events: none; transition: opacity 500ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1); }
 .board-detail-active { pointer-events: auto; }
 .board-detail-visible { opacity: 1; transform: none; }
 .board-detail-testimonials { transform: none; }

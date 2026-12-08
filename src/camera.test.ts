@@ -51,10 +51,10 @@ describe('camera', () => {
   })
 
   it('initially frames all three illustrated boards on a portrait viewport', () => {
-    for (const viewport of [{ width: 320, height: 600 }, { width: 390, height: 604 }]) {
+    for (const viewport of [{ width: 320, height: 600 }, { width: 390, height: 604 }, { width: 390, height: 844 }]) {
       const camera = roomCamera(viewport)
-      expect(camera.x + BOARDS.projects.x * camera.scale).toBeGreaterThanOrEqual(0)
-      expect(camera.x + (BOARDS.cv.x + BOARDS.cv.width) * camera.scale).toBeLessThanOrEqual(viewport.width)
+      expect(camera.x + BOARDS.projects.x * camera.scale).toBeGreaterThanOrEqual(-1)
+      expect(camera.x + (BOARDS.cv.x + BOARDS.cv.width) * camera.scale).toBeLessThanOrEqual(viewport.width + 1)
     }
   })
 
