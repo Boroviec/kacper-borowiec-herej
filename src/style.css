@@ -1,7 +1,7 @@
 :root {
   font-family: Arial, sans-serif;
   color: #242522;
-  background: #e7e3db;
+  background: #efede8;
   font-synthesis: none;
 }
 
@@ -19,7 +19,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
   .scene { zoom: var(--camera-scale); transform: translate(var(--camera-zoom-x), var(--camera-zoom-y)); transition: transform 850ms cubic-bezier(.22, 1, .36, 1), zoom 850ms cubic-bezier(.22, 1, .36, 1); }
 }
 .scene-dragging { transition: none; }
-.room-art { display: block; width: 100%; height: 100%; user-select: none; pointer-events: none; }
+.room-art { display: block; width: 100%; height: 100%; filter: grayscale(1) brightness(1.13) contrast(.9) sepia(.12); user-select: none; pointer-events: none; }
 
 .header { position: absolute; z-index: 4; left: 0; right: 0; top: 0; padding: 32px 4.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; pointer-events: none; }
 .wordmark { color: #272825; text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: -.06em; pointer-events: auto; }
