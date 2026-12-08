@@ -1,0 +1,13 @@
+# Universal development harness v1.0
+
+Copy AGENTS.md, CLAUDE.md, HARNESS-README.md, .github/copilot-instructions.md, .github/workflows/harness.yml and harness/ into a project repository. Preserve existing instructions and reconcile conflicts instead of overwriting them. The project README remains the source of project setup and verification commands. Add project-specific product/design/architecture docs only when useful.
+
+From the repository root, run `sh harness/verify.sh` to check required files, provider adapters, roles and local documentation references, then run the verifier's regression cases. GitHub Actions runs the same command. The check uses POSIX shell and standard utilities; it does not validate Markdown anchors or complex link syntax. The workflow check is textual, not YAML validation or proof that CI executed. The verifier checks files and references, not whether an agent actually follows instructions. It does not replace project tests.
+
+This is a portable instruction harness, not an executable agent orchestrator or security sandbox. Configure actual agent delegation, budgets, tool approvals and worktree isolation in your chosen runtime. Provider instruction loading varies: verify each agent reads AGENTS.md. No application stack is selected. Enable protected branches and required checks before automatic merges; production deployments must be separately gated. Do not grant unrestricted access to your home directory or credentials.
+
+## Orca pilot
+
+On the pilot host, Orca reported Copilot as its only installed agent. Its orchestration interface provides supervised worker start, status, messaging and results, with an existing or new worktree. These are runtime capabilities, not automation supplied by this repository. In run `run_9c33fb547f75`, independent Copilot sessions implemented (dispatch `ctx_9f3c6e44c64c`), reviewed (dispatch `ctx_84ce8ce28828`) and tested (dispatch `ctx_13bbb6beef87`) this harness. Review and QA found reference-checking defects; the implementation worker reported fixes in follow-up dispatch `ctx_556b46725b57`. Verify actual availability and permissions separately on each host. Claude and Codex instruction loading was not tested. Role documents, approval guidance and token-budget advice do not enforce permissions or budgets. Automated merging remains disabled pending independent review, QA, CI and branch protection.
+
+Pilot: ask the orchestrator to inspect a test repository, report instruction loading, available delegation and permissions, propose one small change, and demonstrate review/QA/merge gates. Do not enable unattended merges until gates are verified.
