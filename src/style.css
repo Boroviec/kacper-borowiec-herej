@@ -9,7 +9,7 @@
 body { margin: 0; }
 button, a { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 5px; box-shadow: 0 0 0 7px #242522; }
-.article-content:focus-visible { outline: 3px solid #e8e7df; outline-offset: -4px; }
+.article-content:focus-visible { outline: 3px solid #343531; outline-offset: -4px; }
 .app { height: 100dvh; min-height: 320px; overflow: hidden; position: relative; }
 .stage { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; }
 .stage.is-dragging { cursor: grabbing; }
@@ -115,21 +115,22 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .cv-sheet { display: block; width: 100%; height: auto; }
 .cv-download { position: absolute; right: 0; bottom: 5px; display: inline-flex; gap: 4px; padding: 4px 5px; background: #f4f2eb; color: #242522; text-decoration: none; font-size: max(4px, calc(11 * var(--screen-pixel))); font-weight: 700; }
 
-.dialog-backdrop { position: fixed; z-index: 10; inset: 0; background: #171815c9; display: flex; align-items: center; justify-content: center; padding: 24px; }
-.project-dialog { width: min(800px, 100%); max-height: min(820px, 90dvh); display: flex; flex-direction: column; overflow: hidden; background: #000; color: #f0efe9; box-shadow: 0 24px 70px #0006; }
+.dialog-backdrop { position: fixed; z-index: 10; inset: 0; background: #24252299; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.project-dialog { width: min(800px, 100%); max-height: min(820px, 90dvh); display: flex; flex-direction: column; overflow: hidden; background: #f8f8f6 url('./assets/paper-texture.webp') repeat; color: #242522; border: 1px solid #81827c; box-shadow: 2px 3px 0 #e0e0dc, 4px 5px 0 #999a94, 0 24px 70px #0005; }
 .dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 28px; border-bottom: 1px solid #cbc9c0; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
-.dialog-bar button { border: 0; background: none; color: inherit; cursor: pointer; padding: 8px; font-size: 12px; font-weight: 700; }
+.dialog-bar button { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; padding: 8px; font-size: 12px; font-weight: 700; }
 .dialog-bar button span { margin-left: 8px; font-size: 20px; }
-.project-dialog .dialog-bar { border-color: #55564f; }
-.project-dialog .dialog-bar button:hover { color: #fff; text-decoration: underline; }
-.article-content { overflow-y: auto; overscroll-behavior: contain; padding: clamp(30px, 6vw, 72px); font-size: 16px; line-height: 1.8; }
-.article-kicker { color: #bcbdb5; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 700; }
+.project-dialog .dialog-bar { border-color: #aaa9a1; }
+.project-dialog .dialog-bar button:hover { background: #e8e8e3; text-decoration: underline; }
+.project-dialog button:focus-visible, .project-dialog a:focus-visible { outline: 3px solid #343531; outline-offset: 3px; box-shadow: 0 0 0 5px #f8f8f6; }
+.article-content { overflow-y: auto; overscroll-behavior: contain; padding: clamp(30px, 6vw, 72px); overflow-wrap: anywhere; font-size: 16px; line-height: 1.8; }
+.article-kicker { color: #555650; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 700; }
 .article-content h2 { margin: 20px 0 18px; font: 400 clamp(42px, 7vw, 72px)/1 Georgia, serif; letter-spacing: -.05em; }
-.article-lead { color: #c8c9c1; font-size: 19px; }
+.article-lead { color: #50514b; font-size: 19px; }
 .article-hero { display: block; width: 100%; height: auto; margin: 30px 0; }
-.article-prototype { color: #f0efe9; font-weight: 700; }
-.article-prototype:hover { color: #fff; }
-.article-section { margin-top: 40px; padding-top: 20px; border-top: 1px solid #55564f; }
+.article-prototype { color: #242522; font-weight: 700; }
+.article-prototype:hover { color: #555650; }
+.article-section { margin-top: 40px; padding-top: 20px; border-top: 1px solid #aaa9a1; }
 .article-section h3 { margin: 8px 0 16px; font: 400 clamp(26px, 4vw, 36px)/1.1 Georgia, serif; letter-spacing: -.03em; }
 .article-section ul { padding-left: 22px; }
 .article-section li { margin: 12px 0; }
@@ -138,8 +139,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .article-images figure { margin: 0; min-width: 0; }
 .article-images a { display: block; }
 .article-images img { display: block; width: 100%; height: auto; }
-.article-images figcaption { margin-top: 6px; color: #c8c9c1; font-size: 12px; line-height: 1.4; }
-.article-source { margin-top: 40px; padding-top: 20px; border-top: 1px solid #55564f; color: #bcbdb5; font-size: 12px; }
+.article-images figcaption { margin-top: 6px; color: #50514b; font-size: 12px; line-height: 1.4; }
+.article-source { margin-top: 40px; padding-top: 20px; border-top: 1px solid #aaa9a1; color: #555650; font-size: 12px; }
 
 @media (max-width: 700px) {
   .header { padding: 25px 6%; }
@@ -155,6 +156,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 
 @media (max-height: 480px) {
   .project-notes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 500px) {
+  .article-images-three { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
