@@ -217,7 +217,7 @@ export function App() {
         onPointerCancel={onPointerEnd}
       >
         <div
-          className={`scene ${dragging ? 'scene-dragging' : ''}`}
+          className={`scene${dragging ? ' scene-dragging' : ''}${activeBoard === 'testimonials' ? ' scene-testimonials' : ''}`}
           style={{
             width: ROOM.width,
             height: ROOM.height,

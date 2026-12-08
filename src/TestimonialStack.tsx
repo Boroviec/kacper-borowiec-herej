@@ -177,27 +177,35 @@ function useCompactNote(item: Testimonial | null, scale: number) {
   const [compact, setCompact] = useState(false)
 
   useLayoutEffect(() => {
-    setCompact(false)
-  }, [item, scale])
-
-  useLayoutEffect(() => {
     const element = note.current
-    if (!element || !item || compact) return
-    const body = element.querySelector<HTMLElement>('.testimonial-body')
-    const quote = element.querySelector<HTMLElement>('.testimonial-quote')
-    if (!body || !quote || getComputedStyle(quote).display === 'none') return
+    if (!element || !item) return
     const check = () => {
-      const bottomPadding = parseFloat(getComputedStyle(element).paddingBottom) || 0
-      if (body.scrollHeight > element.clientHeight - bottomPadding ||
-          body.scrollWidth > element.clientWidth) {
-        setCompact(true)
-      }
+      const body = element.querySelector<HTMLElement>('.testimonial-body')
+      const quote = element.querySelector<HTMLElement>('.testimonial-quote')
+      if (!body || !quote || !element.clientWidth || !element.clientHeight) return
+      const wasCompact = element.classList.contains('is-compact')
+      element.classList.remove('is-compact')
+      const lineHeight = parseFloat(getComputedStyle(quote).lineHeight)
+      const readButton = quote.querySelector<HTMLElement>('.testimonial-quote-button')
+      const clipsTarget = readButton && quote.getBoundingClientRect().height + .01 < readButton.getBoundingClientRect().height
+      const needsCompact = quote.clientHeight < lineHeight * 2 - 1 ||
+        clipsTarget ||
+        body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1
+      element.classList.toggle('is-compact', wasCompact)
+      setCompact(needsCompact)
     }
     check()
     let cancelled = false
     void document.fonts?.ready.then(() => { if (!cancelled) check() })
-    return () => { cancelled = true }
-  }, [item, scale, compact])
+    const observer = new ResizeObserver(check)
+    observer.observe(element)
+    window.addEventListener('resize', check)
+    return () => {
+      cancelled = true
+      observer.disconnect()
+      window.removeEventListener('resize', check)
+    }
+  }, [item, scale])
 
   return [note, compact] as const
 }
