@@ -18,7 +18,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 /* Layout zoom paints text at its displayed size; the transform remains a fallback. */
 @supports (zoom: 1) {
   .scene { zoom: var(--camera-scale); transform: translate(var(--camera-zoom-x), var(--camera-zoom-y)); transition: transform 850ms cubic-bezier(.22, 1, .36, 1), zoom 850ms cubic-bezier(.22, 1, .36, 1); }
-  .scene-testimonials { transition: transform 850ms cubic-bezier(.22, 1, .36, 1); }
+  .scene-testimonials { transition: none; }
 }
 .scene-dragging { transition: none; }
 .room-art { display: block; width: 100%; height: 100%; filter: grayscale(1) brightness(1.13) contrast(.9); user-select: none; pointer-events: none; }

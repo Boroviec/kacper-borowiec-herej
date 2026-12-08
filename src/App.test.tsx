@@ -509,7 +509,7 @@ describe('room interaction', () => {
     expect(note.classList.contains('is-compact')).toBe(false)
   })
 
-  it('snaps testimonial camera scale while keeping other board transitions', () => {
+  it('uses the stationary testimonial camera while keeping other board transitions', () => {
     const scene = container.querySelector<HTMLElement>('.scene')!
     expect(scene.classList.contains('scene-testimonials')).toBe(false)
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
