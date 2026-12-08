@@ -9,6 +9,7 @@ import { CvPreview, CvDownload, CvSheet } from './CvPreview'
 import { ProjectDialog } from './ProjectDialog'
 import { TestimonialBoard } from './TestimonialStack'
 import { RoomArt } from './RoomArt'
+import '@fontsource/caveat/latin-600.css'
 import './style.css'
 
 const boardContent: Record<Board, { label: string }> = {
@@ -228,8 +229,8 @@ export function App() {
           returnToRoom()
         }}>THE ROOM<span className="wordmark-dot">.</span></a>
         <div className="header-right">
-          <a href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
-          <a href="mailto:kacperborowiec@gmail.com">EMAIL ↗</a>
+          <a href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="mailto:kacperborowiec@gmail.com">Email ↗</a>
         </div>
       </header>
 

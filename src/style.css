@@ -26,9 +26,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .header { position: absolute; z-index: 4; left: 0; right: 0; top: 0; padding: 32px 4.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; pointer-events: none; }
 .wordmark { color: #272825; text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: -.06em; pointer-events: auto; }
 .wordmark-dot { color: #85867f; }
-.header-right { display: flex; gap: 34px; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
-.header-right a { color: #343531; text-decoration: none; pointer-events: auto; }
-.header-right a:hover { text-decoration: underline; }
+.header-right { display: flex; gap: 24px; align-items: center; }
+.header-right a { display: inline-flex; align-items: center; min-height: 44px; color: #343531; font: 600 19px/1 "Caveat", cursive; text-decoration: none; pointer-events: auto; }
+.header-right a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .board { position: absolute; display: flex; flex-direction: column; text-align: left; padding: 8px; border: 0; background: transparent; color: #242522; cursor: pointer; transition: background-color 180ms ease; }
 .board:hover, .board:focus-visible { background-color: #7772; }
@@ -72,7 +72,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .camera-moving .board-detail { pointer-events: none; }
 .board-detail-visible { opacity: 1; transition-delay: 180ms; }
 .board-detail :focus-visible { outline: 1.2px solid #242522; outline-offset: 1px; box-shadow: 0 0 0 2px #fff; }
-.board-detail-header { position: relative; flex-shrink: 0; padding-bottom: 5px; }
+.board-detail-header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 3px; flex-shrink: 0; padding-bottom: 5px; }
 .board-detail-header h1 { margin: 0; font: 400 14px/1 Georgia, serif; letter-spacing: -.04em; }
 
 .project-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 40%)); justify-content: center; align-content: safe center; gap: 4px; flex: 1; min-height: 0; padding: 2px 3px; overflow-y: auto; }
@@ -116,12 +116,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 
 .cv-preview { flex: 1; min-height: 0; width: 87%; align-self: center; margin-top: 6px; overflow-y: auto; overscroll-behavior: contain; color: #292a27; text-decoration: none; transform: rotate(1deg); }
 .cv-sheet { display: block; width: 100%; height: auto; }
-.cv-download { position: absolute; right: 0; bottom: 5px; display: inline-flex; gap: 4px; padding: 4px 5px; background: #f4f2eb; color: #242522; text-decoration: none; font-size: max(4px, calc(11 * var(--screen-pixel))); font-weight: 700; }
+.cv-download { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-height: calc(44 * var(--screen-pixel)); padding: 0 calc(4 * var(--screen-pixel)); color: #343531; font: 600 max(5px, calc(19 * var(--screen-pixel)))/1 "Caveat", cursive; text-decoration: none; white-space: nowrap; }
+.cv-download:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 .dialog-backdrop { position: fixed; z-index: 10; inset: 0; background: #24252299; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .project-dialog { width: min(800px, 100%); max-height: min(820px, 90dvh); display: flex; flex-direction: column; overflow: hidden; background: #f8f8f6 url('./assets/paper-texture.webp') repeat; color: #242522; border: 1px solid #81827c; box-shadow: 2px 3px 0 #e0e0dc, 4px 5px 0 #999a94, 0 24px 70px #0005; }
 .dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 28px; border-bottom: 1px solid #cbc9c0; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
-.dialog-bar button { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; padding: 8px; font-size: 12px; font-weight: 700; }
+.dialog-bar button { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; padding: 8px; font: 600 20px/1 "Caveat", cursive; letter-spacing: normal; }
 .dialog-bar button span { margin-left: 8px; font-size: 20px; }
 .project-dialog .dialog-bar { border-color: #aaa9a1; }
 .project-dialog .dialog-bar button:hover { background: #e8e8e3; text-decoration: underline; }
@@ -147,7 +148,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 
 @media (max-width: 700px) {
   .header { padding: 25px 6%; }
-  .header-right { font-size: 9px; gap: 18px; }
+  .header-right { gap: 18px; }
   .scene-caption { display: none; }
   .room-hint { bottom: 28px; }
   .board-message { bottom: 27px; left: 6%; right: 6%; }
