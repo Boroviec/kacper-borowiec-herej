@@ -58,8 +58,8 @@ needed for publication.
 
 Acceptance:
 - Seven supplied recommendations appear as hanging prints in two desktop rows,
-  reflowing and scrolling on small screens. Their complete quotes expand inline;
-  controls and focus are labelled/visible. An eighth recommendation is pending.
+  reflowing and scrolling on small screens. Linked prints are labelled whole-card
+  links, while unlinked prints remain static. An eighth recommendation is pending.
 - Empty and single-testimonial states work without broken controls. Reduced
   motion and touch/keyboard interaction are verified.
 - Selected testimonials include supplied portraits; missing LinkedIn links remain pending.

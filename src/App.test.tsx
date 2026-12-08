@@ -324,11 +324,14 @@ describe('room interaction', () => {
     const rows = container.querySelectorAll('.testimonial-row')
     expect(Array.from(rows, (row) => row.querySelectorAll('.testimonial-print').length)).toEqual([4, 3])
     const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
-    expect(Array.from(cards, (card) => card.querySelector('.testimonial-author')?.textContent)).toEqual(testimonials.map((item) => item.name))
+    expect(Array.from(cards, (card) => card.querySelector('.testimonial-author')?.firstChild?.textContent)).toEqual(testimonials.map((item) => item.name))
     expect(cards[0].querySelector('img')?.getAttribute('alt')).toBe('')
     expect(cards[0].querySelector('a')?.getAttribute('aria-label')).toBe("View Krzysztof Krzeszowski's LinkedIn profile")
+    expect(cards[0].querySelector('a')?.getAttribute('href')).toBe(testimonials[0].linkedin)
+    expect(cards[0].querySelector('a')?.getAttribute('target')).toBe('_blank')
+    expect(cards[0].querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer')
     expect(cards[1].querySelector('a')).toBeNull()
-    expect(container.querySelector('.testimonial-peel')).toBeNull()
+    expect(container.querySelector('.testimonial-list button')).toBeNull()
   })
 
   it('renders testimonial attribution, a highlighted ending and an accurately labelled profile link', () => {
@@ -362,24 +365,15 @@ describe('room interaction', () => {
     expect(contrast('#eeeeee', '#f4f2eb')).toBeLessThan(4.5)
   })
 
-  it('expands unchanged quotes inline and keeps focus on the control', () => {
+  it('uses only verbatim excerpts and exposes one link per linked print', () => {
     act(() => root.render(<TestimonialBoard items={testimonials} />))
     const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
     cards.forEach((card, index) => {
       const excerpt = card.querySelector('.testimonial-subtitle')!.textContent!.replace(/…$/, '')
       expect(testimonials[index].quote.startsWith(excerpt)).toBe(true)
-      const button = card.querySelector<HTMLButtonElement>('.testimonial-expand')!
-      const quote = card.querySelector<HTMLElement>('blockquote')!
-      expect(quote.hidden).toBe(true)
-      act(() => { button.focus(); button.click() })
-      expect(document.activeElement).toBe(button)
-      expect(button.getAttribute('aria-expanded')).toBe('true')
-      expect(quote.hidden).toBe(false)
-      expect(quote.textContent).toBe(testimonials[index].quote)
-      act(() => button.click())
-      expect(quote.hidden).toBe(true)
+      expect(card.querySelectorAll('a')).toHaveLength(testimonials[index].linkedin ? 1 : 0)
     })
-    expect(container.querySelector('[role="dialog"]')).toBeNull()
+    expect(container.querySelector('.testimonial-list button, .testimonial-list blockquote')).toBeNull()
   })
 
   it('handles empty, short, unbroken and missing-photo content', () => {
@@ -391,8 +385,28 @@ describe('room interaction', () => {
     expect(cards[0].querySelector('.testimonial-print-photo')?.textContent).toBe('TP')
     expect(cards[0].querySelector('a')).toBeNull()
     expect(cards[1].querySelector('.testimonial-subtitle')?.textContent).toBe('Fine.')
-    act(() => cards[0].querySelector<HTMLButtonElement>('.testimonial-expand')!.click())
-    expect(cards[0].querySelector('blockquote')?.textContent).toBe(quote)
-    expect(cards[0].querySelector('blockquote em')?.textContent).toBe('end')
+    expect(quote.startsWith(cards[0].querySelector('.testimonial-subtitle')!.textContent!.replace(/…$/, ''))).toBe(true)
+  })
+
+  it('moves cards only for a nearby mouse and resets on leaving', () => {
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }))
+    act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 1)} />))
+    const list = container.querySelector<HTMLElement>('.testimonial-list')!
+    const card = container.querySelector<HTMLElement>('.testimonial-print')!
+    vi.spyOn(card, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100, x: 0, y: 0, toJSON: () => ({}) })
+    const move = (pointerType: string) => {
+      const event = new TestPointerEvent('pointermove', { bubbles: true, clientX: 100, clientY: 50, pointerId: 1 })
+      Object.defineProperty(event, 'pointerType', { value: pointerType })
+      act(() => list.dispatchEvent(event))
+    }
+    move('touch')
+    expect(card.style.getPropertyValue('--swing')).toBe('')
+    move('mouse')
+    expect(card.style.getPropertyValue('--swing')).not.toBe('0deg')
+    act(() => list.dispatchEvent(new TestPointerEvent('pointerout', { bubbles: true, pointerId: 1 })))
+    expect(card.style.getPropertyValue('--swing')).toBe('')
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }))
+    move('mouse')
+    expect(card.style.getPropertyValue('--swing')).toBe('')
   })
 })

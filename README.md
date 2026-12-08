@@ -26,8 +26,8 @@ Click outside a focused board or activate the header logo to return to the room,
 or select another visible
 board to switch directly. Board content sits over the scanned illustration and
 becomes interactive when that board is focused. Drag the surrounding room to
-pan while focused; expand a testimonial to read its full quote inline. The
-testimonial board contains the seven supplied recommendations; an eighth is pending.
+pan while focused; linked testimonial prints open the person's supplied LinkedIn
+URL. The board contains seven supplied recommendations; an eighth is pending.
 The CV sheet links to its PDF and download.
 
 For social images, open `/testimonial-editor.html` on the local Vite server.

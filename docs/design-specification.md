@@ -49,9 +49,10 @@ document content are also HTML positioned on the original boards.
   project names in their accessible labels.
 - Testimonials hang as paper photo prints from two curved pencil strings.
   The focused board shows four columns on desktop and reflows on small screens;
-  each print has a grayscale portrait, attribution, verbatim quote excerpt and
-  optional LinkedIn link. A control reveals the full quote inline. The board
-  scrolls rather than clipping content. A separate local editor produces social
+  each print has a grayscale portrait, attribution and verbatim quote excerpt.
+  Prints with supplied LinkedIn URLs are whole-card links; others are static.
+  Prints gently respond to nearby mouse movement unless reduced motion is
+  requested. The board scrolls rather than clipping content. A separate local editor produces social
   images and does not publish website content.
 - Both CV previews use the supplied first-page mockup image. The focused sheet
   opens the PDF, with a separate download.

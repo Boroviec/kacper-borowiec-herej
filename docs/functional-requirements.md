@@ -47,8 +47,9 @@ CV are implemented; additional project content and testimonial details remain pe
 
 - Present the supplied recommendations as portrait prints hanging in two rows
   of four on desktop, with readable attribution and quote excerpts. Reflow on
-  small screens and allow scrolling. Provide labelled controls to reveal the
-  complete unchanged quote inline and visible keyboard focus.
+  small screens and allow scrolling. Make each print with a supplied LinkedIn
+  URL one labelled, keyboard-focusable link; unlinked prints remain static.
+  Respect reduced motion for the subtle mouse-proximity movement.
 - With no recommendations, show an honest empty state. A requested eighth
   recommendation remains pending; do not duplicate or fabricate one.
 
