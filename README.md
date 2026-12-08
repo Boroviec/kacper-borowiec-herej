@@ -26,8 +26,8 @@ Click outside a focused board or activate the header logo to return to the room,
 or select another visible
 board to switch directly. Board content sits over the scanned illustration and
 becomes interactive when that board is focused. Drag the surrounding room to
-pan while focused; scroll the testimonial board to read full quotes, or use
-Next to peel to another recommendation. The CV sheet links to its PDF and download.
+pan while focused; expand a testimonial to read its full quote, or use Next to
+peel to another recommendation. The CV sheet links to its PDF and download.
 
 For social images, open `/testimonial-editor.html` on the local Vite server.
 The editor saves a draft in that browser and exports 1200×675 or 2400×1350 PNGs;

@@ -306,11 +306,11 @@ export function App() {
                 )}
                 {board === 'testimonials' && (
                   <span className="board-preview board-preview-testimonials" aria-hidden="true">
-                    {testimonials.slice(0, 2).map((item) => (
+                    {testimonials.slice(0, 4).map((item) => (
                       <span className="preview-testimonial-note" key={item.name}>
+                        <span className="preview-testimonial-photo">{item.photo && <img src={item.photo} alt="" />}</span>
                         <span className="preview-testimonial-quote">{item.quote}</span>
                         <span className="preview-testimonial-footer">
-                          <span className="preview-testimonial-avatar">{item.photo && <img src={item.photo} alt="" />}</span>
                           <span className="preview-testimonial-name">{item.name}</span>
                         </span>
                       </span>

@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { Testimonial } from './content'
-import { TestimonialCard } from './TestimonialCard'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
 import peelSound from './assets/sticky-note-peel.wav'
 
 type Deck = { visible: number[]; remaining: number[]; peeling: (number | null)[] }
@@ -17,9 +18,9 @@ function playPeelSound() {
 
 export function TestimonialBoard({ items, scale = 1 }: { items: Testimonial[]; scale?: number }) {
   const [deck, setDeck] = useState<Deck>(() => ({
-    visible: items.slice(0, 2).map((_, index) => index),
-    remaining: items.length === 1 ? [0] : items.slice(2).map((_, index) => index + 2),
-    peeling: items.slice(0, 2).map(() => null),
+    visible: items.slice(0, 4).map((_, index) => index),
+    remaining: items.length === 1 ? [0] : items.slice(4).map((_, index) => index + 4),
+    peeling: items.slice(0, 4).map(() => null),
   }))
   const deckRef = useRef(deck)
   const [announcement, setAnnouncement] = useState('')
@@ -101,11 +102,32 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
   const suppressClick = useRef(false)
   const finishRef = useRef(onFinish)
   const nextButton = useRef<HTMLButtonElement>(null)
+  const expandButton = useRef<HTMLButtonElement>(null)
+  const [expanded, setExpanded] = useState(false)
+  const quoteId = useId()
+  const { name, quote, highlight, role, photo, linkedin } = current
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
+  const cutoff = 64
+  const characters = Array.from(quote)
+  const prefix = characters.slice(0, cutoff).join('')
+  const lastSpace = prefix.lastIndexOf(' ')
+  const excerpt = characters.length > cutoff && lastSpace >= cutoff / 2 ? prefix.slice(0, lastSpace) : prefix
+  const isShortened = excerpt.length < quote.length
+  const displayedQuote = expanded || !isShortened ? quote : excerpt
+  const highlighted = highlight && displayedQuote.endsWith(highlight) ? highlight : ''
   finishRef.current = onFinish
 
   useLayoutEffect(() => {
-    if (document.activeElement === nextButton.current) nextButton.current?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+    setExpanded(false)
   }, [current])
+
+  useLayoutEffect(() => {
+    if (document.activeElement === nextButton.current) nextButton.current?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  }, [current, expanded])
+
+  useLayoutEffect(() => {
+    if (document.activeElement === expandButton.current) expandButton.current?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  }, [expanded])
 
   useEffect(() => {
     if (!peeling) return
@@ -114,11 +136,9 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
   }, [peeling])
 
   return (
-    <section className="testimonial-stack" aria-label={`Recommendation from ${current.name}`}>
+    <section className={`testimonial-stack${expanded ? ' is-expanded' : ''}`} aria-label={`Recommendation from ${current.name}`}>
       {underneath && (
-        <div className="testimonial-note testimonial-note-under" aria-hidden="true">
-          <TestimonialCard testimonial={underneath} mini decorative />
-        </div>
+        <div className="testimonial-note testimonial-note-under" aria-hidden="true" />
       )}
       <div
         className={`testimonial-note${peeling ? ' is-peeling' : ''}${canPeel && !peeling ? ' can-peel' : ''}`}
@@ -156,7 +176,20 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
           if (canPeel && !peeling) onPeel()
         }}
       >
-        <TestimonialCard testimonial={current} mini />
+        <figure className="testimonial-print">
+          <div className="testimonial-print-photo">
+            {photo ? <img src={photo} alt="" draggable={false} /> : <span aria-hidden="true">{initials}</span>}
+          </div>
+          <blockquote className="testimonial-quote" id={quoteId}>
+            {highlighted ? <>{displayedQuote.slice(0, -highlighted.length)}<em>{highlighted}</em></> : displayedQuote}{!expanded && isShortened && '…'}
+          </blockquote>
+          <figcaption className="testimonial-print-person">
+            <strong className="testimonial-author">{name}</strong>
+            {role && <span className="testimonial-role">{role}</span>}
+            {linkedin && <a className="testimonial-link" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={linkedin.includes('/in/') ? `View ${name}'s LinkedIn profile` : `View ${name}'s recommendation on LinkedIn`}>LinkedIn ↗</a>}
+          </figcaption>
+          {isShortened && <button ref={expandButton} className="testimonial-expand" type="button" aria-expanded={expanded} aria-controls={quoteId} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : 'Read full quote'}</button>}
+        </figure>
       </div>
       <button ref={nextButton} type="button" className="testimonial-peel" onClick={onPeel}
         aria-label={`Next recommendation after ${current.name}`}
