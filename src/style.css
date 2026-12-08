@@ -30,17 +30,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .header-right a { color: #343531; text-decoration: none; pointer-events: auto; }
 .header-right a:hover { text-decoration: underline; }
 
-.board { position: absolute; display: flex; flex-direction: column; text-align: left; padding: 12px 10px; border: 0; background: #30312f url('./assets/graphite.webp') repeat; background-size: 80px 80px; color: #f0f0eb; cursor: pointer; transition: filter 180ms ease; }
-.board:hover, .board:focus-visible { filter: brightness(1.18); }
+.board { position: absolute; display: flex; flex-direction: column; text-align: left; padding: 12px 10px; border: 0; background: transparent; color: #242522; cursor: pointer; transition: background-color 180ms ease; }
+.board:hover, .board:focus-visible { background-color: #7772; }
+.board:focus-visible { outline: 1px solid #242522; outline-offset: -2px; box-shadow: none; }
 .board-name { font-family: Georgia, serif; font-size: 14px; letter-spacing: -.04em; }
 .board.board-hidden { pointer-events: none; }
 .board-name, .board-preview { transition: opacity 500ms ease; }
 .board-hidden .board-name, .board-hidden .board-preview { opacity: 0; }
 .board-preview { flex: 1; min-height: 0; width: 100%; pointer-events: none; }
 .board-preview-projects { display: grid; grid-template-columns: repeat(2, 36%); justify-content: center; align-content: center; gap: 4px; }
-.preview-project-note { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; aspect-ratio: 1; padding: 3px; overflow-wrap: anywhere; color: #f5f4ed; font: 4px/1.2 Arial, sans-serif; background: #30312f; border: .5px solid #62635d; box-shadow: 2px 3px 4px #0007; }
-.preview-project-logo { display: block; width: 90%; height: 7px; object-fit: contain; object-position: left center; opacity: .8; }
-.preview-project-logo-zone { height: 11px; }
+.preview-project-note { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; aspect-ratio: 1; padding: 3px; overflow-wrap: anywhere; color: #242522; font: 4px/1.2 Arial, sans-serif; background: #f7f7f5; border: .5px solid #92928d; box-shadow: 1px 2px 3px #0003; }
+.preview-project-logo { display: block; width: 90%; height: 7px; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(0); opacity: .8; }
+.preview-project-logo-zone { height: 11px; filter: grayscale(1); }
 .preview-project-mark { font: 700 5px/1 Arial, sans-serif; letter-spacing: -.02em; }
 .board-preview-testimonials, .board-preview-cv { display: flex; align-items: center; }
 .board-preview-testimonials { flex-direction: column; justify-content: center; gap: 4px; }
@@ -66,25 +67,25 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .board-ui { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
 .board-message { position: absolute; bottom: 34px; left: 4.5%; max-width: 350px; color: #555751; font-size: 12px; line-height: 1.5; }
 .board-message p { margin: 6px 0; }
-.board-detail { position: absolute; display: flex; flex-direction: column; padding: 8px; background: #30312f url('./assets/graphite.webp') repeat; background-size: 80px 80px; color: #f0efe9; overflow: hidden; opacity: 0; transform: scale(.96); pointer-events: none; transition: opacity 500ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1); }
+.board-detail { position: absolute; display: flex; flex-direction: column; padding: 8px; background: transparent; color: #242522; overflow: hidden; opacity: 0; transform: scale(.96); pointer-events: none; transition: opacity 500ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1); }
 .board-detail-active { pointer-events: auto; }
 .board-detail-visible { opacity: 1; transform: none; }
 .board-detail-testimonials { transform: none; }
-.board-detail :focus-visible { outline: 1.2px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 2px #242522; }
+.board-detail :focus-visible { outline: 1.2px solid #242522; outline-offset: 1px; box-shadow: 0 0 0 2px #fff; }
 .board-detail-header { position: relative; flex-shrink: 0; padding-bottom: 5px; }
 .board-detail-header h1 { margin: 0; font: 400 14px/1 Georgia, serif; letter-spacing: -.04em; }
 
 .project-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 40%)); justify-content: center; align-content: safe center; gap: 4px; flex: 1; min-height: 0; overflow-y: auto; }
-.project-note { width: 100%; aspect-ratio: 1; min-height: max(0px, calc(50 * var(--screen-pixel))); display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 3px; text-align: left; padding: 4px 5px; color: #f5f4ed; background: linear-gradient(160deg, #363735, #282927); border: .5px solid #62635d; box-shadow: 2px 3px 4px #0007; cursor: pointer; transition: transform 180ms ease, background 180ms ease; }
-.project-note:hover { background: #41423f; }
-.board-detail .project-note:focus-visible { outline: max(.5px, calc(2 * var(--screen-pixel))) solid #fff; outline-offset: calc(-1 * max(.5px, calc(2 * var(--screen-pixel)))); box-shadow: 2px 3px 4px #0007; }
-.project-note-logo { display: block; width: 90%; height: 11px; flex: none; object-fit: contain; object-position: left center; opacity: .85; }
-.project-note-logo-zone { height: 16px; }
+.project-note { width: 100%; aspect-ratio: 1; min-height: max(0px, calc(50 * var(--screen-pixel))); display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 3px; text-align: left; padding: 4px 5px; color: #242522; background: #f7f7f5; border: .5px solid #92928d; box-shadow: 1px 2px 3px #0003; cursor: pointer; transition: transform 180ms ease, background 180ms ease; }
+.project-note:hover { background: #e7e7e3; }
+.board-detail .project-note:focus-visible { outline: max(.5px, calc(2 * var(--screen-pixel))) solid #242522; outline-offset: calc(-1 * max(.5px, calc(2 * var(--screen-pixel)))); box-shadow: 1px 2px 3px #0003; }
+.project-note-logo { display: block; width: 90%; height: 11px; flex: none; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(0); opacity: .85; }
+.project-note-logo-zone { height: 16px; filter: grayscale(1); }
 .project-note-mark { font: 700 8px/1 Arial, sans-serif; letter-spacing: -.02em; }
-.project-note-subtitle { font-size: max(4px, calc(12 * var(--screen-pixel))); line-height: 1.3; color: #dedfd7; overflow-wrap: anywhere; }
+.project-note-subtitle { font-size: max(4px, calc(12 * var(--screen-pixel))); line-height: 1.3; color: #343531; overflow-wrap: anywhere; }
 
 .testimonial-list { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 5px; flex: 1; min-height: 0; width: 100%; margin-top: 4px; padding: 1px 3px 3px 1px; overflow-y: auto; }
-.testimonial-hint { align-self: center; margin: 0 0 2px; color: #e5e3d9; font: 400 max(3.5px, calc(11 * var(--screen-pixel)))/1.35 Arial, sans-serif; text-align: center; }
+.testimonial-hint { align-self: center; margin: 0 0 2px; color: #343531; font: 400 max(3.5px, calc(11 * var(--screen-pixel)))/1.35 Arial, sans-serif; text-align: center; }
 .testimonial-stack { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; width: 88%; flex: none; }
 .testimonial-note { position: relative; z-index: 1; grid-area: 1 / 1; width: 100%; min-width: 0; padding: 5px 6px; background: #f4f2eb; color: #292a27; box-shadow: 1px 2px 0 #d8d6ca, 2px 4px 0 #aaa99f, 4px 6px 9px #0005; border: .5px solid #d5d2c7; touch-action: pan-y; transition: transform 200ms ease; }
 .testimonial-note-under { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
