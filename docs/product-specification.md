@@ -52,6 +52,9 @@ The architecture may accommodate future ambient animation without redesign.
   the supplied personal website's case studies; Rossmann currently uses the CV,
   and MyDarize needs project details.
 - Missing testimonial LinkedIn profile URLs.
+- Confirm publication permission and provenance for testimonial portraits;
+  several existing color files contain circular crops rather than full-square
+  photographs.
 - Confirm publication details for the supplied CV before release.
 - Desired deployment host/domain and any constraints on asset size, privacy,
   analytics, or content ownership.

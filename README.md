@@ -21,7 +21,7 @@ The approved technical plan and backlog are in `docs/`.
 
 Project notes and the testimonial list live in `src/content.ts`; the imported
 case studies live in `src/case-studies.ts`.
-Each testimonial can include a role, highlighted closing phrase, photo and LinkedIn URL alongside its quote and name.
+Each testimonial can include a role, highlighted closing phrase, photo and LinkedIn URL alongside its quote and name. The room board uses supplied color source images separately from the social editor's existing photos.
 Click outside a focused board or activate the header logo to return to the room,
 or select another visible
 board to switch directly. Board content sits over the scanned illustration and

@@ -311,7 +311,7 @@ export function App() {
                         <svg className="testimonial-string" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M 0 2 Q 200 48 400 2" /></svg>
                         {testimonials.slice(row * 4, row * 4 + 4).map((item) => (
                           <span className="preview-testimonial-note" key={item.name}>
-                            <span className="preview-testimonial-photo">{item.photo && <img src={item.photo} alt="" />}</span>
+                            <span className="preview-testimonial-photo">{(item.boardPhoto || item.photo) && <img src={item.boardPhoto || item.photo} alt="" />}</span>
                             <span className="preview-testimonial-name">{item.name}</span>
                           </span>
                         ))}

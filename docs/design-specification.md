@@ -49,7 +49,9 @@ document content are also HTML positioned on the original boards.
   project names in their accessible labels.
 - Testimonials hang as paper photo prints from two curved pencil strings.
   The focused board shows four columns on desktop and reflows on small screens;
-  each print has a grayscale portrait, attribution and verbatim quote excerpt.
+  each print has a square color source portrait, verbatim quote excerpt and
+  smaller attribution, in that order. Some source portraits already contain
+  circular crops; uncropped versions are not available in the repository.
   Prints with supplied LinkedIn URLs are whole-card links; others are static.
   Prints gently respond to nearby mouse movement unless reduced motion is
   requested. The board scrolls rather than clipping content. A separate local editor produces social

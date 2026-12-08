@@ -73,11 +73,10 @@ function TestimonialPrint({ item }: { item: Testimonial }) {
   const content = <>
     <span className="testimonial-clip" aria-hidden="true" />
     <div className="testimonial-print-photo">
-      {item.photo ? <img src={item.photo} alt="" draggable={false} /> : <span aria-hidden="true">{initials}</span>}
+      {item.boardPhoto || item.photo ? <img src={item.boardPhoto || item.photo} alt="" draggable={false} /> : <span aria-hidden="true">{initials}</span>}
     </div>
-    <strong className="testimonial-author">{item.name}{item.linkedin && <span className="testimonial-arrow" aria-hidden="true"> ↗</span>}</strong>
-    {item.role && <span className="testimonial-role">{item.role}</span>}
     <p className="testimonial-subtitle">{excerpt}{excerpt.length < item.quote.length && '…'}</p>
+    <span className="testimonial-author">{item.name}{item.role && <> | {item.role}</>}</span>
   </>
 
   return (
