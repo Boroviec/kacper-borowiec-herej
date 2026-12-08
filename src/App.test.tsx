@@ -362,7 +362,9 @@ describe('room interaction', () => {
     expect(stacks[1].querySelector('.testimonial-note-under')?.textContent).toContain('Third test quote')
     expect(stacks[0].querySelector('.testimonial-note-under')?.getAttribute('aria-hidden')).toBe('true')
     expect(stacks[0].querySelector('.testimonial-note-under button, .testimonial-note-under a')).toBeNull()
-    expect(stacks[0].querySelector('.testimonial-peel')?.textContent).toBe('')
+    expect(container.querySelector('.testimonial-hint')?.textContent).toContain('Next for more')
+    expect(stacks[0].querySelector('.testimonial-peel')?.textContent).toBe('Next →')
+    expect(stacks[0].querySelector('.testimonial-peel')?.getAttribute('aria-label')).toBe('Next recommendation after Test A')
     const finish = (element: HTMLElement) => {
       const event = new Event('animationend', { bubbles: true })
       Object.defineProperty(event, 'animationName', { value: 'testimonial-peel' })

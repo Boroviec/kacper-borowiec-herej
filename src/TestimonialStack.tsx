@@ -75,6 +75,7 @@ export function TestimonialBoard({ items, scale = 1, active = true }: { items: T
   return (
     <>
       <div className="testimonial-list" role="region" aria-label="Testimonials">
+        <p className="testimonial-hint">Select a quote to read · Next for more</p>
         {deck.visible.map((item, slot) => {
           const next = items.length === 2
             ? deck.peeling.some((value) => value !== null) ? null : deck.visible[1 - slot]
@@ -164,8 +165,8 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
         <TestimonialCard testimonial={current} mini onRead={onRead} />
         <button type="button" className="testimonial-read" onClick={onRead} aria-label={`Read recommendation from ${current.name}`}>Read quote</button>
         <button type="button" className="testimonial-peel" onClick={onPeel}
-          aria-label={`Peel recommendation from ${current.name}`}
-          aria-disabled={!canPeel || peeling} />
+          aria-label={`Next recommendation after ${current.name}`}
+          aria-disabled={!canPeel || peeling}>Next <span aria-hidden="true">→</span></button>
       </div>
     </section>
   )
