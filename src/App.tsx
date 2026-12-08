@@ -306,13 +306,15 @@ export function App() {
                 )}
                 {board === 'testimonials' && (
                   <span className="board-preview board-preview-testimonials" aria-hidden="true">
-                    {testimonials.slice(0, 4).map((item) => (
-                      <span className="preview-testimonial-note" key={item.name}>
-                        <span className="preview-testimonial-photo">{item.photo && <img src={item.photo} alt="" />}</span>
-                        <span className="preview-testimonial-quote">{item.quote}</span>
-                        <span className="preview-testimonial-footer">
-                          <span className="preview-testimonial-name">{item.name}</span>
-                        </span>
+                    {[0, 1].map((row) => (
+                      <span className="preview-testimonial-row" key={row}>
+                        <svg className="testimonial-string" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M 0 2 Q 200 48 400 2" /></svg>
+                        {testimonials.slice(row * 4, row * 4 + 4).map((item) => (
+                          <span className="preview-testimonial-note" key={item.name}>
+                            <span className="preview-testimonial-photo">{item.photo && <img src={item.photo} alt="" />}</span>
+                            <span className="preview-testimonial-name">{item.name}</span>
+                          </span>
+                        ))}
                       </span>
                     ))}
                   </span>
@@ -357,7 +359,7 @@ export function App() {
                   ))}
                 </div>
               )}
-              {board === 'testimonials' && <TestimonialBoard items={testimonials} scale={board === activeBoard ? camera.scale : boardScales.current[board] ?? camera.scale} />}
+              {board === 'testimonials' && <TestimonialBoard items={testimonials} />}
               {board === 'cv' && <CvPreview />}
             </section>
           ))}

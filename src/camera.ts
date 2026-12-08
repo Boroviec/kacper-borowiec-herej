@@ -51,6 +51,14 @@ export function roomCenter(camera: Camera, viewport: Viewport): number {
 
 export function boardCamera(viewport: Viewport, board: Board): Camera {
   const target = BOARDS[board]
+  if (board === 'testimonials' && viewport.width >= 1000 && viewport.height >= 700) {
+    const scale = Math.max(roomScale(viewport), Math.min(viewport.width / (target.width * 1.1), viewport.height / (target.height * 1.05)))
+    return clampCamera({
+      scale,
+      x: viewport.width / 2 - (target.x + target.width / 2) * scale,
+      y: viewport.height / 2 - (target.y + target.height / 2) * scale,
+    }, viewport)
+  }
   const scale = Math.max(
     roomScale(viewport),
     Math.min(viewport.width / (target.width * 1.1), viewport.height / (target.height * 1.4)),

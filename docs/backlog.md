@@ -51,17 +51,15 @@ Acceptance:
 - Falck, ZONE and 7N use the supplied personal website's case studies; Rossmann
   uses the CV and MyDarize needs article content.
 
-## 4. Testimonial stack
+## 4. Testimonial board
 
 Depends on the prototype's board infrastructure; approved testimonials are
 needed for publication.
 
 Acceptance:
-- Up to two real approved recommendations are shown without scrolling.
-  Mouse, touch and keyboard peeling reveals unseen notes, then begins another
-  cycle without duplicating visible notes, with animation and gesture-triggered
-  sticky-note sound. Short screens provide
-  a readable quote overlay. Controls and focus are labelled/visible.
+- Seven supplied recommendations appear as hanging prints in two desktop rows,
+  reflowing and scrolling on small screens. Their complete quotes expand inline;
+  controls and focus are labelled/visible. An eighth recommendation is pending.
 - Empty and single-testimonial states work without broken controls. Reduced
   motion and touch/keyboard interaction are verified.
 - Selected testimonials include supplied portraits; missing LinkedIn links remain pending.

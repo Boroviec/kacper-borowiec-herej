@@ -42,6 +42,15 @@ describe('camera', () => {
     }
   })
 
+  it('gives the desktop testimonial board more room while retaining its frame', () => {
+    const viewport = { width: 1440, height: 900 }
+    const testimonial = boardCamera(viewport, 'testimonials')
+    const projects = boardCamera(viewport, 'projects')
+    expect(testimonial.scale).toBeGreaterThan(projects.scale)
+    expect(BOARDS.testimonials.width * testimonial.scale).toBeGreaterThan(600)
+    expect(BOARDS.testimonials.height * testimonial.scale).toBeLessThan(viewport.height)
+  })
+
   it('keeps board labels vertically visible in a short, wide room viewport', () => {
     const viewport = { width: 700, height: 135 }
     const camera = roomCamera(viewport)
