@@ -128,7 +128,7 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
       <div
         ref={note}
         className={`testimonial-note${compact ? ' is-compact' : ''}${peeling ? ' is-peeling' : ''}${canPeel && !peeling ? ' can-peel' : ''}`}
-        style={peeling ? undefined : { transform: `translateX(${offset / scale}px) rotate(${offset / 35}deg)` }}
+        style={peeling || offset === 0 ? undefined : { transform: `translateX(${offset / scale}px) rotate(${offset / 35}deg)` }}
         onAnimationEnd={(event) => {
           if (event.animationName === 'testimonial-peel') onFinish()
         }}

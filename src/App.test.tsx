@@ -136,6 +136,17 @@ describe('room interaction', () => {
     expect(container.querySelector('.project-note')?.getAttribute('aria-label')).toBe('Falck: Uber for Ambulance')
   })
 
+  it('keeps layout zoom and the fallback camera at the same position', () => {
+    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    const scene = container.querySelector<HTMLElement>('.scene')!
+    const scale = Number(scene.style.getPropertyValue('--camera-scale'))
+    for (const axis of ['x', 'y']) {
+      const position = parseFloat(scene.style.getPropertyValue(`--camera-${axis}`))
+      const zoomPosition = parseFloat(scene.style.getPropertyValue(`--camera-zoom-${axis}`))
+      expect(zoomPosition * scale).toBeCloseTo(position)
+    }
+  })
+
   it('keeps board labels simple and uses the logo to return to the room', () => {
     const board = container.querySelector<HTMLButtonElement>('.board-projects')!
     expect(board.querySelector('.board-name')?.textContent).toBe('Projects')
@@ -170,7 +181,7 @@ describe('room interaction', () => {
     const stage = container.querySelector<HTMLElement>('.stage')!
     const next = container.querySelector<HTMLButtonElement>('.board-testimonials')!
     const scene = container.querySelector<HTMLElement>('.scene')!
-    const originalTransform = scene.style.transform
+    const originalX = scene.style.getPropertyValue('--camera-x')
     const savedCenter = window.history.state.roomCenter
     stage.setPointerCapture = () => {}
     act(() => {
@@ -180,7 +191,7 @@ describe('room interaction', () => {
       next.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
     })
     expect(window.location.pathname).toBe('/projects')
-    expect(scene.style.transform).not.toBe(originalTransform)
+    expect(scene.style.getPropertyValue('--camera-x')).not.toBe(originalX)
     expect(window.history.state.roomCenter).toBe(savedCenter)
   })
 

@@ -218,7 +218,15 @@ export function App() {
       >
         <div
           className={`scene ${dragging ? 'scene-dragging' : ''}`}
-          style={{ width: ROOM.width, height: ROOM.height, transform: `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.scale})` }}
+          style={{
+            width: ROOM.width,
+            height: ROOM.height,
+            '--camera-x': `${camera.x}px`,
+            '--camera-y': `${camera.y}px`,
+            '--camera-zoom-x': `${camera.x / camera.scale}px`,
+            '--camera-zoom-y': `${camera.y / camera.scale}px`,
+            '--camera-scale': camera.scale,
+          } as CSSProperties}
         >
           <RoomArt />
           {(Object.keys(BOARDS) as Board[]).map((board) => {
