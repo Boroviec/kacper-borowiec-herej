@@ -23,7 +23,7 @@ export function TestimonialBoard({ items, scale = 1, active = true }: { items: T
     peeling: items.slice(0, 2).map(() => null),
   }))
   const deckRef = useRef(deck)
-  const [reading, setReading] = useState<Testimonial | null>(null)
+  const [reading, setReading] = useState<number | null>(null)
 
   useEffect(() => {
     if (!active) setReading(null)
@@ -85,11 +85,11 @@ export function TestimonialBoard({ items, scale = 1, active = true }: { items: T
             <TestimonialStack key={slot} current={items[item]} scale={scale}
               underneath={underneath === null ? null : items[underneath]}
               peeling={deck.peeling[slot] !== null} canPeel={next !== null}
-              onPeel={() => peel(slot)} onFinish={() => finishPeel(slot)} onRead={() => setReading(items[item])} />
+              onPeel={() => peel(slot)} onFinish={() => finishPeel(slot)} onRead={() => setReading(item)} />
           )
         })}
       </div>
-      {active && reading && <TestimonialDialog current={reading} onClose={() => setReading(null)} />}
+      {active && reading !== null && <TestimonialDialog items={items} index={reading} onNavigate={setReading} onClose={() => setReading(null)} />}
     </>
   )
 }
@@ -202,11 +202,22 @@ function useCompactNote(item: Testimonial | null, scale: number) {
   return [note, compact] as const
 }
 
-function TestimonialDialog({ current, onClose }: { current: Testimonial; onClose: () => void }) {
+function TestimonialDialog({ items, index, onNavigate, onClose }: {
+  items: Testimonial[]
+  index: number
+  onNavigate: (index: number) => void
+  onClose: () => void
+}) {
   const dialog = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
   const close = useRef<HTMLButtonElement>(null)
   const closeRef = useRef(onClose)
+  const current = items[index]
   closeRef.current = onClose
+
+  useEffect(() => {
+    content.current?.scrollTo?.(0, 0)
+  }, [index])
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
@@ -218,7 +229,7 @@ function TestimonialDialog({ current, onClose }: { current: Testimonial; onClose
         event.preventDefault()
         closeRef.current()
       } else if (event.key === 'Tab' && dialog.current) {
-        const focusable = Array.from(dialog.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'))
+        const focusable = Array.from(dialog.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]'))
         if (event.shiftKey && document.activeElement === focusable[0]) {
           event.preventDefault()
           focusable[focusable.length - 1]?.focus()
@@ -240,10 +251,23 @@ function TestimonialDialog({ current, onClose }: { current: Testimonial; onClose
     <div className="dialog-backdrop" onClick={(event) => event.stopPropagation()}>
       <div className="testimonial-dialog" role="dialog" aria-modal="true" aria-label={`Recommendation from ${current.name}`} ref={dialog}>
         <div className="dialog-bar">
-          <span aria-hidden="true" />
+          <span>Kind words <span className="testimonial-count">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span></span>
           <button ref={close} type="button" onClick={onClose} aria-label="Close recommendation">Close <span aria-hidden="true">×</span></button>
         </div>
-        <TestimonialCard testimonial={current} />
+        <div className="testimonial-dialog-content" ref={content} tabIndex={0} aria-live="polite" aria-atomic="true">
+          <TestimonialCard testimonial={current} />
+        </div>
+        {items.length > 1 && (
+          <nav className="testimonial-navigation" aria-label="Browse recommendations">
+            <button type="button" onClick={() => onNavigate((index - 1 + items.length) % items.length)}>
+              <span aria-hidden="true">←</span> Previous
+            </button>
+            <span>More kind words</span>
+            <button type="button" onClick={() => onNavigate((index + 1) % items.length)}>
+              Next <span aria-hidden="true">→</span>
+            </button>
+          </nav>
+        )}
       </div>
     </div>,
     document.body,

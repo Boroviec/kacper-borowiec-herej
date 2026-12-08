@@ -50,13 +50,15 @@ document content are also HTML positioned on the original boards.
 - Testimonials are up to two independently peelable 16:9 notes in a
   non-scrolling column. Each note uses a monochrome paper card with a serif
   quote, divider, portrait, attribution and optional LinkedIn link. Each stack preloads an unseen note underneath, revealed by a
-  folded-corner peel control, animation and a gesture-triggered recording of a
-  sticky note. The control retains an accessible label without visible text;
+  peel control, animation and a gesture-triggered recording of a
+  sticky note. The control has a visible label;
   after each queue is shown, it cycles without duplicating visible notes.
   Room and focused notes have similar proportions; the room previews show quote
   excerpts and compact attribution rather than placeholder lines. When a quote
   cannot fit, a readable quote overlay is available; tapping a visible quote
-  also opens it. A separate local editor produces social images and does not
+  also opens it. The reading overlay provides a counter and previous/next
+  controls for browsing the whole collection without returning to the board.
+  A separate local editor produces social images and does not
   publish website content.
 - Both CV previews use the supplied first-page mockup image. The focused sheet
   opens the PDF, with a separate download.

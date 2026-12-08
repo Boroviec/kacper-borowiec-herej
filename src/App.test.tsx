@@ -450,6 +450,36 @@ describe('room interaction', () => {
     expect(window.location.pathname).toBe('/testimonials')
   })
 
+  it('browses the full testimonial collection in the reading overlay', () => {
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
+    const read = container.querySelectorAll<HTMLButtonElement>('button.testimonial-read')[1]
+    act(() => { read.focus(); read.click() })
+    const dialog = document.querySelector<HTMLElement>('.testimonial-dialog')!
+    const previous = dialog.querySelectorAll<HTMLButtonElement>('.testimonial-navigation button')[0]
+    const next = dialog.querySelectorAll<HTMLButtonElement>('.testimonial-navigation button')[1]
+    expect(dialog.textContent).toContain('02 / 07')
+    expect(dialog.querySelector('[aria-live="polite"]')?.textContent).toContain(testimonials[1].quote)
+    expect(dialog.querySelector('.testimonial-dialog-content')?.getAttribute('tabindex')).toBe('0')
+    act(() => { previous.focus(); previous.click() })
+    expect(document.activeElement).toBe(previous)
+    expect(dialog.getAttribute('aria-label')).toBe(`Recommendation from ${testimonials[0].name}`)
+    expect(dialog.textContent).toContain('01 / 07')
+    act(() => previous.click())
+    expect(dialog.textContent).toContain('07 / 07')
+    expect(dialog.textContent).toContain(testimonials[6].quote)
+    act(() => next.click())
+    expect(dialog.textContent).toContain('01 / 07')
+    act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+    expect(document.activeElement).toBe(read)
+  })
+
+  it('omits collection navigation for a single recommendation', () => {
+    act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 1)} />))
+    act(() => container.querySelector<HTMLButtonElement>('button.testimonial-read')!.click())
+    expect(document.querySelector('.testimonial-dialog')?.textContent).toContain('01 / 01')
+    expect(document.querySelector('.testimonial-navigation')).toBeNull()
+  })
+
   it('dismisses the testimonial overlay immediately when navigating away', () => {
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
     act(() => container.querySelector<HTMLButtonElement>('button.testimonial-read')!.click())
