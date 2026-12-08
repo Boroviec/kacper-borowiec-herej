@@ -330,7 +330,7 @@ export function App() {
                   ))}
                 </div>
               )}
-              {board === 'testimonials' && <TestimonialBoard items={testimonials} scale={board === activeBoard ? camera.scale : boardScales.current[board] ?? camera.scale} active={board === activeBoard} />}
+              {board === 'testimonials' && <TestimonialBoard items={testimonials} scale={board === activeBoard ? camera.scale : boardScales.current[board] ?? camera.scale} />}
               {board === 'cv' && <CvPreview />}
             </section>
           ))}

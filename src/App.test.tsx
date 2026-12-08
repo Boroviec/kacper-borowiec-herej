@@ -435,78 +435,22 @@ describe('room interaction', () => {
     expect(stacks[1].querySelector('.testimonial-peel')?.getAttribute('aria-disabled')).toBe('false')
   })
 
-  it('opens and dismisses a readable testimonial with focus restored', () => {
+  it('shows the full quote and profile link inline without opening a dialog', () => {
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    const read = container.querySelector<HTMLButtonElement>('button.testimonial-read')!
-    act(() => { read.focus(); read.click() })
-    expect(document.querySelector('[role="dialog"]')?.textContent).toContain(testimonials[0].quote)
-    expect(document.querySelector('[role="dialog"] .testimonial-link .linkedin-mark')).not.toBeNull()
-    expect(document.querySelector('[role="dialog"] .testimonial-link')?.textContent).not.toContain('↗')
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close recommendation')
-    expect(container.querySelector<HTMLElement>('.app')?.inert).toBe(true)
-    act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
-    expect(document.querySelector('[role="dialog"]')).toBeNull()
-    expect(document.activeElement).toBe(read)
-    expect(window.location.pathname).toBe('/testimonials')
-  })
-
-  it('dismisses the testimonial overlay immediately when navigating away', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    act(() => container.querySelector<HTMLButtonElement>('button.testimonial-read')!.click())
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
+    const note = container.querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
+    const quote = note.querySelector<HTMLElement>('blockquote')!
+    expect(quote.textContent).toBe(testimonials[0].quote)
+    expect(note.querySelector('.testimonial-link')?.getAttribute('aria-label')).toBe("View Krzysztof Krzeszowski's LinkedIn profile")
+    note.setPointerCapture = vi.fn()
     act(() => {
-      window.history.replaceState(null, '', '/')
-      window.dispatchEvent(new PopStateEvent('popstate'))
+      quote.dispatchEvent(new TestPointerEvent('pointerdown', { bubbles: true, pointerId: 1 }))
+      quote.click()
     })
+    expect(note.setPointerCapture).not.toHaveBeenCalled()
     expect(document.querySelector('[role="dialog"]')).toBeNull()
-    expect(container.querySelector<HTMLElement>('.app')?.inert).toBe(false)
-  })
-
-  it('falls back when two preview lines do not fit and restores the preview on resize', () => {
-    let quoteHeight = 30
-    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) {
-      return this.classList.contains('testimonial-quote') ? quoteHeight : 100
-    })
-    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200)
-    const computed = window.getComputedStyle
-    vi.spyOn(window, 'getComputedStyle').mockImplementation((element) => {
-      const style = computed(element)
-      if (element.classList.contains('testimonial-quote')) Object.defineProperty(style, 'lineHeight', { value: '20px' })
-      return style
-    })
-    const items = testimonials.slice(0, 1)
-    act(() => root.render(<TestimonialBoard items={items} scale={1} />))
-    const note = container.querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
-    expect(note.classList.contains('is-compact')).toBe(true)
-    act(() => note.querySelector<HTMLButtonElement>('.testimonial-read')!.click())
-    expect(document.querySelector('[role="dialog"]')?.textContent).toContain(items[0].quote)
-    act(() => document.querySelector<HTMLButtonElement>('[aria-label="Close recommendation"]')!.click())
-    quoteHeight = 50
-    act(() => window.dispatchEvent(new Event('resize')))
-    expect(note.classList.contains('is-compact')).toBe(false)
-  })
-
-  it('falls back when the preview area would clip its minimum-sized read target', () => {
-    let quoteHeight = 38
-    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) {
-      return this.classList.contains('testimonial-quote') ? quoteHeight : 100
-    })
-    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200)
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-      return { height: this.classList.contains('testimonial-quote') ? quoteHeight : 44 } as DOMRect
-    })
-    const computed = window.getComputedStyle
-    vi.spyOn(window, 'getComputedStyle').mockImplementation((element) => {
-      const style = computed(element)
-      if (element.classList.contains('testimonial-quote')) Object.defineProperty(style, 'lineHeight', { value: '15px' })
-      return style
-    })
-    act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 1)} />))
-    const note = container.querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
-    expect(note.classList.contains('is-compact')).toBe(true)
-    quoteHeight = 44
-    act(() => window.dispatchEvent(new Event('resize')))
-    expect(note.classList.contains('is-compact')).toBe(false)
+    expect(note.classList.contains('is-peeling')).toBe(false)
+    expect(window.location.pathname).toBe('/testimonials')
+    expect(container.querySelector('.testimonial-list')?.getAttribute('tabindex')).toBe('0')
   })
 
   it('uses the stationary testimonial camera while keeping other board transitions', () => {
@@ -518,36 +462,13 @@ describe('room interaction', () => {
     expect(scene.classList.contains('scene-testimonials')).toBe(false)
   })
 
-  it('preserves long unbroken quotes in the dialog and traps focus', () => {
+  it('preserves long unbroken and highlighted quotes inline', () => {
     const quote = `Start ${'unbroken'.repeat(100)} end`
-    act(() => root.render(<TestimonialBoard items={[{ name: 'Test Person', quote, linkedin: 'https://linkedin.com/in/test' }]} />))
-    const read = container.querySelector<HTMLButtonElement>('.testimonial-quote-button')!
-    expect(read.getAttribute('aria-label')).toContain(quote)
-    act(() => { read.focus(); read.click() })
-    const dialog = document.querySelector<HTMLElement>('.testimonial-dialog')!
-    expect(dialog.querySelector('blockquote')?.textContent).toBe(quote)
-    const link = dialog.querySelector<HTMLAnchorElement>('.testimonial-link')!
-    const close = dialog.querySelector<HTMLButtonElement>('.dialog-bar button')!
-    act(() => {
-      link.focus()
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
-    })
-    expect(document.activeElement).toBe(close)
-    act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })))
-    expect(document.activeElement).toBe(link)
-    act(() => close.click())
-    expect(document.activeElement).toBe(read)
-  })
-
-  it('keeps the complete highlighted quote inside the preview read target', () => {
-    const item = testimonials.find((testimonial) => testimonial.highlight)!
-    act(() => root.render(<TestimonialBoard items={[item]} />))
-    const button = container.querySelector<HTMLButtonElement>('.testimonial-quote-button')!
-    const preview = button.querySelector('.testimonial-quote-preview')!
-    expect(preview.textContent).toBe(item.quote)
-    expect(preview.querySelector('em')?.textContent).toBe(item.highlight)
-    act(() => button.click())
-    expect(document.querySelector('.testimonial-dialog blockquote')?.textContent).toBe(item.quote)
+    act(() => root.render(<TestimonialBoard items={[{ name: 'Test Person', quote, highlight: 'end', linkedin: 'https://linkedin.com/in/test' }]} />))
+    const note = container.querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
+    expect(note.querySelector('blockquote')?.textContent).toBe(quote)
+    expect(note.querySelector('blockquote em')?.textContent).toBe('end')
+    expect(note.querySelector('.testimonial-link')?.getAttribute('href')).toBe('https://linkedin.com/in/test')
   })
 
   it('finishes a peel if the animation completion event is missed', () => {

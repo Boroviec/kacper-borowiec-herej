@@ -1,5 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useEffect, useRef, useState } from 'react'
 import type { Testimonial } from './content'
 import { TestimonialCard } from './TestimonialCard'
 import peelSound from './assets/sticky-note-peel.wav'
@@ -16,19 +15,13 @@ function playPeelSound() {
   }
 }
 
-export function TestimonialBoard({ items, scale = 1, active = true }: { items: Testimonial[]; scale?: number; active?: boolean }) {
+export function TestimonialBoard({ items, scale = 1 }: { items: Testimonial[]; scale?: number }) {
   const [deck, setDeck] = useState<Deck>(() => ({
     visible: items.slice(0, 2).map((_, index) => index),
     remaining: items.length === 1 ? [0] : items.slice(2).map((_, index) => index + 2),
     peeling: items.slice(0, 2).map(() => null),
   }))
   const deckRef = useRef(deck)
-  const [reading, setReading] = useState<Testimonial | null>(null)
-
-  useEffect(() => {
-    if (!active) setReading(null)
-  }, [active])
-
   const updateDeck = (next: Deck) => {
     deckRef.current = next
     setDeck(next)
@@ -73,28 +66,25 @@ export function TestimonialBoard({ items, scale = 1, active = true }: { items: T
   }
 
   return (
-    <>
-      <div className="testimonial-list" role="region" aria-label="Testimonials">
-        <p className="testimonial-hint">Select a quote to read · Scroll for both · Next for more</p>
-        {deck.visible.map((item, slot) => {
-          const next = items.length === 2
-            ? deck.peeling.some((value) => value !== null) ? null : deck.visible[1 - slot]
-            : deck.remaining[0] ?? null
-          const underneath = deck.peeling[slot] ?? next
-          return (
-            <TestimonialStack key={slot} current={items[item]} scale={scale}
-              underneath={underneath === null ? null : items[underneath]}
-              peeling={deck.peeling[slot] !== null} canPeel={next !== null}
-              onPeel={() => peel(slot)} onFinish={() => finishPeel(slot)} onRead={() => setReading(items[item])} />
-          )
-        })}
-      </div>
-      {active && reading && <TestimonialDialog current={reading} onClose={() => setReading(null)} />}
-    </>
+    <div className="testimonial-list" role="region" aria-label="Testimonials" tabIndex={0}>
+      <p className="testimonial-hint">Scroll to read · Next for more</p>
+      {deck.visible.map((item, slot) => {
+        const next = items.length === 2
+          ? deck.peeling.some((value) => value !== null) ? null : deck.visible[1 - slot]
+          : deck.remaining[0] ?? null
+        const underneath = deck.peeling[slot] ?? next
+        return (
+          <TestimonialStack key={slot} current={items[item]} scale={scale}
+            underneath={underneath === null ? null : items[underneath]}
+            peeling={deck.peeling[slot] !== null} canPeel={next !== null}
+            onPeel={() => peel(slot)} onFinish={() => finishPeel(slot)} />
+        )
+      })}
+    </div>
   )
 }
 
-function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel, onFinish, onRead }: {
+function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel, onFinish }: {
   current: Testimonial
   underneath: Testimonial | null
   scale: number
@@ -102,14 +92,11 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
   canPeel: boolean
   onPeel: () => void
   onFinish: () => void
-  onRead: () => void
 }) {
   const [offset, setOffset] = useState(0)
   const pointer = useRef<{ id: number; x: number } | null>(null)
   const suppressClick = useRef(false)
   const finishRef = useRef(onFinish)
-  const [note, compact] = useCompactNote(current, scale)
-  const [underNote, underCompact] = useCompactNote(underneath, scale)
   finishRef.current = onFinish
 
   useEffect(() => {
@@ -121,20 +108,18 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
   return (
     <section className="testimonial-stack" aria-label={`Recommendation from ${current.name}`}>
       {underneath && (
-        <div ref={underNote} className={`testimonial-note testimonial-note-under${underCompact ? ' is-compact' : ''}`} aria-hidden="true">
+        <div className="testimonial-note testimonial-note-under" aria-hidden="true">
           <TestimonialCard testimonial={underneath} mini decorative />
-          <span className="testimonial-read">Read quote</span>
         </div>
       )}
       <div
-        ref={note}
-        className={`testimonial-note${compact ? ' is-compact' : ''}${peeling ? ' is-peeling' : ''}${canPeel && !peeling ? ' can-peel' : ''}`}
+        className={`testimonial-note${peeling ? ' is-peeling' : ''}${canPeel && !peeling ? ' can-peel' : ''}`}
         style={peeling || offset === 0 ? undefined : { transform: `translateX(${offset / scale}px) rotate(${offset / 35}deg)` }}
         onAnimationEnd={(event) => {
           if (event.animationName === 'testimonial-peel') onFinish()
         }}
         onPointerDown={(event) => {
-          if (event.button !== 0 || (event.target as HTMLElement).closest('a, button') || !canPeel || peeling) return
+          if (event.button !== 0 || (event.target as HTMLElement).closest('a, button, .testimonial-quote') || !canPeel || peeling) return
           suppressClick.current = false
           pointer.current = { id: event.pointerId, x: event.clientX }
           event.currentTarget.setPointerCapture(event.pointerId)
@@ -159,101 +144,15 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
             return
           }
           suppressClick.current = false
+          if ((event.target as HTMLElement).closest('.testimonial-quote')) return
           if (canPeel && !peeling) onPeel()
         }}
       >
-        <TestimonialCard testimonial={current} mini onRead={onRead} />
-        <button type="button" className="testimonial-read" onClick={onRead} aria-label={`Read recommendation from ${current.name}`}>Read quote</button>
+        <TestimonialCard testimonial={current} mini />
         <button type="button" className="testimonial-peel" onClick={onPeel}
           aria-label={`Next recommendation after ${current.name}`}
           aria-disabled={!canPeel || peeling}><span className="testimonial-peel-label">Next </span><span className="testimonial-peel-arrow" aria-hidden="true">→</span></button>
       </div>
     </section>
-  )
-}
-
-function useCompactNote(item: Testimonial | null, scale: number) {
-  const note = useRef<HTMLDivElement>(null)
-  const [compact, setCompact] = useState(false)
-
-  useLayoutEffect(() => {
-    const element = note.current
-    if (!element || !item) return
-    const check = () => {
-      const body = element.querySelector<HTMLElement>('.testimonial-body')
-      const quote = element.querySelector<HTMLElement>('.testimonial-quote')
-      if (!body || !quote || !element.clientWidth || !element.clientHeight) return
-      const wasCompact = element.classList.contains('is-compact')
-      element.classList.remove('is-compact')
-      const lineHeight = parseFloat(getComputedStyle(quote).lineHeight)
-      const readButton = quote.querySelector<HTMLElement>('.testimonial-quote-button')
-      const clipsTarget = readButton && quote.getBoundingClientRect().height + .01 < readButton.getBoundingClientRect().height
-      const needsCompact = quote.clientHeight < lineHeight * 2 - 1 ||
-        clipsTarget ||
-        body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1
-      element.classList.toggle('is-compact', wasCompact)
-      setCompact(needsCompact)
-    }
-    check()
-    let cancelled = false
-    void document.fonts?.ready.then(() => { if (!cancelled) check() })
-    const observer = new ResizeObserver(check)
-    observer.observe(element)
-    window.addEventListener('resize', check)
-    return () => {
-      cancelled = true
-      observer.disconnect()
-      window.removeEventListener('resize', check)
-    }
-  }, [item, scale])
-
-  return [note, compact] as const
-}
-
-function TestimonialDialog({ current, onClose }: { current: Testimonial; onClose: () => void }) {
-  const dialog = useRef<HTMLDivElement>(null)
-  const close = useRef<HTMLButtonElement>(null)
-  const closeRef = useRef(onClose)
-  closeRef.current = onClose
-
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null
-    const app = document.querySelector<HTMLElement>('.app')
-    if (app) app.inert = true
-    close.current?.focus()
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        closeRef.current()
-      } else if (event.key === 'Tab' && dialog.current) {
-        const focusable = Array.from(dialog.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'))
-        if (event.shiftKey && document.activeElement === focusable[0]) {
-          event.preventDefault()
-          focusable[focusable.length - 1]?.focus()
-        } else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
-          event.preventDefault()
-          focusable[0]?.focus()
-        }
-      }
-    }
-    document.addEventListener('keydown', handleKey)
-    return () => {
-      document.removeEventListener('keydown', handleKey)
-      if (app) app.inert = false
-      if (previous?.isConnected) previous.focus({ preventScroll: true })
-    }
-  }, [])
-
-  return createPortal(
-    <div className="dialog-backdrop" onClick={(event) => event.stopPropagation()}>
-      <div className="testimonial-dialog" role="dialog" aria-modal="true" aria-label={`Recommendation from ${current.name}`} ref={dialog}>
-        <div className="dialog-bar">
-          <span aria-hidden="true" />
-          <button ref={close} type="button" onClick={onClose} aria-label="Close recommendation">Close <span aria-hidden="true">×</span></button>
-        </div>
-        <TestimonialCard testimonial={current} />
-      </div>
-    </div>,
-    document.body,
   )
 }

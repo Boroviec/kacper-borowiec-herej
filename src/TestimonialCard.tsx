@@ -3,7 +3,7 @@ import '@fontsource/instrument-serif/400.css'
 import '@fontsource/instrument-serif/400-italic.css'
 import './testimonial-card.css'
 
-export function TestimonialCard({ testimonial, mini = false, decorative = false, onRead }: { testimonial: Testimonial; mini?: boolean; decorative?: boolean; onRead?: () => void }) {
+export function TestimonialCard({ testimonial, mini = false, decorative = false }: { testimonial: Testimonial; mini?: boolean; decorative?: boolean }) {
   const { name, quote, highlight, role, photo, linkedin } = testimonial
   const highlighted = highlight && quote.endsWith(highlight) ? highlight : ''
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
@@ -13,9 +13,7 @@ export function TestimonialCard({ testimonial, mini = false, decorative = false,
     <figure className={`testimonial-card${mini ? ' testimonial-card-mini' : ''}`}>
       <div className="testimonial-body">
         <span className="testimonial-opening" aria-hidden="true">“</span>
-        <blockquote className="testimonial-quote">{onRead
-          ? <button className="testimonial-quote-button" type="button" onClick={onRead} aria-label={`Read full recommendation from ${name}: ${quote}`}><span className="testimonial-quote-preview">{highlighted ? <>{quote.slice(0, -highlighted.length)}<em>{highlighted}</em></> : quote}</span></button>
-          : highlighted ? <>{quote.slice(0, -highlighted.length)}<em>{highlighted}</em></> : quote}</blockquote>
+        <blockquote className="testimonial-quote">{highlighted ? <>{quote.slice(0, -highlighted.length)}<em>{highlighted}</em></> : quote}</blockquote>
         <figcaption className="testimonial-attribution">
           <span className="testimonial-avatar">
             {photo ? <img src={photo} alt={name} /> : <span aria-hidden="true">{initials}</span>}
