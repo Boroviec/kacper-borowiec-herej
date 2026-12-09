@@ -29,6 +29,7 @@ export function App() {
   const suppressClick = useRef(false)
   const restoringFocus = useRef(false)
   const [viewport, setViewport] = useState<Viewport>({ width: window.innerWidth, height: window.innerHeight })
+  const [hasDragged, setHasDragged] = useState(false)
   const [route, setRoute] = useState(() => routeFromPath(window.location.pathname))
   const routeRef = useRef(route)
   routeRef.current = route
@@ -52,6 +53,8 @@ export function App() {
   const baseCamera = activeBoard ? boardCamera(viewport, activeBoard) : roomCamera(viewport, center)
   const camera = activeBoard ? clampCamera({ ...baseCamera, x: baseCamera.x + boardOffset }, viewport) : baseCamera
   useCameraMotion(scene, camera, viewport, dragging, setCameraMoving)
+  const inRoom = route === 'room' && !activeBoard
+  const showHint = inRoom && !hasDragged && ROOM.width * camera.scale > viewport.width + 1
 
   const focusRoom = useCallback(() => {
     restoringFocus.current = true
@@ -164,6 +167,7 @@ export function App() {
     if (!current.moved && isDrag(current.x, current.y, event.clientX, event.clientY)) {
       current.moved = true
       setDragging(true)
+      setHasDragged(true)
       event.currentTarget.setPointerCapture(event.pointerId)
     }
     if (!current.moved) return
@@ -199,7 +203,7 @@ export function App() {
     <main className="app" onClick={onRoomClick}>
       <div inert={project !== null}>
       <section
-        className={`stage ${dragging ? 'is-dragging' : ''}`}
+        className={`stage${dragging ? ' is-dragging' : ''}${inRoom ? ' stage-room' : ''}${showHint ? ' stage-peek' : ''}`}
         ref={stage}
         aria-label="Illustrated workspace"
         onPointerDown={onPointerDown}
@@ -336,7 +340,7 @@ export function App() {
 
       {route === 'room' && (
         <>
-          <div className="room-hint" aria-hidden="true"><span>←</span> Drag to explore <span>→</span></div>
+          <div className={`room-hint${showHint ? '' : ' room-hint-hidden'}`} aria-hidden="true"><span>←</span> Drag to explore <span>→</span></div>
           <div className="scene-caption" aria-hidden="true"><span>FIG. 01</span> &nbsp; A WORKSPACE</div>
         </>
       )}
