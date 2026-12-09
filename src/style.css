@@ -21,13 +21,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .room-intro h1 { margin: 0 0 4px; font: 400 23px/1 "Patrick Hand", cursive; letter-spacing: -.02em; }
 .room-intro p { margin: 0; font-family: Alexandria, sans-serif; font-size: 9px; line-height: 1.45; letter-spacing: .01em; color: #4a4b46; }
 .room-intro p + p { margin-top: 3px; }
+.room-intro-link { display: inline-block; margin-top: 6px; color: #343531; font: 600 14px/1 "Caveat", cursive; text-decoration: none; pointer-events: auto; }
+.room-intro-link:hover { text-decoration: underline; text-underline-offset: 2px; }
 
-.header { position: absolute; z-index: 4; left: 0; right: 0; top: 0; padding: 32px 4.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; pointer-events: none; }
-.wordmark { color: #272825; text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: -.06em; pointer-events: auto; }
-.wordmark-dot { color: #85867f; }
-.header-right { display: flex; gap: 24px; align-items: center; }
-.header-right a { display: inline-flex; align-items: center; min-height: 44px; color: #343531; font: 600 19px/1 "Caveat", cursive; text-decoration: none; pointer-events: auto; }
-.header-right a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .board { position: absolute; display: flex; flex-direction: column; text-align: left; padding: 8px; border: 0; background: transparent; color: #242522; cursor: pointer; transition: background-color 180ms ease; }
 .board:hover, .board:focus-visible { background-color: #7772; }
@@ -164,9 +160,7 @@ a.testimonial-print-content:hover { box-shadow: inset 0 0 0 calc(2 * var(--scree
 }
 
 @media (max-width: 700px) {
-  .header { padding: 25px 6%; }
-  .header-right { gap: 18px; }
-  .scene-caption { display: none; }
+      .scene-caption { display: none; }
   .room-hint { bottom: 28px; }
   .board-message { bottom: 27px; left: 6%; right: 6%; }
   .dialog-backdrop { padding: 0; }
