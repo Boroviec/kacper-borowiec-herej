@@ -30,7 +30,7 @@ describe('portfolio', () => {
   it('shows positioning, CV download and links to projects and the workspace', () => {
     render('/')
     expect(container.querySelector('h1')?.textContent).toContain('Product Manager')
-    const cv = link('Download Senior Product Manager CV')!
+    const cv = link('Download CV')!
     expect(cv.getAttribute('href')).toMatch(/\.pdf$/)
     expect(cv.hasAttribute('download')).toBe(true)
     expect(link('Darize / My7N / AgentHub')?.getAttribute('href')).toBe('/projects/darize')
