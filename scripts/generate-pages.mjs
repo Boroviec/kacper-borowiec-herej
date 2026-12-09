@@ -15,6 +15,13 @@ for (const slug of ['darize', 'rossmann', 'falck', 'mydarize', 'time-reporting',
 for (const post of posts) await write(`blog/${post.slug}`, site)
 await writeFile('dist/404.html', site)
 
+// Links shared before the room moved to /interactive/.
+const base = process.env.VITE_BASE_PATH || '/'
+for (const route of ['projects', 'projects/zone', 'testimonials', 'cv']) {
+  const target = `${base}interactive/${route}/`
+  await write(route, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${target}"><link rel="canonical" href="${target}"><title>Redirecting…</title><a href="${target}">Continue to the interactive portfolio</a>\n`)
+}
+
 for (const route of [
   'projects',
   'projects/falk',
