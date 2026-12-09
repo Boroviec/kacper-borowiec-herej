@@ -1,6 +1,5 @@
 import type { Testimonial } from './content'
-import '@fontsource/instrument-serif/400.css'
-import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource/patrick-hand/400.css'
 import './testimonial-card.css'
 
 export function TestimonialCard({ testimonial, mini = false, decorative = false, onRead }: { testimonial: Testimonial; mini?: boolean; decorative?: boolean; onRead?: () => void }) {

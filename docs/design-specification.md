@@ -48,7 +48,7 @@ document content are also HTML positioned on the original boards.
   the room and focused board views. Focused notes show subtitles and retain
   project names in their accessible labels.
 - Testimonials are up to two independently peelable 16:9 notes in a
-  non-scrolling column. Each note uses a monochrome paper card with a serif
+  non-scrolling column. Each note uses a monochrome paper card with a handwritten
   quote, divider, portrait, attribution and optional LinkedIn link. Each stack preloads an unseen note underneath, revealed by a
   peel control, animation and a gesture-triggered recording of a
   sticky note. The control has a visible label;
