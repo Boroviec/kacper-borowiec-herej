@@ -13,9 +13,9 @@ import krzysztofColor from './assets/testimonials/krzysztof-krzeszowski-board.we
 import sebastianColor from './assets/testimonials/sebastian-denis-board.webp'
 import lukaszColor from './assets/testimonials/lukasz-dworak-board.webp'
 import piotrColor from './assets/testimonials/piotr-wronski-board.webp'
-import katarzynaColor from './assets/testimonials/katarzyna-borys.jpg'
+import katarzynaColor from './assets/testimonials/katarzyna-borys-board.webp'
 import joannaColor from './assets/testimonials/joanna-zabawa-kalinowska-board.webp'
-import tomaszColor from './assets/testimonials/tomasz-kowacki.png'
+import tomaszColor from './assets/testimonials/tomasz-kowacki-board.webp'
 import kamilColor from './assets/testimonials/kamil-kaminski-board.webp'
 
 export const projects = {
