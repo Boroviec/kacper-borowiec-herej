@@ -2,6 +2,8 @@ import type { Board } from './camera'
 import { projects } from './content'
 import type { Project } from './content'
 
+const ROOM_BASE: string = import.meta.env.VITE_ROOM_BASE
+
 const paths: Record<Board, string> = {
   projects: '/projects',
   testimonials: '/testimonials',
@@ -10,11 +12,11 @@ const paths: Record<Board, string> = {
 
 export type Route = Board | Project | 'room' | 'not-found'
 
-export function pathForHome(base = import.meta.env.BASE_URL): string {
+export function pathForHome(base = ROOM_BASE): string {
   return base
 }
 
-export function routeFromPath(path: string, base = import.meta.env.BASE_URL): Route {
+export function routeFromPath(path: string, base = ROOM_BASE): Route {
   const prefix = base === '/' ? '' : base.replace(/\/$/, '')
   if (prefix && path !== prefix && !path.startsWith(`${prefix}/`)) return 'not-found'
   path = path.slice(prefix.length).replace(/\/+$/, '') || '/'
@@ -24,11 +26,11 @@ export function routeFromPath(path: string, base = import.meta.env.BASE_URL): Ro
   return (Object.entries(paths).find(([, value]) => value === path)?.[0] as Board | undefined) ?? 'not-found'
 }
 
-export function pathForBoard(board: Board, base = import.meta.env.BASE_URL): string {
+export function pathForBoard(board: Board, base = ROOM_BASE): string {
   return `${base.replace(/\/$/, '')}${paths[board]}`
 }
 
-export function pathForProject(project: Project, base = import.meta.env.BASE_URL): string {
+export function pathForProject(project: Project, base = ROOM_BASE): string {
   return `${base.replace(/\/$/, '')}/projects/${project}`
 }
 

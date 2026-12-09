@@ -1,11 +1,14 @@
-# The Three Boards
+# Kacper Borowiec-Herej — portfolio
 
-An illustrated workspace with three interactive boards. The CV and contact
-details come from the supplied PDF. The Falck, ZONE and 7N case studies come
-from the supplied personal website; Rossmann and MyDarize use supplied project
-details and designs. Unverified estimated metrics are
-omitted; the supplied 70% adoption figure and safeguard passage are confirmed.
-Selected testimonials are included; some LinkedIn links are pending.
+A Product Manager portfolio: homepage, case-study pages and an optional blog.
+Its layout follows the structure of the unlicensed
+[product_portfolio](https://github.com/lisafeets/product_portfolio) template as
+a reference only; no template code or assets are used. Portfolio content lives
+in `src/portfolio/data.ts`; blog posts go in `src/portfolio/posts.json` and the
+Blog section appears only when it is not empty.
+
+The original interactive portfolio, "The Three Boards", is preserved under
+`/interactive/` (entry `interactive/index.html`). The notes below describe it.
 
 ```sh
 npm install
@@ -14,8 +17,17 @@ npm run dev
 
 Open the local address printed by Vite. Run `npm test` for focused interaction
 tests and `npm run build` for a production build. The build generates app-shell
-pages for direct board and project routes. Set `VITE_BASE_PATH` when deploying
+pages for direct portfolio, project and interactive-board routes. Set `VITE_BASE_PATH` when deploying
 under a subdirectory.
+
+## Interactive portfolio
+
+An illustrated workspace with three interactive boards. The CV and contact
+details come from the supplied PDF. The Falck, ZONE and 7N case studies come
+from the supplied personal website; Rossmann and MyDarize use supplied project
+details and designs. Unverified estimated metrics are
+omitted; the supplied 70% adoption figure and safeguard passage are confirmed.
+Selected testimonials are included; some LinkedIn links are pending.
 
 The approved technical plan and backlog are in `docs/`.
 
