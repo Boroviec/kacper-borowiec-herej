@@ -20,7 +20,10 @@ for the small, fixed route set rather than introducing a routing library.
   without changing navigation or camera state.
 - **Camera:** a pure camera model computes fit, crop, board targets, pan bounds,
   and clamping from scene and viewport dimensions. Pointer handling distinguishes
-  drag from activation. CSS transforms render the result. Respect reduced motion.
+  drag from activation. A small animation loop (`src/cameraMotion.ts`) eases
+  between cameras, zooming in log space around their shared fixed point, and
+  renders each frame with CSS zoom and transforms. Board content reveals are
+  timed from the camera duration. Respect reduced motion.
 - **Navigation:** a single route/history controller maps URL paths to room,
   board, and article state. Save the room camera in session history state before
   entering a board, restore it on return/back, and supply a deterministic initial

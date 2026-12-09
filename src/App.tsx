@@ -9,6 +9,7 @@ import { CvPreview, CvDownload, CvSheet } from './CvPreview'
 import { ProjectDialog } from './ProjectDialog'
 import { TestimonialBoard } from './TestimonialStack'
 import { RoomArt } from './RoomArt'
+import { useCameraMotion } from './cameraMotion'
 import './style.css'
 
 const boardContent: Record<Board, { label: string }> = {
@@ -19,6 +20,7 @@ const boardContent: Record<Board, { label: string }> = {
 
 export function App() {
   const stage = useRef<HTMLElement>(null)
+  const scene = useRef<HTMLDivElement>(null)
   const boardRefs = useRef<Partial<Record<Board, HTMLButtonElement | null>>>({})
   const projectRefs = useRef<Partial<Record<Project, HTMLButtonElement | null>>>({})
   const boardHeadingRef = useRef<HTMLHeadingElement>(null)
@@ -48,6 +50,7 @@ export function App() {
   }
   const baseCamera = activeBoard ? boardCamera(viewport, activeBoard) : roomCamera(viewport, center)
   const camera = activeBoard ? clampCamera({ ...baseCamera, x: baseCamera.x + boardOffset }, viewport) : baseCamera
+  useCameraMotion(scene, camera, viewport, dragging)
 
   const focusRoom = useCallback(() => {
     restoringFocus.current = true
@@ -217,7 +220,8 @@ export function App() {
         onPointerCancel={onPointerEnd}
       >
         <div
-          className={`scene${dragging ? ' scene-dragging' : ''}${activeBoard === 'testimonials' ? ' scene-testimonials' : ''}`}
+          ref={scene}
+          className="scene"
           style={{
             width: ROOM.width,
             height: ROOM.height,

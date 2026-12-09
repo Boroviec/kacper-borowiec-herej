@@ -13,14 +13,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .app { height: 100dvh; min-height: 320px; overflow: hidden; position: relative; }
 .stage { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; }
 .stage.is-dragging { cursor: grabbing; }
-.scene { position: absolute; transform-origin: 0 0; transform: translate3d(var(--camera-x), var(--camera-y), 0) scale(var(--camera-scale)); transition: transform 850ms cubic-bezier(.22, 1, .36, 1); }
-.scene-testimonials { transition: none; }
-/* Layout zoom paints text at its displayed size; the transform remains a fallback. */
-@supports (zoom: 1) {
-  .scene { zoom: var(--camera-scale); transform: translate(var(--camera-zoom-x), var(--camera-zoom-y)); transition: transform 850ms cubic-bezier(.22, 1, .36, 1), zoom 850ms cubic-bezier(.22, 1, .36, 1); }
-  .scene-testimonials { transition: none; }
-}
-.scene-dragging { transition: none; }
+.scene { position: absolute; transform-origin: 0 0; }
 .room-art { display: block; width: 100%; height: 100%; filter: grayscale(1) brightness(1.13) contrast(.9); user-select: none; pointer-events: none; }
 
 .header { position: absolute; z-index: 4; left: 0; right: 0; top: 0; padding: 32px 4.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; pointer-events: none; }
@@ -30,12 +23,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .header-right a { color: #343531; text-decoration: none; pointer-events: auto; }
 .header-right a:hover { text-decoration: underline; }
 
-.board { position: absolute; display: flex; flex-direction: column; text-align: left; padding: 12px 10px; border: 0; background: transparent; color: #f0f0eb; cursor: pointer; transition: background 180ms ease; }
+.board { position: absolute; display: flex; flex-direction: column; text-align: left; padding: 12px 10px; border: 0; background: transparent; color: #f0f0eb; cursor: pointer; transition: background 240ms ease; }
 .board:hover, .board:focus-visible { background: #ffffff19; }
 .board-name { font-family: Georgia, serif; font-size: 14px; letter-spacing: -.04em; }
 .board.board-hidden { pointer-events: none; background: transparent; }
-.board-name, .board-preview { transition: opacity 500ms ease; }
-.board-hidden .board-name, .board-hidden .board-preview { opacity: 0; }
+.board-name, .board-preview { transition: opacity 360ms ease-out 120ms; }
+/* Room previews hand over to the focused board once the camera is mostly there. */
+.board-hidden .board-name, .board-hidden .board-preview { opacity: 0; transition: opacity 320ms ease-in-out calc(var(--camera-duration, 0ms) * .45); }
 .board-preview { flex: 1; min-height: 0; width: 100%; pointer-events: none; }
 .board-preview-projects { display: grid; grid-template-columns: repeat(2, 36%); justify-content: center; align-content: center; gap: 4px; }
 .preview-project-note { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; aspect-ratio: 1; padding: 3px; overflow-wrap: anywhere; color: #f5f4ed; font: 4px/1.2 Arial, sans-serif; background: #30312f; border: .5px solid #62635d; box-shadow: 2px 3px 4px #0007; }
@@ -66,17 +60,26 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .board-ui { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
 .board-message { position: absolute; bottom: 34px; left: 4.5%; max-width: 350px; color: #555751; font-size: 12px; line-height: 1.5; }
 .board-message p { margin: 6px 0; }
-.board-detail { position: absolute; display: flex; flex-direction: column; padding: 8px; color: #f0efe9; overflow: hidden; opacity: 0; transform: scale(.96); pointer-events: none; transition: opacity 500ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1); }
+.board-detail { position: absolute; display: flex; flex-direction: column; padding: 8px; color: #f0efe9; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity 200ms ease-in; }
 .board-detail-active { pointer-events: auto; }
-.board-detail-visible { opacity: 1; transform: none; }
-.board-detail-testimonials { transform: none; }
+.board-detail-visible { opacity: 1; transition: opacity 320ms ease-out calc(var(--camera-duration, 0ms) * .5); }
+.board-detail :is(.board-detail-header, .testimonial-hint, .testimonial-stack, .cv-preview, .project-note) { opacity: 0; translate: 0 calc(6 * var(--screen-pixel)); transition-property: opacity, translate; transition-duration: 160ms; transition-timing-function: ease-in; }
+.board-detail-visible :is(.board-detail-header, .testimonial-hint, .testimonial-stack, .cv-preview, .project-note) { opacity: 1; translate: none; transition-duration: 420ms, 560ms; transition-timing-function: ease-out, cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--camera-duration, 0ms) * .5 + var(--reveal-index, 0) * 55ms); }
+.testimonial-hint, .cv-preview, .project-note:nth-child(1) { --reveal-index: 1; }
+.testimonial-stack:nth-child(2), .project-note:nth-child(2) { --reveal-index: 2; }
+.testimonial-stack:nth-child(3), .project-note:nth-child(3) { --reveal-index: 3; }
+.project-note:nth-child(4) { --reveal-index: 4; }
+.project-note:nth-child(n + 5) { --reveal-index: 5; }
 .board-detail :focus-visible { outline: 1.2px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 2px #242522; }
 .board-detail-header { position: relative; flex-shrink: 0; padding-bottom: 5px; }
 .board-detail-header h1 { margin: 0; font: 400 14px/1 Georgia, serif; letter-spacing: -.04em; }
 
 .project-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 40%)); justify-content: center; align-content: safe center; gap: 4px; flex: 1; min-height: 0; overflow-y: auto; }
-.project-note { width: 100%; aspect-ratio: 1; min-height: max(0px, calc(50 * var(--screen-pixel))); display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 3px; text-align: left; padding: 4px 5px; color: #f5f4ed; background: linear-gradient(160deg, #363735, #282927); border: .5px solid #62635d; box-shadow: 2px 3px 4px #0007; cursor: pointer; transition: transform 180ms ease, background 180ms ease; }
-.project-note:hover { background: #41423f; }
+.project-note { width: 100%; aspect-ratio: 1; min-height: max(0px, calc(50 * var(--screen-pixel))); display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 3px; text-align: left; padding: 4px 5px; color: #f5f4ed; background: linear-gradient(160deg, #363735, #282927); border: .5px solid #62635d; box-shadow: 2px 3px 4px #0007; cursor: pointer; }
+.board-detail .project-note { transition-property: opacity, translate, transform, background, box-shadow; transition-duration: 160ms, 160ms, 260ms, 260ms, 260ms; transition-timing-function: ease-in, ease-in, cubic-bezier(.2, .8, .2, 1), ease, ease; }
+.board-detail-visible .project-note { transition-duration: 420ms, 560ms, 260ms, 260ms, 260ms; transition-timing-function: ease-out, cubic-bezier(.2, .8, .2, 1), cubic-bezier(.2, .8, .2, 1), ease, ease; transition-delay: calc(var(--camera-duration, 0ms) * .5 + var(--reveal-index, 0) * 55ms), calc(var(--camera-duration, 0ms) * .5 + var(--reveal-index, 0) * 55ms), 0s, 0s, 0s; }
+.project-note:hover { background: #41423f; transform: translateY(calc(-2 * var(--screen-pixel))); box-shadow: 3px 5px 8px #0008; }
+.project-note:active { transform: scale(.98); transition-duration: 160ms, 160ms, 90ms, 260ms, 260ms; }
 .board-detail .project-note:focus-visible { outline: max(.5px, calc(2 * var(--screen-pixel))) solid #fff; outline-offset: calc(-1 * max(.5px, calc(2 * var(--screen-pixel)))); box-shadow: 2px 3px 4px #0007; }
 .project-note-logo { display: block; width: 90%; height: 11px; flex: none; object-fit: contain; object-position: left center; opacity: .85; }
 .project-note-logo-zone { height: 16px; }
@@ -87,18 +90,20 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .testimonial-hint { align-self: center; margin: 0 0 2px; color: #e5e3d9; font: 400 max(3.5px, calc(11 * var(--screen-pixel)))/1.35 Arial, sans-serif; text-align: center; }
 .testimonial-stack { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; min-height: calc(88 * var(--screen-pixel) + 16px); width: 88%; flex: none; }
 .testimonial-stack::before { content: ''; grid-area: 1 / 1; width: 100%; aspect-ratio: 16 / 9; }
-.testimonial-note { position: relative; z-index: 1; grid-area: 1 / 1; width: 100%; min-width: 0; padding: 5px 6px; background: #f4f2eb; color: #292a27; box-shadow: 1px 2px 0 #d8d6ca, 2px 4px 0 #aaa99f, 4px 6px 9px #0005; border: .5px solid #d5d2c7; touch-action: pan-y; transition: transform 200ms ease; }
+.testimonial-note { position: relative; z-index: 1; grid-area: 1 / 1; width: 100%; min-width: 0; padding: 5px 6px; background: #f4f2eb; color: #292a27; box-shadow: 1px 2px 0 #d8d6ca, 2px 4px 0 #aaa99f, 4px 6px 9px #0005; border: .5px solid #d5d2c7; touch-action: pan-y; transition: transform 420ms cubic-bezier(.34, 1.3, .64, 1); }
+.testimonial-note.is-dragging { transition: none; }
 .testimonial-note-under { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
 .testimonial-note.can-peel { cursor: grab; }
 .testimonial-note.can-peel:active { cursor: grabbing; }
-.testimonial-note.is-peeling { pointer-events: none; transform-origin: top left; animation: testimonial-peel 500ms ease-in forwards; }
-.testimonial-note.is-peeling::after { content: ''; position: absolute; right: 0; bottom: 0; width: 35%; aspect-ratio: 1; background: linear-gradient(135deg, #e1dfd7 50%, #aaa99f 51%, #f4f2eb 65%); box-shadow: -2px -2px 4px #0003; animation: testimonial-fold 500ms ease-in forwards; }
+.testimonial-note.is-peeling { pointer-events: none; transform-origin: top left; animation: testimonial-peel 600ms cubic-bezier(.45, 0, .55, 1) forwards; }
+.testimonial-note.is-peeling::after { content: ''; position: absolute; right: 0; bottom: 0; width: 35%; aspect-ratio: 1; background: linear-gradient(135deg, #e1dfd7 50%, #aaa99f 51%, #f4f2eb 65%); box-shadow: -2px -2px 4px #0003; transform-origin: bottom right; animation: testimonial-fold 600ms cubic-bezier(.45, 0, .55, 1) forwards; }
+/* Starts from the released drag position so a swipe flows straight into the peel. */
 @keyframes testimonial-peel {
-  0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-  55% { clip-path: polygon(0 0, 100% 0, 75% 65%, 0 100%); transform: rotate(-3deg); }
-  100% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); transform: rotate(-7deg); }
+  0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translateX(var(--peel-x, 0px)) rotate(var(--peel-rotate, 0deg)); opacity: 1; }
+  50% { clip-path: polygon(0 0, 100% 0, 78% 62%, 0 100%); transform: translateX(calc(var(--peel-x, 0px) * .6)) translateY(-2%) rotate(-3deg); opacity: 1; }
+  100% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); transform: translateY(-6%) rotate(-8deg); opacity: 0; }
 }
-@keyframes testimonial-fold { from { transform: scale(0); transform-origin: bottom right; } to { transform: scale(1.7); transform-origin: bottom right; } }
+@keyframes testimonial-fold { from { transform: scale(0); } to { transform: scale(1.7); } }
 .testimonial-note:focus-visible, .testimonial-note a:focus-visible { outline: 1.2px solid #242522; outline-offset: -1px; box-shadow: 0 0 0 2px #f4f2eb; }
 .testimonial-peel { position: absolute; right: 0; bottom: 0; display: inline-flex; align-items: center; justify-content: center; gap: 1px; min-width: calc(44 * var(--screen-pixel)); min-height: calc(44 * var(--screen-pixel)); border: 0; border-radius: 999px; padding: 0 2px; background: #e6e3d9; color: #30312c; font: 700 max(3.5px, calc(10 * var(--screen-pixel)))/1 Arial, sans-serif; cursor: pointer; }
 .testimonial-peel span { font-size: 1.25em; }
@@ -175,6 +180,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
   .testimonial-note.can-peel .testimonial-peel { animation: none; }
 }

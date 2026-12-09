@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import type { Testimonial } from './content'
 import { TestimonialCard } from './TestimonialCard'
@@ -105,6 +106,7 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
   onRead: () => void
 }) {
   const [offset, setOffset] = useState(0)
+  const [dragging, setDragging] = useState(false)
   const pointer = useRef<{ id: number; x: number } | null>(null)
   const suppressClick = useRef(false)
   const finishRef = useRef(onFinish)
@@ -112,9 +114,20 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
   const [underNote, underCompact] = useCompactNote(underneath, scale)
   finishRef.current = onFinish
 
+  const finish = () => {
+    setOffset(0)
+    finishRef.current()
+  }
+  const finishPeel = useRef(finish)
+  finishPeel.current = finish
+
+  useEffect(() => {
+    if (!peeling && !dragging && offset !== 0) setOffset(0)
+  }, [peeling, dragging, offset])
+
   useEffect(() => {
     if (!peeling) return
-    const timer = window.setTimeout(() => finishRef.current(), 700)
+    const timer = window.setTimeout(() => finishPeel.current(), 700)
     return () => window.clearTimeout(timer)
   }, [peeling])
 
@@ -128,10 +141,12 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
       )}
       <div
         ref={note}
-        className={`testimonial-note${compact ? ' is-compact' : ''}${peeling ? ' is-peeling' : ''}${canPeel && !peeling ? ' can-peel' : ''}`}
-        style={peeling || offset === 0 ? undefined : { transform: `translateX(${offset / scale}px) rotate(${offset / 35}deg)` }}
+        className={`testimonial-note${compact ? ' is-compact' : ''}${peeling ? ' is-peeling' : ''}${canPeel && !peeling ? ' can-peel' : ''}${dragging ? ' is-dragging' : ''}`}
+        style={peeling
+          ? { '--peel-x': `${offset / scale}px`, '--peel-rotate': `${offset / 35}deg` } as CSSProperties
+          : offset === 0 ? undefined : { transform: `translateX(${offset / scale}px) rotate(${offset / 35}deg)` }}
         onAnimationEnd={(event) => {
-          if (event.animationName === 'testimonial-peel') onFinish()
+          if (event.animationName === 'testimonial-peel') finish()
         }}
         onPointerDown={(event) => {
           if (event.button !== 0 || (event.target as HTMLElement).closest('a, button') || !canPeel || peeling) return
@@ -140,18 +155,23 @@ function TestimonialStack({ current, underneath, scale, peeling, canPeel, onPeel
           event.currentTarget.setPointerCapture(event.pointerId)
         }}
         onPointerMove={(event) => {
-          if (pointer.current?.id === event.pointerId) setOffset(Math.max(-120, Math.min(120, event.clientX - pointer.current.x)))
+          if (pointer.current?.id !== event.pointerId) return
+          setDragging(true)
+          setOffset(Math.max(-120, Math.min(120, event.clientX - pointer.current.x)))
         }}
         onPointerUp={(event) => {
           if (pointer.current?.id !== event.pointerId) return
-          if (Math.abs(event.clientX - pointer.current.x) > 40) {
+          const swiped = Math.abs(event.clientX - pointer.current.x) > 40
+          pointer.current = null
+          setDragging(false)
+          if (swiped) {
             suppressClick.current = true
             onPeel()
+          } else {
+            setOffset(0)
           }
-          pointer.current = null
-          setOffset(0)
         }}
-        onPointerCancel={() => { pointer.current = null; setOffset(0) }}
+        onPointerCancel={() => { pointer.current = null; setDragging(false); setOffset(0) }}
         onClick={(event) => {
           if ((event.target as HTMLElement).closest('a, button')) return
           if (suppressClick.current && event.detail !== 0) {

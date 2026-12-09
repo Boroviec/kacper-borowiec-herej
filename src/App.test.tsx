@@ -383,6 +383,7 @@ describe('room interaction', () => {
       stacks[1].querySelector<HTMLButtonElement>('.testimonial-peel')!.click()
     })
     expect(note.classList.contains('is-peeling')).toBe(true)
+    expect(note.style.getPropertyValue('--peel-x')).toBe('10px')
     expect(stacks[0].textContent).toContain('First test quote')
     expect(stacks[1].textContent).toContain('Second test quote')
     finish(note)
@@ -509,13 +510,13 @@ describe('room interaction', () => {
     expect(note.classList.contains('is-compact')).toBe(false)
   })
 
-  it('uses the stationary testimonial camera while keeping other board transitions', () => {
+  it('animates the camera into the testimonials board like the other boards', () => {
     const scene = container.querySelector<HTMLElement>('.scene')!
-    expect(scene.classList.contains('scene-testimonials')).toBe(false)
+    const before = scene.style.transform
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    expect(scene.classList.contains('scene-testimonials')).toBe(true)
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
     expect(scene.classList.contains('scene-testimonials')).toBe(false)
+    expect(scene.style.transform).toBe(before)
+    expect(parseFloat(scene.style.getPropertyValue('--camera-duration'))).toBeGreaterThan(0)
   })
 
   it('preserves long unbroken quotes in the dialog and traps focus', () => {
