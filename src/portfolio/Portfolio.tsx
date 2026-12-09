@@ -96,15 +96,21 @@ function Home({ posts }: { posts: Post[] }) {
 
       <section className="container section" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
-        <div className="cards">{projects.map((project) => <ProjectCard key={project.title} project={project} />)}</div>
+        {projects.map((project) => <ProjectRow key={project.title} project={project} />)}
         <h3 className="subheading">More projects</h3>
-        <div className="cards cards-small">
-          {moreProjects.map((project) => <ProjectCard key={project.title} project={project} />)}
-          <article className="card">
-            <img src={interactive.image.src} alt={interactive.image.alt} loading="lazy" />
-            <h3><a href={href('interactive/')}>{interactive.title}</a></h3>
+        <div className="cards">{moreProjects.map((project) => <ProjectCard key={project.title} project={project} />)}</div>
+      </section>
+
+      <section className="featured" aria-labelledby="interactive-title">
+        <div className="container featured-grid">
+          <a className="featured-image" href={href('interactive/')} tabIndex={-1} aria-hidden="true">
+            <img src={interactive.image.src} alt="" loading="lazy" />
+          </a>
+          <div>
+            <h2 id="interactive-title" className="band-title"><a href={href('interactive/')}>{interactive.title}</a></h2>
             <p>{interactive.summary}</p>
-          </article>
+            <a className="text-link" href={href('interactive/')}>Explore <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
 
@@ -126,11 +132,25 @@ function Home({ posts }: { posts: Post[] }) {
   )
 }
 
+function ProjectRow({ project }: { project: PortfolioProject }) {
+  const link = project.slug ? href(`projects/${project.slug}`) : undefined
+  return (
+    <article className={`project-row${project.image ? '' : ' project-row-text'}`}>
+      {project.image && <img src={project.image.src} alt={project.image.alt} loading="lazy" />}
+      <div>
+        <h3>{link ? <a href={link}>{project.title}</a> : project.title}</h3>
+        <p className="meta">{project.label}</p>
+        <p>{project.summary}</p>
+        {link && <a className="text-link" href={link}>Read case study <span aria-hidden="true">→</span></a>}
+      </div>
+    </article>
+  )
+}
+
 function ProjectCard({ project }: { project: PortfolioProject }) {
   const link = project.slug ? href(`projects/${project.slug}`) : undefined
   return (
     <article className="card">
-      {project.image && <img src={project.image.src} alt={project.image.alt} loading="lazy" />}
       <h3>{link ? <a href={link}>{project.title}</a> : project.title}</h3>
       <p className="meta">{project.label}</p>
       <p>{project.summary}</p>
