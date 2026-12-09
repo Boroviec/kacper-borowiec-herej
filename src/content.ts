@@ -14,7 +14,7 @@ import sebastianColor from './assets/testimonials/sebastian-denis-board.webp'
 import lukaszColor from './assets/testimonials/lukasz-dworak-board.webp'
 import piotrColor from './assets/testimonials/piotr-wronski-board.webp'
 import katarzynaColor from './assets/testimonials/katarzyna-borys.jpg'
-import joannaColor from './assets/testimonials/joanna-zabawa-kalinowska.jpg'
+import joannaColor from './assets/testimonials/joanna-zabawa-kalinowska-board.webp'
 import tomaszColor from './assets/testimonials/tomasz-kowacki.png'
 import kamilColor from './assets/testimonials/kamil-kaminski-board.webp'
 
