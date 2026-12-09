@@ -60,10 +60,10 @@ export function TestimonialBoard({ items }: { items: Testimonial[] }) {
     <div className="testimonial-list" role="region" aria-label="Testimonials" tabIndex={0} ref={list} onPointerMove={moveCards} onPointerLeave={resetMotion}>
       {Array.from({ length: Math.ceil(items.length / 4) }, (_, row) => (
         <div className="testimonial-row" key={row}>
-          <svg className="testimonial-string" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 2 Q 200 48 400 2" /></svg>
+          <svg className="testimonial-string" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 2 Q 200 48 400 2" /><path className="testimonial-string-grain" d="M 0 3 Q 200 49 400 3" /></svg>
           {items.slice(row * 4, row * 4 + 4).map((item) => (
             <div className="testimonial-hanger" key={item.name}>
-              <svg className="testimonial-string testimonial-mobile-string" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 2 Q 200 48 400 2" /></svg>
+              <svg className="testimonial-string testimonial-mobile-string" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 2 Q 200 48 400 2" /><path className="testimonial-string-grain" d="M 0 3 Q 200 49 400 3" /></svg>
               <TestimonialPrint item={item} />
             </div>
           ))}
