@@ -72,6 +72,34 @@ describe('room interaction', () => {
     expect(window.location.pathname).toBe('/projects')
   })
 
+  it('shows the drag hint only while the room can be dragged and until the first drag', () => {
+    const stage = container.querySelector<HTMLElement>('.stage')!
+    const hint = container.querySelector<HTMLElement>('.room-hint')!
+    expect(hint.classList.contains('room-hint-hidden')).toBe(false)
+    expect(stage.classList.contains('stage-room')).toBe(true)
+    expect(stage.classList.contains('stage-peek')).toBe(true)
+    stage.setPointerCapture = () => {}
+    act(() => {
+      stage.dispatchEvent(new TestPointerEvent('pointerdown', { bubbles: true, clientX: 100, clientY: 400, pointerId: 1 }))
+      stage.dispatchEvent(new TestPointerEvent('pointermove', { bubbles: true, clientX: 150, clientY: 400, pointerId: 1 }))
+      stage.dispatchEvent(new TestPointerEvent('pointerup', { bubbles: true, clientX: 150, clientY: 400, pointerId: 1 }))
+    })
+    expect(hint.classList.contains('room-hint-hidden')).toBe(true)
+    expect(stage.classList.contains('stage-peek')).toBe(false)
+
+    act(() => root.unmount())
+    vi.stubGlobal('innerWidth', 1448)
+    vi.stubGlobal('innerHeight', 900)
+    root = createRoot(container)
+    act(() => root.render(<App />))
+    expect(container.querySelector('.room-hint')?.classList.contains('room-hint-hidden')).toBe(true)
+  })
+
+  it('lets the browser scroll vertically only inside an open board', () => {
+    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    expect(container.querySelector('.stage')?.classList.contains('stage-room')).toBe(false)
+  })
+
   it('switches boards directly and returns to the saved room view on an outside click', () => {
     vi.useFakeTimers()
     const stage = container.querySelector<HTMLElement>('.stage')!
