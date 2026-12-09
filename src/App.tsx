@@ -25,7 +25,6 @@ export function App() {
   const boardRefs = useRef<Partial<Record<Board, HTMLButtonElement | null>>>({})
   const projectRefs = useRef<Partial<Record<Project, HTMLButtonElement | null>>>({})
   const boardHeadingRef = useRef<HTMLHeadingElement>(null)
-  const logoRef = useRef<HTMLAnchorElement>(null)
   const drag = useRef<{ id: number; x: number; y: number; camera: Camera; moved: boolean } | null>(null)
   const suppressClick = useRef(false)
   const restoringFocus = useRef(false)
@@ -56,8 +55,7 @@ export function App() {
 
   const focusRoom = useCallback(() => {
     restoringFocus.current = true
-    if (lastBoard.current) boardRefs.current[lastBoard.current]?.focus({ preventScroll: true })
-    else logoRef.current?.focus({ preventScroll: true })
+    boardRefs.current[lastBoard.current ?? 'projects']?.focus({ preventScroll: true })
     restoringFocus.current = false
   }, [])
 
@@ -189,7 +187,7 @@ export function App() {
   const onRoomClick = (event: React.MouseEvent<HTMLElement>) => {
     if (!activeBoard || project || cameraMoving) return
     const target = event.target as HTMLElement
-    if (target.closest('.board, .board-detail, .header')) return
+    if (target.closest('.board, .board-detail, .room-intro')) return
     if (suppressClick.current && event.detail !== 0) {
       suppressClick.current = false
       return
@@ -200,18 +198,6 @@ export function App() {
   return (
     <main className="app" onClick={onRoomClick}>
       <div inert={project !== null}>
-      <header className="header">
-        <a ref={logoRef} className="wordmark" href={pathForHome()} aria-label={route === 'room' ? 'Kacper Borowiec-Herej' : 'Kacper Borowiec-Herej, return to room'} onClick={(event) => {
-          if (route === 'room') { event.preventDefault(); return }
-          event.preventDefault()
-          returnToRoom()
-        }}>KACPER BOROWIEC-HEREJ<span className="wordmark-dot">.</span></a>
-        <div className="header-right">
-          <a href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="mailto:kacperborowiec@gmail.com">Email ↗</a>
-        </div>
-      </header>
-
       <section
         className={`stage ${dragging ? 'is-dragging' : ''}`}
         ref={stage}
@@ -238,6 +224,7 @@ export function App() {
             <h1>Hi, I'm Kacper.</h1>
             <p>12 years in digital products. A background in psychology, a passion for technology and an unreasonable number of side projects.</p>
             <p>Welcome to my workspace.</p>
+            <a className="room-intro-link" href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </div>
           {(Object.keys(BOARDS) as Board[]).map((board) => {
             const box = BOARDS[board]

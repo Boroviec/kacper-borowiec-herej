@@ -6,9 +6,9 @@ CV are implemented; additional project content and testimonial details remain pe
 ## Home and camera
 
 - Fill the viewport with one consistent illustrated room. Desktop shows a wide
-  view; mobile shows a smaller viewport into the same room. Present the logo
-  and email/LinkedIn links outside the room as an accessible persistent
-  interface, not as additional objects in the scene.
+  view; mobile shows a smaller viewport into the same room. There is no
+  header; a short intro with a LinkedIn link is written on the wall above the
+  shelves. Clicking the room outside a focused board returns to the room.
 - Projects, Testimonials, and CV are the only interactive objects in the
   illustrated environment. Their labels, contrast, hover/press feedback,
   and visible keyboard focus communicate interactivity. No bottom navigation.

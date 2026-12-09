@@ -111,7 +111,8 @@ describe('room interaction', () => {
     act(() => vi.advanceTimersByTime(850))
     expect(container.querySelector('.board-detail-testimonials')).toBeNull()
     expect(container.querySelector('.board-detail-projects')).toBe(projects)
-    act(() => container.querySelector<HTMLAnchorElement>('.wordmark')!.click())
+    act(() => vi.advanceTimersByTime(2000))
+    act(() => container.querySelector<HTMLElement>('.scene')!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
     expect(projects.hasAttribute('inert')).toBe(true)
     act(() => vi.advanceTimersByTime(850))
     expect(container.querySelector('.board-detail-projects')).toBeNull()
@@ -167,16 +168,14 @@ describe('room interaction', () => {
     expect(window.location.pathname).toBe('/')
   })
 
-  it('keeps board labels simple and uses the logo to return to the room', () => {
+  it('keeps board labels simple and offers LinkedIn in the room intro', () => {
     const board = container.querySelector<HTMLButtonElement>('.board-projects')!
     expect(board.querySelector('.board-name')?.textContent).toBe('Projects')
     act(() => board.click())
     expect(container.querySelector('.board-detail-header')?.textContent).toBe('Projects')
     expect(container.textContent).not.toContain('Back to the room')
-    const logo = container.querySelector<HTMLAnchorElement>('.wordmark')!
-    expect(logo.getAttribute('aria-label')).toBe('Kacper Borowiec-Herej, return to room')
-    act(() => logo.click())
-    expect(window.location.pathname).toBe('/')
+    expect(container.querySelector('header')).toBeNull()
+    expect(container.querySelector('.room-intro-link')?.getAttribute('href')).toBe('https://www.linkedin.com/in/kacperborowiec/')
   })
 
   it('shows non-interactive object previews on the room boards', () => {
