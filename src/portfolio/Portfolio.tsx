@@ -74,7 +74,7 @@ function Home({ posts }: { posts: Post[] }) {
           <p className="tagline">{profile.tagline}</p>
           <p className="lead">{profile.summary}</p>
           <p>{profile.intro}</p>
-          <a className="button" href={profile.cv.href} download={profile.cv.filename}>Download Senior Product Manager CV</a>
+          <a className="button" href={profile.cv.href} download={profile.cv.filename}>Download CV</a>
         </div>
         <img className="portrait" src={profile.portrait} alt={profile.name} width="250" height="250" />
       </section>
