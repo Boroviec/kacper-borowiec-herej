@@ -49,8 +49,8 @@ The architecture may accommodate future ambient animation without redesign.
 - Any preferred wording for contact links; name, email and LinkedIn are taken
   from the supplied CV.
 - Confirm publication details for project content. Falck, ZONE and 7N use
-  the supplied personal website's case studies; Rossmann currently uses the CV,
-  and MyDarize needs project details.
+  the supplied personal website's case studies; Rossmann and MyDarize use
+  supplied project details and designs.
 - Missing testimonial LinkedIn profile URLs.
 - Confirm publication details for the supplied CV before release.
 - Desired deployment host/domain and any constraints on asset size, privacy,
