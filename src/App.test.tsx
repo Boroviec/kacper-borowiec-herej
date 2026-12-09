@@ -174,7 +174,7 @@ describe('room interaction', () => {
     expect(container.querySelector('.board-detail-header')?.textContent).toBe('Projects')
     expect(container.textContent).not.toContain('Back to the room')
     const logo = container.querySelector<HTMLAnchorElement>('.wordmark')!
-    expect(logo.getAttribute('aria-label')).toBe('The Room, return to room')
+    expect(logo.getAttribute('aria-label')).toBe('Kacper Borowiec-Herej, return to room')
     act(() => logo.click())
     expect(window.location.pathname).toBe('/')
   })

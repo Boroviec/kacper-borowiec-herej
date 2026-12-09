@@ -97,7 +97,7 @@ export function App() {
   }, [focusRoom])
 
   useEffect(() => {
-    document.title = project ? `${projects[project].name} — The Three Boards` : activeBoard ? `${boardContent[activeBoard].label} — The Three Boards` : route === 'not-found' ? 'Page not found — The Three Boards' : 'The Three Boards'
+    document.title = project ? `${projects[project].name} — Kacper Borowiec-Herej` : activeBoard ? `${boardContent[activeBoard].label} — Kacper Borowiec-Herej` : route === 'not-found' ? 'Page not found — Kacper Borowiec-Herej' : 'Kacper Borowiec-Herej'
   }, [route, project, activeBoard])
 
   useEffect(() => {
@@ -201,11 +201,11 @@ export function App() {
     <main className="app" onClick={onRoomClick}>
       <div inert={project !== null}>
       <header className="header">
-        <a ref={logoRef} className="wordmark" href={pathForHome()} aria-label={route === 'room' ? 'The Room' : 'The Room, return to room'} onClick={(event) => {
+        <a ref={logoRef} className="wordmark" href={pathForHome()} aria-label={route === 'room' ? 'Kacper Borowiec-Herej' : 'Kacper Borowiec-Herej, return to room'} onClick={(event) => {
           if (route === 'room') { event.preventDefault(); return }
           event.preventDefault()
           returnToRoom()
-        }}>THE ROOM<span className="wordmark-dot">.</span></a>
+        }}>KACPER BOROWIEC-HEREJ<span className="wordmark-dot">.</span></a>
         <div className="header-right">
           <a href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           <a href="mailto:kacperborowiec@gmail.com">Email ↗</a>
@@ -234,6 +234,11 @@ export function App() {
           } as CSSProperties}
         >
           <RoomArt />
+          <div className="room-intro">
+            <h1>Hi, I'm Kacper.</h1>
+            <p>12 years in digital products. A background in psychology, a passion for technology and an unreasonable number of side projects.</p>
+            <p>Welcome to my workspace.</p>
+          </div>
           {(Object.keys(BOARDS) as Board[]).map((board) => {
             const box = BOARDS[board]
             const content = boardContent[board]
