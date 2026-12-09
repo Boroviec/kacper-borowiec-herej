@@ -1,6 +1,6 @@
 # Functional requirements
 
-Status: room and board navigation, article overlays, the testimonial stack and
+Status: room and board navigation, article overlays, the testimonial board and
 CV are implemented; additional project content and testimonial details remain pending.
 
 ## Home and camera
@@ -45,16 +45,13 @@ CV are implemented; additional project content and testimonial details remain pe
 
 ## Testimonials
 
-- Present up to two independently peelable recommendations in a non-scrolling
-  column. A click, tap, mouse drag, touch peel or labelled keyboard control
-  reveals an unseen recommendation preloaded underneath from the shared queue, with a peel animation
-  and gesture-triggered sound. After the queue is shown, begin another cycle
-  without duplicating recommendations currently visible.
-  Provide meaningful labels and visible focus, and respect reduced motion.
-  When a quote cannot fit at a readable size, provide a readable, dismissible
-  quote overlay.
-- With no approved recommendations, show an honest empty state rather than a
-  fabricated quote or a nonfunctional stack.
+- Present the supplied recommendations as portrait prints hanging in two rows
+  of four on desktop, with readable attribution and quote excerpts. Reflow on
+  small screens and allow scrolling. Make each print with a supplied LinkedIn
+  URL one labelled, keyboard-focusable link; unlinked prints remain static.
+  Respect reduced motion for the subtle mouse-proximity movement.
+- With no recommendations, show an honest empty state. A requested eighth
+  recommendation remains pending; do not duplicate or fabricate one.
 
 ## CV
 

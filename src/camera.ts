@@ -1,16 +1,16 @@
-export const ROOM = { width: 1448, height: 1086 }
+export const ROOM = { width: 1448, height: 997 }
 
 export const BOARDS = {
-  projects: { x: 487, y: 431, width: 132, height: 184 },
-  testimonials: { x: 657, y: 431, width: 140, height: 184 },
-  cv: { x: 834, y: 431, width: 132, height: 184 },
+  projects: { x: 496, y: 415, width: 132, height: 181 },
+  testimonials: { x: 669, y: 413, width: 133, height: 182 },
+  cv: { x: 844, y: 411, width: 130, height: 182 },
 } as const
 
 export type Board = keyof typeof BOARDS
 export type Viewport = { width: number; height: number }
 export type Camera = { x: number; y: number; scale: number }
 
-export const INITIAL_CENTER = ROOM.width / 2
+export const INITIAL_CENTER = (BOARDS.projects.x + BOARDS.cv.x + BOARDS.cv.width) / 2
 export const DRAG_THRESHOLD = 8
 
 const clamp = (value: number, min: number, max: number) =>
@@ -34,10 +34,14 @@ export function clampCamera(camera: Camera, viewport: Viewport): Camera {
 
 export function roomCamera(viewport: Viewport, center = INITIAL_CENTER): Camera {
   const scale = roomScale(viewport)
+  const topBoard = Math.min(BOARDS.projects.y, BOARDS.testimonials.y, BOARDS.cv.y)
   return clampCamera({
     scale,
     x: viewport.width / 2 - center * scale,
-    y: viewport.height / 2 - (BOARDS.projects.y + BOARDS.projects.height / 2) * scale,
+    y: Math.max(
+      viewport.height / 2 - (BOARDS.projects.y + BOARDS.projects.height / 2 + 50) * scale,
+      -topBoard * scale,
+    ),
   }, viewport)
 }
 
@@ -47,6 +51,14 @@ export function roomCenter(camera: Camera, viewport: Viewport): number {
 
 export function boardCamera(viewport: Viewport, board: Board): Camera {
   const target = BOARDS[board]
+  if (board === 'testimonials' && viewport.width >= 1000 && viewport.height >= 700) {
+    const scale = Math.max(roomScale(viewport), Math.min(viewport.width / (target.width * 1.1), viewport.height / (target.height * 1.05)))
+    return clampCamera({
+      scale,
+      x: viewport.width / 2 - (target.x + target.width / 2) * scale,
+      y: viewport.height / 2 - (target.y + target.height / 2) * scale,
+    }, viewport)
+  }
   const scale = Math.max(
     roomScale(viewport),
     Math.min(viewport.width / (target.width * 1.1), viewport.height / (target.height * 1.4)),

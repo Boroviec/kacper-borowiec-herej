@@ -42,24 +42,23 @@ document content are also HTML positioned on the original boards.
   centred and constrained on desktop, full-screen on mobile. The overlay has a
   pure black background, light text, a clear close control and its own vertical scrolling.
 - The room view previews five square project notes with their logos or wordmarks and subtitles, two
-  detailed testimonial stacks and a full-page CV mockup on their respective boards. Previews are non-interactive; the actual
+  hanging testimonial prints and a full-page CV mockup on their respective boards. Previews are non-interactive; the actual
   board contents become interactive when the board is focused.
 - Project notes use monochrome treatments of the supplied company logos in both
   the room and focused board views. Focused notes show subtitles and retain
   project names in their accessible labels.
-- Testimonials are up to two independently peelable 16:9 notes in a
-  non-scrolling column. Each note uses a monochrome paper card with a handwritten
-  quote, divider, portrait, attribution and optional LinkedIn link. Each stack preloads an unseen note underneath, revealed by a
-  peel control, animation and a gesture-triggered recording of a
-  sticky note. The control has a visible label;
-  after each queue is shown, it cycles without duplicating visible notes.
-  Room and focused notes have similar proportions; the room previews show quote
-  excerpts and compact attribution rather than placeholder lines. When a quote
-  cannot fit, a readable quote overlay is available; tapping a visible quote
-  also opens it. The reading overlay provides a counter and previous/next
-  controls for browsing the whole collection without returning to the board.
-  A separate local editor produces social images and does not
-  publish website content.
+- Testimonials hang as paper photo prints from two curved pencil strings.
+  The focused board shows four columns on desktop and reflows on small screens;
+  each print has a square color source portrait, verbatim quote excerpt and
+  smaller attribution, in that order. Some source portraits already contain
+  circular crops; uncropped versions are not available in the repository.
+  Captions are selected for meaning from the stored quote, not cut to a fixed
+  character count. In the single-column layout every
+  print hangs from its own string.
+  Prints with supplied LinkedIn URLs are whole-card links; others are static.
+  Prints gently respond to nearby mouse movement unless reduced motion is
+  requested. The board scrolls rather than clipping content. A separate local editor produces social
+  images and does not publish website content.
 - Both CV previews use the supplied first-page mockup image. The focused sheet
   opens the PDF, with a separate download.
 
