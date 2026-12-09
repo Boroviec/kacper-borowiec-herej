@@ -53,8 +53,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 
 .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 9px; font-weight: 700; letter-spacing: .16em; line-height: 1.5; color: #71736c; }
 .room-hint, .scene-caption { position: absolute; z-index: 2; bottom: 30px; color: #555751; font-size: 9px; font-weight: 700; letter-spacing: .13em; pointer-events: none; }
-.room-hint { left: 50%; transform: translateX(-50%); display: flex; gap: 14px; align-items: center; white-space: nowrap; padding: 6px 12px; background: #e9e5dfe6; }
-.room-hint span { font-size: 16px; font-weight: 400; }
+.room-hint { left: 50%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; white-space: nowrap; padding: 4px 14px; background: #e9e5dfe6; color: #343531; font: 600 20px/1 "Caveat", cursive; letter-spacing: 0; }
+.room-hint span { font-size: 20px; }
 .scene-caption { right: 4.5%; }
 .scene-caption span { color: #898b84; }
 

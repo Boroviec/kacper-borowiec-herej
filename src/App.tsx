@@ -336,7 +336,7 @@ export function App() {
 
       {route === 'room' && (
         <>
-          <div className="room-hint" aria-hidden="true"><span>←</span> DRAG TO EXPLORE <span>→</span></div>
+          <div className="room-hint" aria-hidden="true"><span>←</span> Drag to explore <span>→</span></div>
           <div className="scene-caption" aria-hidden="true"><span>FIG. 01</span> &nbsp; A WORKSPACE</div>
         </>
       )}
