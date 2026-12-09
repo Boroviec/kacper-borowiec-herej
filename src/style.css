@@ -14,13 +14,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .app { height: 100dvh; min-height: 320px; overflow: hidden; position: relative; }
 .stage { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; }
 .stage.is-dragging { cursor: grabbing; }
-.camera { position: absolute; transform: translate3d(var(--camera-x), var(--camera-y), 0); transition: transform 850ms cubic-bezier(.22, 1, .36, 1); }
-.scene { position: absolute; transform-origin: 0 0; transform: scale(var(--camera-scale)); transition: transform 850ms cubic-bezier(.22, 1, .36, 1); }
-/* Layout zoom paints text at its displayed size; the transform remains a fallback. */
-@supports (zoom: 1) {
-  .scene { zoom: var(--camera-scale); transform: none; transition: zoom 850ms cubic-bezier(.22, 1, .36, 1); }
-}
-.camera-dragging, .scene-dragging { transition: none; }
+.camera { position: absolute; }
+.scene { position: absolute; transform-origin: 0 0; }
 .room-art { display: block; width: 100%; height: 100%; user-select: none; pointer-events: none; }
 
 .header { position: absolute; z-index: 4; left: 0; right: 0; top: 0; padding: 32px 4.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; pointer-events: none; }
@@ -35,8 +30,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .board:focus-visible { outline: 1px solid #242522; outline-offset: -2px; box-shadow: none; }
 .board-name { padding-bottom: 5px; font: 400 14px/1 "Patrick Hand", cursive; letter-spacing: -.04em; }
 .board.board-hidden { pointer-events: none; }
-.board-name, .board-preview { transition: opacity 180ms ease 220ms; }
-.board-hidden .board-name, .board-hidden .board-preview { opacity: 0; transition-delay: 0ms; }
+.board-name, .board-preview { transition: opacity 360ms ease-out 120ms; }
+/* Room previews hand over to the focused board once the camera is mostly there. */
+.board-hidden .board-name, .board-hidden .board-preview { opacity: 0; transition: opacity 320ms ease-in-out calc(var(--camera-duration, 0ms) * .45); }
 .board-preview { flex: 1; min-height: 0; width: 100%; pointer-events: none; }
 .board-preview-projects { display: grid; grid-template-columns: repeat(2, 40%); justify-content: center; align-content: center; gap: 4px; padding: 2px 3px; }
 .preview-project-note { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; aspect-ratio: 1; padding: 3px; overflow-wrap: anywhere; color: #242522; font: 4px/1.2 "Patrick Hand", cursive; }
@@ -65,10 +61,17 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .board-ui { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
 .board-message { position: absolute; bottom: 34px; left: 4.5%; max-width: 350px; color: #555751; font-size: 12px; line-height: 1.5; }
 .board-message p { margin: 6px 0; }
-.board-detail { position: absolute; display: flex; flex-direction: column; padding: 8px; background: transparent; color: #242522; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+.board-detail { position: absolute; display: flex; flex-direction: column; padding: 8px; background: transparent; color: #242522; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity 200ms ease-in; }
 .board-detail-active { pointer-events: auto; }
 .camera-moving .board-detail { pointer-events: none; }
-.board-detail-visible { opacity: 1; transition-delay: 180ms; }
+.board-detail-visible { opacity: 1; transition: opacity 320ms ease-out calc(var(--camera-duration, 0ms) * .5); }
+.board-detail :is(.board-detail-header, .testimonial-list, .cv-preview, .project-note) { opacity: 0; translate: 0 calc(6 * var(--screen-pixel)); transition-property: opacity, translate; transition-duration: 160ms; transition-timing-function: ease-in; }
+.board-detail-visible :is(.board-detail-header, .testimonial-list, .cv-preview, .project-note) { opacity: 1; translate: none; transition-duration: 420ms, 560ms; transition-timing-function: ease-out, cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--camera-duration, 0ms) * .5 + var(--reveal-index, 0) * 55ms); }
+.testimonial-list, .cv-preview, .project-note:nth-child(1) { --reveal-index: 1; }
+.project-note:nth-child(2) { --reveal-index: 2; }
+.project-note:nth-child(3) { --reveal-index: 3; }
+.project-note:nth-child(4) { --reveal-index: 4; }
+.project-note:nth-child(n + 5) { --reveal-index: 5; }
 .board-detail :focus-visible { outline: 1.2px solid #242522; outline-offset: 1px; box-shadow: 0 0 0 2px #fff; }
 .board-detail-header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 3px; flex-shrink: 0; padding-bottom: 5px; }
 .board-detail-header h1 { margin: 0; font: 400 14px/1 "Patrick Hand", cursive; letter-spacing: -.04em; }
@@ -79,6 +82,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .preview-project-note:nth-child(even), .project-note:nth-child(even) { --note-rotation: 1deg; }
 .preview-project-note:nth-child(3), .project-note:nth-child(3) { --note-rotation: 1.2deg; }
 .project-note:hover { background-color: #efefed; box-shadow: 0 .5px 1px #0002, .7px 2px 3px #0004; transform: translateY(-.5px) rotate(var(--note-rotation)); }
+.board-detail .project-note { transition-property: opacity, translate, transform, background-color, box-shadow; transition-duration: 160ms, 160ms, 180ms, 180ms, 180ms; transition-timing-function: ease-in, ease-in, ease, ease, ease; }
+.board-detail-visible .project-note { transition-duration: 420ms, 560ms, 180ms, 180ms, 180ms; transition-timing-function: ease-out, cubic-bezier(.2, .8, .2, 1), ease, ease, ease; transition-delay: calc(var(--camera-duration, 0ms) * .5 + var(--reveal-index, 0) * 55ms), calc(var(--camera-duration, 0ms) * .5 + var(--reveal-index, 0) * 55ms), 0s, 0s, 0s; }
 .board-detail .project-note:focus-visible { outline: max(.5px, calc(2 * var(--screen-pixel))) solid #242522; outline-offset: calc(-1 * max(.5px, calc(2 * var(--screen-pixel)))); }
 .project-note-logo { display: block; width: 90%; height: 11px; flex: none; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(0); opacity: .85; }
 .project-note-logo-zone { height: 16px; filter: grayscale(1); }
@@ -175,6 +180,6 @@ a.testimonial-print-content:hover { box-shadow: inset 0 0 0 calc(2 * var(--scree
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
   .testimonial-print { transform: none; }
 }

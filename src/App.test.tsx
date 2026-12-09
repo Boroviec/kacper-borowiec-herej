@@ -73,6 +73,7 @@ describe('room interaction', () => {
   })
 
   it('switches boards directly and returns to the saved room view on an outside click', () => {
+    vi.useFakeTimers()
     const stage = container.querySelector<HTMLElement>('.stage')!
     stage.setPointerCapture = () => {}
     act(() => {
@@ -87,6 +88,7 @@ describe('room interaction', () => {
     expect(container.querySelector('.board-detail-testimonials')).not.toBeNull()
     act(() => container.querySelector<HTMLButtonElement>('.board-cv')!.click())
     expect(window.location.pathname).toBe('/cv')
+    act(() => vi.advanceTimersByTime(2000))
     act(() => container.querySelector<HTMLElement>('.scene')!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
     expect(window.location.pathname).toBe('/')
     expect(window.history.state.roomCenter).toBe(savedCenter)
@@ -139,33 +141,27 @@ describe('room interaction', () => {
     expect(myDarize.querySelector('.project-note-subtitle wbr')).not.toBeNull()
   })
 
-  it('keeps camera translation independent from scene zoom', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+  it('animates the scene camera to the board and ends on the target', () => {
+    vi.useFakeTimers()
     const scene = container.querySelector<HTMLElement>('.scene')!
-    const camera = scene.parentElement!
-    expect(camera.classList.contains('camera')).toBe(true)
-    for (const axis of ['x', 'y']) {
-      expect(camera.style.getPropertyValue(`--camera-${axis}`)).toBe(scene.style.getPropertyValue(`--camera-${axis}`))
-    }
+    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    const target = scene.style.getPropertyValue('--camera-x')
+    act(() => vi.advanceTimersByTime(100))
+    const midway = scene.style.transform
+    act(() => vi.advanceTimersByTime(2000))
+    expect(scene.style.transform).not.toBe(midway)
+    expect(scene.style.transform).toBe(`translate3d(${target}, ${scene.style.getPropertyValue('--camera-y')}, 0) scale(${scene.style.getPropertyValue('--camera-scale')})`)
   })
 
   it('does not close the board while its camera is moving', () => {
+    vi.useFakeTimers()
     act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
     const scene = container.querySelector<HTMLElement>('.scene')!
     const camera = scene.parentElement!
-    const transition = (type: string, target: HTMLElement, property: string) => {
-      const event = new Event(type, { bubbles: true })
-      Object.defineProperty(event, 'propertyName', { value: property })
-      act(() => target.dispatchEvent(event))
-    }
-    transition('transitionrun', camera, 'transform')
-    transition('transitionrun', scene, 'zoom')
     expect(camera.classList.contains('camera-moving')).toBe(true)
     act(() => scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
     expect(window.location.pathname).toBe('/projects')
-    transition('transitionend', camera, 'transform')
-    expect(camera.classList.contains('camera-moving')).toBe(true)
-    transition('transitioncancel', scene, 'zoom')
+    act(() => vi.advanceTimersByTime(2000))
     expect(camera.classList.contains('camera-moving')).toBe(false)
     act(() => scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
     expect(window.location.pathname).toBe('/')
@@ -412,6 +408,14 @@ describe('room interaction', () => {
     expect(frame).toBeDefined()
     act(() => frame!(0))
     expect(list.scrollTop).toBe(40)
+  })
+
+  it('animates the camera into the testimonials board like the other boards', () => {
+    const scene = container.querySelector<HTMLElement>('.scene')!
+    const before = scene.style.transform
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
+    expect(scene.style.transform).toBe(before)
+    expect(parseFloat(scene.style.getPropertyValue('--camera-duration'))).toBeGreaterThan(0)
   })
 
   it('moves cards only for a nearby mouse and resets on leaving', () => {

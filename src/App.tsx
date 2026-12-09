@@ -10,6 +10,7 @@ import { ProjectDialog } from './ProjectDialog'
 import { TestimonialBoard } from './TestimonialStack'
 import { RoomArt } from './RoomArt'
 import '@fontsource/caveat/latin-600.css'
+import { useCameraMotion } from './cameraMotion'
 import './style.css'
 
 const boardContent: Record<Board, { label: string }> = {
@@ -20,7 +21,7 @@ const boardContent: Record<Board, { label: string }> = {
 
 export function App() {
   const stage = useRef<HTMLElement>(null)
-  const cameraElement = useRef<HTMLDivElement>(null)
+  const scene = useRef<HTMLDivElement>(null)
   const boardRefs = useRef<Partial<Record<Board, HTMLButtonElement | null>>>({})
   const projectRefs = useRef<Partial<Record<Project, HTMLButtonElement | null>>>({})
   const boardHeadingRef = useRef<HTMLHeadingElement>(null)
@@ -28,7 +29,6 @@ export function App() {
   const drag = useRef<{ id: number; x: number; y: number; camera: Camera; moved: boolean } | null>(null)
   const suppressClick = useRef(false)
   const restoringFocus = useRef(false)
-  const cameraTransitions = useRef(new Set<EventTarget>())
   const [viewport, setViewport] = useState<Viewport>({ width: window.innerWidth, height: window.innerHeight })
   const [route, setRoute] = useState(() => routeFromPath(window.location.pathname))
   const routeRef = useRef(route)
@@ -52,6 +52,7 @@ export function App() {
   }
   const baseCamera = activeBoard ? boardCamera(viewport, activeBoard) : roomCamera(viewport, center)
   const camera = activeBoard ? clampCamera({ ...baseCamera, x: baseCamera.x + boardOffset }, viewport) : baseCamera
+  useCameraMotion(scene, camera, viewport, dragging, setCameraMoving)
 
   const focusRoom = useCallback(() => {
     restoringFocus.current = true
@@ -72,29 +73,6 @@ export function App() {
     })
     observer.observe(element)
     return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const element = cameraElement.current
-    if (!element) return
-    const handleTransition = (event: TransitionEvent) => {
-      const target = event.target
-      if (!(target instanceof HTMLElement) ||
-        (target !== element && !target.classList.contains('scene')) ||
-        (event.propertyName !== 'transform' && event.propertyName !== 'zoom')) return
-      if (event.type === 'transitionrun') cameraTransitions.current.add(target)
-      else cameraTransitions.current.delete(target)
-      setCameraMoving(cameraTransitions.current.size > 0)
-    }
-    element.addEventListener('transitionrun', handleTransition)
-    element.addEventListener('transitionend', handleTransition)
-    element.addEventListener('transitioncancel', handleTransition)
-    return () => {
-      element.removeEventListener('transitionrun', handleTransition)
-      element.removeEventListener('transitionend', handleTransition)
-      element.removeEventListener('transitioncancel', handleTransition)
-      cameraTransitions.current.clear()
-    }
   }, [])
 
   useEffect(() => {
@@ -243,13 +221,10 @@ export function App() {
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
       >
+        <div className={`camera${cameraMoving ? ' camera-moving' : ''}`}>
         <div
-          className={`camera${dragging ? ' camera-dragging' : ''}${cameraMoving ? ' camera-moving' : ''}`}
-          ref={cameraElement}
-          style={{ '--camera-x': `${camera.x}px`, '--camera-y': `${camera.y}px` } as CSSProperties}
-        >
-        <div
-          className={`scene${dragging ? ' scene-dragging' : ''}`}
+          ref={scene}
+          className="scene"
           style={{
             width: ROOM.width,
             height: ROOM.height,
