@@ -103,8 +103,8 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Joanna Zabawa-Kalinowska',
-    quote: 'Kacper is someone you can trust to challenge your ideas, improve them, and help bring them to life.',
-    boardExcerpt: 'challenge your ideas, improve them, and help bring them to life',
+    quote: 'You can trust Kacper to understand, improve and bring to life your ideas.',
+    boardExcerpt: 'You can trust Kacper to understand, improve and bring to life your ideas.',
     photo: joannaPhoto,
     boardPhoto: joannaColor,
     linkedin: 'https://www.linkedin.com/in/joanna-zabawa-kalinowska/',
@@ -129,7 +129,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Kamil Kaminski',
-    quote: 'Kacper constantly challenges conventional thinking and finds smarter ways to solve problems.',
+    quote: 'Kacper finds smarter ways to solve problems.',
     boardExcerpt: 'finds smarter ways to solve problems',
     boardPhoto: kamilColor,
     linkedin: 'https://www.linkedin.com/in/kamil-kami%C5%84ski-73a698122/',
