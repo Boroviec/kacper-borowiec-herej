@@ -224,7 +224,7 @@ export function App() {
             <h1>Hi, I'm Kacper.</h1>
             <p>12 years in digital products. A background in psychology, a passion for technology and an unreasonable number of side projects.</p>
             <p>Welcome to my workspace.</p>
-            <a className="room-intro-link" href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a className="room-intro-link" href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LinkedIn ↗︎</a>
           </div>
           {(Object.keys(BOARDS) as Board[]).map((board) => {
             const box = BOARDS[board]

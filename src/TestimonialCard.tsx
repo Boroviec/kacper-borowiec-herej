@@ -8,8 +8,8 @@ export function TestimonialCard({ testimonial, mini = false, decorative = false 
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
   const linkLabel = linkedin?.includes('/in/') ? `View ${name}'s LinkedIn profile` : `View ${name}'s recommendation on LinkedIn`
   const link = linkedin && (decorative
-    ? <span className="testimonial-link">{mini ? 'LinkedIn ↗' : <><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn</>}</span>
-    : <a className="testimonial-link" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={linkLabel}>{mini ? 'LinkedIn ↗' : <><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn</>}</a>)
+    ? <span className="testimonial-link">{mini ? 'LinkedIn ↗︎' : <><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn</>}</span>
+    : <a className="testimonial-link" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={linkLabel}>{mini ? 'LinkedIn ↗︎' : <><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn</>}</a>)
 
   return (
     <figure className={`testimonial-card${mini ? ' testimonial-card-mini' : ''}`}>
