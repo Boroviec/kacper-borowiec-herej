@@ -15,20 +15,20 @@ for (const slug of ['darize', 'rossmann', 'falck', 'mydarize', 'time-reporting',
 for (const post of posts) await write(`blog/${post.slug}`, site)
 await writeFile('dist/404.html', site)
 
-// Links shared before the room moved to /interactive/.
 const base = process.env.VITE_BASE_PATH || '/'
-for (const route of ['projects', 'projects/zone', 'testimonials', 'cv']) {
-  const target = `${base}interactive/${route}/`
-  await write(route, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${target}"><link rel="canonical" href="${target}"><title>Redirecting…</title><a href="${target}">Continue to the interactive portfolio</a>\n`)
-}
+const redirect = (target) => `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${target}"><link rel="canonical" href="${target}"><title>Redirecting…</title><a href="${target}">Continue</a>\n`
 
-for (const route of [
-  'projects',
-  'projects/falk',
-  'projects/mydarize',
-  'projects/rossmann',
-  'projects/zone',
-  'projects/time-reporting',
-  'testimonials',
-  'cv',
-]) await write(`interactive/${route}`, room)
+// Links shared before the portfolio replaced the room's project and CV boards.
+const moved = {
+  projects: '#projects',
+  'projects/zone': '#projects',
+  cv: '',
+  testimonials: 'interactive/testimonials/',
+  'interactive/projects': '#projects',
+  'interactive/projects/zone': '#projects',
+  'interactive/cv': '',
+}
+for (const slug of ['falk', 'mydarize', 'rossmann', 'time-reporting']) moved[`interactive/projects/${slug}`] = `projects/${slug}/`
+for (const [route, target] of Object.entries(moved)) await write(route, redirect(`${base}${target}`))
+
+await write('interactive/testimonials', room)

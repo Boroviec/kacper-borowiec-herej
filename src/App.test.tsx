@@ -43,33 +43,63 @@ describe('room interaction', () => {
     vi.unstubAllGlobals()
   })
 
+  it('renders only the testimonials board in the room', () => {
+    expect(Array.from(container.querySelectorAll('.board'), (board) => board.className)).toEqual(['board board-testimonials '])
+    expect(container.querySelector('.board-projects, .board-cv, .project-note, .cv-preview, .cv-download')).toBeNull()
+  })
+
+  it('links back to the portfolio homepage from the room, a board and a missing page', () => {
+    const link = () => container.querySelector<HTMLAnchorElement>('.portfolio-link')
+    expect(link()?.getAttribute('href')).toBe('/')
+    expect(link()?.textContent).toContain('Back to portfolio')
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
+    expect(link()?.getAttribute('href')).toBe('/')
+    act(() => link()!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 })))
+    expect(window.location.pathname).toBe('/testimonials')
+    act(() => {
+      window.history.replaceState(null, '', '/missing')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    expect(link()?.getAttribute('href')).toBe('/')
+  })
+
+  it.each(['/projects', '/projects/zone', '/cv'])('treats the removed %s route as not found', (path) => {
+    act(() => {
+      window.history.replaceState(null, '', path)
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    expect(container.querySelector('.board-message')?.textContent).toContain('This page does not exist.')
+    expect(container.querySelector('.board-detail')).toBeNull()
+    expect(document.title).toBe('Page not found — Kacper Borowiec-Herej')
+  })
+
   it('navigates to a board and restores the room state through history', () => {
-    const projects = container.querySelector<HTMLButtonElement>('.board-projects')!
-    act(() => projects.click())
-    expect(window.location.pathname).toBe('/projects')
-    expect(container.querySelector('[aria-label="MyDarize: Consultant attraction/retention platform"]')).not.toBeNull()
+    const board = container.querySelector<HTMLButtonElement>('.board-testimonials')!
+    act(() => board.click())
+    expect(window.location.pathname).toBe('/testimonials')
+    expect(container.querySelector('.board-detail-testimonials .testimonial-list')).not.toBeNull()
     act(() => {
       window.history.replaceState({ roomCenter: 1000 }, '', '/')
       window.dispatchEvent(new PopStateEvent('popstate', { state: { roomCenter: 1000 } }))
     })
     expect(container.querySelector('.room-hint')).not.toBeNull()
-    expect(container.querySelector<HTMLButtonElement>('.board-projects')?.disabled).toBe(false)
+    expect(container.querySelector<HTMLButtonElement>('.board-testimonials')?.disabled).toBe(false)
   })
 
   it('does not navigate on a drag and still accepts a keyboard activation afterwards', () => {
     const stage = container.querySelector<HTMLElement>('.stage')!
-    const projects = container.querySelector<HTMLButtonElement>('.board-projects')!
+    const board = container.querySelector<HTMLButtonElement>('.board-testimonials')!
     stage.setPointerCapture = () => {}
     act(() => {
-      projects.dispatchEvent(new TestPointerEvent('pointerdown', { bubbles: true, clientX: 100, clientY: 400, pointerId: 1 }))
+      board.dispatchEvent(new TestPointerEvent('pointerdown', { bubbles: true, clientX: 100, clientY: 400, pointerId: 1 }))
       stage.dispatchEvent(new TestPointerEvent('pointermove', { bubbles: true, clientX: 150, clientY: 400, pointerId: 1 }))
       stage.dispatchEvent(new TestPointerEvent('pointerup', { bubbles: true, clientX: 150, clientY: 400, pointerId: 1 }))
-      projects.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
+      board.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
     })
     expect(window.location.pathname).toBe('/')
     expect(window.history.state.roomCenter).not.toBe(INITIAL_CENTER)
-    act(() => projects.click())
-    expect(window.location.pathname).toBe('/projects')
+    act(() => board.click())
+    expect(window.location.pathname).toBe('/testimonials')
   })
 
   it('shows the drag hint only while the room can be dragged and until the first drag', () => {
@@ -96,11 +126,11 @@ describe('room interaction', () => {
   })
 
   it('lets the browser scroll vertically only inside an open board', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
     expect(container.querySelector('.stage')?.classList.contains('stage-room')).toBe(false)
   })
 
-  it('switches boards directly and returns to the saved room view on an outside click', () => {
+  it('returns to the saved room view on an outside click', () => {
     vi.useFakeTimers()
     const stage = container.querySelector<HTMLElement>('.stage')!
     stage.setPointerCapture = () => {}
@@ -110,70 +140,50 @@ describe('room interaction', () => {
       stage.dispatchEvent(new TestPointerEvent('pointerup', { bubbles: true, clientX: 150, clientY: 400, pointerId: 1 }))
     })
     const savedCenter = window.history.state.roomCenter
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
     expect(window.location.pathname).toBe('/testimonials')
     expect(container.querySelector('.board-detail-testimonials')).not.toBeNull()
-    act(() => container.querySelector<HTMLButtonElement>('.board-cv')!.click())
-    expect(window.location.pathname).toBe('/cv')
     act(() => vi.advanceTimersByTime(2000))
     act(() => container.querySelector<HTMLElement>('.scene')!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
     expect(window.location.pathname).toBe('/')
     expect(window.history.state.roomCenter).toBe(savedCenter)
   })
 
-  it('keeps outgoing board content inert while it fades and cleans up after rapid switches', () => {
+  it('keeps outgoing board content inert while it fades and cleans up afterwards', () => {
     vi.useFakeTimers()
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
-    const projects = container.querySelector<HTMLElement>('.board-detail-projects')!
-    const projectScale = projects.style.getPropertyValue('--screen-pixel')
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    expect(projects.hasAttribute('inert')).toBe(true)
-    expect(projects.getAttribute('aria-hidden')).toBe('true')
-    expect(projects.style.getPropertyValue('--screen-pixel')).toBe(projectScale)
-    expect(container.querySelector<HTMLElement>('.board-detail-testimonials')?.hasAttribute('inert')).toBe(false)
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
-    expect(container.querySelector('.board-detail-projects')).toBe(projects)
-    expect(projects.hasAttribute('inert')).toBe(false)
-    expect(container.querySelector<HTMLElement>('.board-detail-testimonials')?.hasAttribute('inert')).toBe(true)
-    act(() => vi.advanceTimersByTime(850))
-    expect(container.querySelector('.board-detail-testimonials')).toBeNull()
-    expect(container.querySelector('.board-detail-projects')).toBe(projects)
+    const detail = container.querySelector<HTMLElement>('.board-detail-testimonials')!
+    const scale = detail.style.getPropertyValue('--screen-pixel')
     act(() => vi.advanceTimersByTime(2000))
     act(() => container.querySelector<HTMLElement>('.scene')!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
-    expect(projects.hasAttribute('inert')).toBe(true)
+    expect(detail.hasAttribute('inert')).toBe(true)
+    expect(detail.getAttribute('aria-hidden')).toBe('true')
+    expect(detail.style.getPropertyValue('--screen-pixel')).toBe(scale)
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
+    expect(container.querySelector('.board-detail-testimonials')).toBe(detail)
+    expect(detail.hasAttribute('inert')).toBe(false)
+    act(() => vi.advanceTimersByTime(2000))
+    act(() => container.querySelector<HTMLElement>('.scene')!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+    expect(detail.hasAttribute('inert')).toBe(true)
     act(() => vi.advanceTimersByTime(850))
-    expect(container.querySelector('.board-detail-projects')).toBeNull()
+    expect(container.querySelector('.board-detail-testimonials')).toBeNull()
     vi.useRealTimers()
   })
 
   it('places board content on the corresponding illustration coordinates', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
-    const detail = container.querySelector<HTMLElement>('.board-detail-projects')!
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
+    const detail = container.querySelector<HTMLElement>('.board-detail-testimonials')!
     expect(detail.parentElement?.classList.contains('scene')).toBe(true)
-    expect(detail.style.left).toBe(`${BOARDS.projects.x}px`)
-    expect(detail.style.top).toBe(`${BOARDS.projects.y}px`)
-    expect(detail.style.width).toBe(`${BOARDS.projects.width}px`)
-    expect(detail.style.height).toBe(`${BOARDS.projects.height}px`)
-    expect(container.querySelectorAll('.project-note')).toHaveLength(5)
-    expect(container.querySelectorAll('.project-note-logo[alt=""]')).toHaveLength(4)
-    expect(Array.from(container.querySelectorAll('.project-note')).map((note) => note.textContent)).toEqual([
-      'Uber for Ambulance',
-      'Consultant attraction/retention platform',
-      'Loyalty gift management',
-      'Air quality app',
-      '7NTime reporting & self-invoicing',
-    ])
-    expect(container.querySelector('.project-note')?.getAttribute('aria-label')).toBe('Falck: Uber for Ambulance')
-    const myDarize = container.querySelectorAll<HTMLButtonElement>('.project-note')[1]
-    expect(myDarize.querySelector('.project-note-subtitle')?.textContent).toBe('Consultant attraction/retention platform')
-    expect(myDarize.querySelector('.project-note-subtitle wbr')).not.toBeNull()
+    expect(detail.style.left).toBe(`${BOARDS.testimonials.x}px`)
+    expect(detail.style.top).toBe(`${BOARDS.testimonials.y}px`)
+    expect(detail.style.width).toBe(`${BOARDS.testimonials.width}px`)
+    expect(detail.style.height).toBe(`${BOARDS.testimonials.height}px`)
   })
 
   it('animates the scene camera to the board and ends on the target', () => {
     vi.useFakeTimers()
     const scene = container.querySelector<HTMLElement>('.scene')!
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
     const target = scene.style.getPropertyValue('--camera-x')
     act(() => vi.advanceTimersByTime(100))
     const midway = scene.style.transform
@@ -184,12 +194,12 @@ describe('room interaction', () => {
 
   it('does not close the board while its camera is moving', () => {
     vi.useFakeTimers()
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
     const scene = container.querySelector<HTMLElement>('.scene')!
     const camera = scene.parentElement!
     expect(camera.classList.contains('camera-moving')).toBe(true)
     act(() => scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
-    expect(window.location.pathname).toBe('/projects')
+    expect(window.location.pathname).toBe('/testimonials')
     act(() => vi.advanceTimersByTime(2000))
     expect(camera.classList.contains('camera-moving')).toBe(false)
     act(() => scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
@@ -197,153 +207,43 @@ describe('room interaction', () => {
   })
 
   it('keeps board labels simple and offers LinkedIn in the room intro', () => {
-    const board = container.querySelector<HTMLButtonElement>('.board-projects')!
-    expect(board.querySelector('.board-name')?.textContent).toBe('Projects')
+    const board = container.querySelector<HTMLButtonElement>('.board-testimonials')!
+    expect(board.querySelector('.board-name')?.textContent).toBe('Testimonials')
     act(() => board.click())
-    expect(container.querySelector('.board-detail-header')?.textContent).toBe('Projects')
+    expect(container.querySelector('.board-detail-header')?.textContent).toBe('Testimonials')
+    expect(document.title).toBe('Testimonials — Kacper Borowiec-Herej')
     expect(container.textContent).not.toContain('Back to the room')
     expect(container.querySelector('header')).toBeNull()
     expect(container.querySelector('.room-intro-link')?.getAttribute('href')).toBe('https://www.linkedin.com/in/kacperborowiec/')
   })
 
-  it('shows non-interactive object previews on the room boards', () => {
-    const board = container.querySelector<HTMLButtonElement>('.board-projects')!
-    const preview = board.querySelector<HTMLElement>('.board-preview-projects')!
-    expect(preview.getAttribute('aria-hidden')).toBe('true')
-    expect(preview.children).toHaveLength(5)
-    expect(preview.querySelectorAll('.preview-project-logo')).toHaveLength(4)
-    expect(Array.from(preview.children).map((note) => note.textContent)).toEqual(['Uber for Ambulance', 'Consultant attraction/retention platform', 'Loyalty gift management', 'Air quality app', '7NTime reporting & self-invoicing'])
+  it('shows a non-interactive object preview on the room board', () => {
+    const board = container.querySelector<HTMLButtonElement>('.board-testimonials')!
     expect(board.querySelectorAll('button, a')).toHaveLength(0)
     expect(container.querySelectorAll('.preview-testimonial-note')).toHaveLength(8)
     expect(container.querySelectorAll('.preview-testimonial-row')).toHaveLength(2)
     expect(container.querySelector('.board-preview-testimonials')?.getAttribute('aria-hidden')).toBe('true')
     expect(container.querySelectorAll('.preview-testimonial-corner, .preview-testimonial-link')).toHaveLength(0)
-    expect(container.querySelector<HTMLImageElement>('.preview-cv-sheet .cv-sheet')?.src).toContain('cv-mockup')
-    act(() => board.click())
-    expect(container.querySelectorAll('.project-note')).toHaveLength(5)
   })
 
-  it('does not close or switch boards when a gesture is a drag', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+  it('does not close the board when a gesture is a drag', () => {
+    vi.useFakeTimers()
+    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
+    act(() => vi.advanceTimersByTime(2000))
     const stage = container.querySelector<HTMLElement>('.stage')!
-    const next = container.querySelector<HTMLButtonElement>('.board-testimonials')!
     const scene = container.querySelector<HTMLElement>('.scene')!
     const originalX = scene.style.getPropertyValue('--camera-x')
     const savedCenter = window.history.state.roomCenter
     stage.setPointerCapture = () => {}
     act(() => {
-      next.dispatchEvent(new TestPointerEvent('pointerdown', { bubbles: true, clientX: 100, clientY: 400, pointerId: 1 }))
+      scene.dispatchEvent(new TestPointerEvent('pointerdown', { bubbles: true, clientX: 100, clientY: 400, pointerId: 1 }))
       stage.dispatchEvent(new TestPointerEvent('pointermove', { bubbles: true, clientX: 150, clientY: 400, pointerId: 1 }))
       stage.dispatchEvent(new TestPointerEvent('pointerup', { bubbles: true, clientX: 150, clientY: 400, pointerId: 1 }))
-      next.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
+      scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
     })
-    expect(window.location.pathname).toBe('/projects')
+    expect(window.location.pathname).toBe('/testimonials')
     expect(scene.style.getPropertyValue('--camera-x')).not.toBe(originalX)
     expect(window.history.state.roomCenter).toBe(savedCenter)
-  })
-
-  it('opens a shareable project article and closes back to its board', async () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
-    act(() => container.querySelectorAll<HTMLButtonElement>('.project-note')[2].click())
-    expect(window.location.pathname).toBe('/projects/rossmann')
-    expect(container.querySelector('[role="dialog"]')?.textContent).toContain('promotional gift')
-    expect(container.querySelector('[role="dialog"]')?.textContent).toContain('Learning how employees already worked')
-    expect(container.querySelectorAll('.article-content img')).toHaveLength(10)
-    expect(container.querySelector('img[alt="Research photographs of store equipment, stock and checkout screens with screen details obscured"]')).not.toBeNull()
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close article')
-    const article = container.querySelector<HTMLElement>('.article-content')!
-    const lastImage = Array.from(article.querySelectorAll<HTMLAnchorElement>('.article-images a')).at(-1)!
-    act(() => lastImage.focus())
-    const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
-    act(() => document.dispatchEvent(tab))
-    expect(tab.defaultPrevented).toBe(true)
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close article')
-    await act(async () => {
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-      await new Promise((resolve) => setTimeout(resolve, 30))
-    })
-
-    expect(window.location.pathname).toBe('/projects')
-    expect(container.querySelector('[role="dialog"]')).toBeNull()
-    expect(container.querySelectorAll('.project-note')).toHaveLength(5)
-  })
-
-  it('opens the MyDarize case study with its supplied illustrations', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
-    act(() => container.querySelectorAll<HTMLButtonElement>('.project-note')[1].click())
-    expect(window.location.pathname).toBe('/projects/mydarize')
-    const article = container.querySelector<HTMLElement>('.article-content')!
-    expect(article.textContent).toContain('AI-assisted CV import in myDarize')
-    expect(article.textContent).toContain('Automating setup and importing a draft')
-    expect(article.querySelectorAll('img')).toHaveLength(6)
-  })
-
-  it('opens a direct article URL and follows browser history back to projects', () => {
-    act(() => {
-      window.history.replaceState(null, '', '/projects/falk')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-    expect(container.querySelector('[role="dialog"]')?.textContent).toContain('Patients had no way to track their ambulance')
-    act(() => {
-      window.history.replaceState(null, '', '/projects')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-    expect(container.querySelector('[role="dialog"]')).toBeNull()
-    expect(container.querySelectorAll('.project-note')).toHaveLength(5)
-  })
-
-  it.each([
-    ['zone', 'ZONE — Improving Air Quality in Poland', 'Understanding users in the field'],
-    ['time-reporting', 'Self Invoicing Platform', 'Mapping the whole process first'],
-  ])('opens the %s case study from its shareable URL', (slug, title, section) => {
-    act(() => {
-      window.history.replaceState(null, '', `/projects/${slug}`)
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-    const dialog = container.querySelector('[role="dialog"]')!
-    expect(dialog.querySelector('h2')?.textContent).toBe(title)
-    expect(dialog.textContent).toContain(section)
-    expect(dialog.querySelectorAll('.article-images img').length).toBeGreaterThan(0)
-    act(() => container.querySelector<HTMLButtonElement>('[aria-label="Close article"]')!.click())
-    expect(window.location.pathname).toBe('/projects')
-  })
-
-  it('returns focus to the new project note after closing its case study', async () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
-    const note = container.querySelector<HTMLButtonElement>('[aria-label="ZONE: Air quality app"]')!
-    act(() => note.click())
-    expect(window.location.pathname).toBe('/projects/zone')
-    await act(async () => {
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-      await new Promise((resolve) => setTimeout(resolve, 30))
-    })
-    expect(window.location.pathname).toBe('/projects')
-    expect(document.activeElement).toBe(note)
-  })
-
-  it('closes a directly loaded article without reopening it on Back', () => {
-    act(() => {
-      window.history.replaceState(null, '', '/projects/falk')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-    act(() => container.querySelector<HTMLButtonElement>('[aria-label="Close article"]')!.click())
-    expect(window.location.pathname).toBe('/projects')
-    expect(window.history.state.fromProjects).toBeUndefined()
-    expect(container.querySelector('[role="dialog"]')).toBeNull()
-  })
-
-  it('shows the supplied CV and a real PDF download', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-cv')!.click())
-    const download = container.querySelector<HTMLAnchorElement>('.cv-download')!
-    expect(download.getAttribute('href')).toContain('.pdf')
-    expect(download.hasAttribute('download')).toBe(true)
-    const open = container.querySelector<HTMLAnchorElement>('.cv-preview')!
-    expect(open.getAttribute('href')).toBe(download.getAttribute('href'))
-    expect(open.target).toBe('_blank')
-    expect(open.getAttribute('aria-label')).toContain('CV PDF')
-    const mockup = open.querySelector<HTMLImageElement>('.cv-sheet')!
-    expect(mockup.src).toBe(container.querySelector<HTMLImageElement>('.preview-cv-sheet .cv-sheet')?.src)
-    expect(mockup.alt).toBe('')
   })
 
   it('shows all supplied testimonials in two rows without cycling', () => {

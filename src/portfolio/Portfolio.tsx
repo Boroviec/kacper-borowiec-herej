@@ -1,5 +1,5 @@
 import { caseStudies } from '../case-studies'
-import { caseStudyProjects, featured, interactive, moreProjects, posts as defaultPosts, profile, projects } from './data'
+import { caseStudyProjects, interactive, moreProjects, posts as defaultPosts, profile, projects } from './data'
 import type { PortfolioProject, Post } from './data'
 
 const legacySlugs: Record<string, string> = { mydarize: 'darize', 'time-reporting': 'darize', falk: 'falck' }
@@ -79,21 +79,6 @@ function Home({ posts }: { posts: Post[] }) {
         <img className="portrait" src={profile.portrait} alt={profile.name} width="250" height="250" />
       </section>
 
-      <section className="featured" aria-labelledby="featured-title">
-        <div className="container featured-grid">
-          <a className="featured-image" href={href(`projects/${featured.slug}`)} tabIndex={-1} aria-hidden="true">
-            <img src={featured.image!.src} alt="" />
-          </a>
-          <div>
-            <p className="kicker">Featured project</p>
-            <h2 id="featured-title"><a href={href(`projects/${featured.slug}`)}>{featured.title}</a></h2>
-            <p className="meta">{featured.label}</p>
-            <p>{featured.summary}</p>
-            <a className="text-link" href={href(`projects/${featured.slug}`)}>Read case study <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-
       <section className="container section" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
         {projects.map((project) => <ProjectRow key={project.title} project={project} />)}
@@ -101,9 +86,9 @@ function Home({ posts }: { posts: Post[] }) {
         <div className="cards">{moreProjects.map((project) => <ProjectCard key={project.title} project={project} />)}</div>
       </section>
 
-      <section className="featured" aria-labelledby="interactive-title">
-        <div className="container featured-grid">
-          <a className="featured-image" href={href('interactive/')} tabIndex={-1} aria-hidden="true">
+      <section className="band" aria-labelledby="interactive-title">
+        <div className="container band-grid">
+          <a className="band-image" href={href('interactive/')} tabIndex={-1} aria-hidden="true">
             <img src={interactive.image.src} alt="" loading="lazy" />
           </a>
           <div>

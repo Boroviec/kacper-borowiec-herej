@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BOARDS, DRAG_THRESHOLD, ROOM, boardCamera, clampCamera, isDrag, roomCamera, roomCenter } from './camera'
 import { cameraDuration, interpolateCamera } from './cameraMotion'
-import { pathForBoard, pathForHome, pathForProject, routeFromPath, storedCenter } from './navigation'
+import { pathForBoard, pathForHome, routeFromPath, storedCenter } from './navigation'
 
 describe('camera', () => {
   const viewports = [
@@ -126,13 +126,10 @@ describe('camera', () => {
 describe('navigation', () => {
   it('maps supported board paths and rejects unknown paths', () => {
     expect(routeFromPath('/')).toBe('room')
-    for (const board of Object.keys(BOARDS) as (keyof typeof BOARDS)[]) {
-      expect(routeFromPath(pathForBoard(board))).toBe(board)
+    expect(routeFromPath(pathForBoard('testimonials'))).toBe('testimonials')
+    for (const path of ['/unknown', '/projects', '/projects/zone', '/cv']) {
+      expect(routeFromPath(path)).toBe('not-found')
     }
-    for (const project of ['falk', 'mydarize', 'rossmann', 'zone', 'time-reporting'] as const) {
-      expect(routeFromPath(pathForProject(project))).toBe(project)
-    }
-    expect(routeFromPath('/unknown')).toBe('not-found')
   })
 
   it('uses only finite stored camera positions', () => {
@@ -144,11 +141,11 @@ describe('navigation', () => {
   it('handles GitHub Pages base paths and direct links with trailing slashes', () => {
     const base = '/kacper-borowiec-herej/'
     expect(pathForHome(base)).toBe(base)
-    expect(pathForBoard('projects', base)).toBe('/kacper-borowiec-herej/projects')
-    expect(pathForProject('mydarize', base)).toBe('/kacper-borowiec-herej/projects/mydarize')
+    expect(pathForBoard('testimonials', base)).toBe('/kacper-borowiec-herej/testimonials')
     expect(routeFromPath(base, base)).toBe('room')
-    expect(routeFromPath('/kacper-borowiec-herej/projects/mydarize/', base)).toBe('mydarize')
-    expect(routeFromPath('/kacper-borowiec-herej-other/projects', base)).toBe('not-found')
+    expect(routeFromPath('/kacper-borowiec-herej/testimonials/', base)).toBe('testimonials')
+    expect(routeFromPath('/kacper-borowiec-herej/projects/mydarize/', base)).toBe('not-found')
+    expect(routeFromPath('/kacper-borowiec-herej-other/testimonials', base)).toBe('not-found')
   })
 
 })
