@@ -9,6 +9,8 @@ import { CvPreview, CvDownload, CvSheet } from './CvPreview'
 import { ProjectDialog } from './ProjectDialog'
 import { TestimonialBoard } from './TestimonialStack'
 import { RoomArt } from './RoomArt'
+import '@fontsource/caveat/latin-600.css'
+import { useCameraMotion } from './cameraMotion'
 import './style.css'
 
 const boardContent: Record<Board, { label: string }> = {
@@ -19,6 +21,7 @@ const boardContent: Record<Board, { label: string }> = {
 
 export function App() {
   const stage = useRef<HTMLElement>(null)
+  const scene = useRef<HTMLDivElement>(null)
   const boardRefs = useRef<Partial<Record<Board, HTMLButtonElement | null>>>({})
   const projectRefs = useRef<Partial<Record<Project, HTMLButtonElement | null>>>({})
   const boardHeadingRef = useRef<HTMLHeadingElement>(null)
@@ -33,6 +36,7 @@ export function App() {
   const [center, setCenter] = useState(() => storedCenter(history.state) ?? INITIAL_CENTER)
   const [boardOffset, setBoardOffset] = useState(0)
   const [dragging, setDragging] = useState(false)
+  const [cameraMoving, setCameraMoving] = useState(false)
   const lastBoard = useRef<Board | null>(null)
   const boardScales = useRef<Partial<Record<Board, number>>>({})
   const activeBoard = boardFromRoute(route)
@@ -48,6 +52,7 @@ export function App() {
   }
   const baseCamera = activeBoard ? boardCamera(viewport, activeBoard) : roomCamera(viewport, center)
   const camera = activeBoard ? clampCamera({ ...baseCamera, x: baseCamera.x + boardOffset }, viewport) : baseCamera
+  useCameraMotion(scene, camera, viewport, dragging, setCameraMoving)
 
   const focusRoom = useCallback(() => {
     restoringFocus.current = true
@@ -182,7 +187,7 @@ export function App() {
   }
 
   const onRoomClick = (event: React.MouseEvent<HTMLElement>) => {
-    if (!activeBoard || project) return
+    if (!activeBoard || project || cameraMoving) return
     const target = event.target as HTMLElement
     if (target.closest('.board, .board-detail, .header')) return
     if (suppressClick.current && event.detail !== 0) {
@@ -202,8 +207,8 @@ export function App() {
           returnToRoom()
         }}>THE ROOM<span className="wordmark-dot">.</span></a>
         <div className="header-right">
-          <a href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
-          <a href="mailto:kacperborowiec@gmail.com">EMAIL ↗</a>
+          <a href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="mailto:kacperborowiec@gmail.com">Email ↗</a>
         </div>
       </header>
 
@@ -216,15 +221,15 @@ export function App() {
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
       >
+        <div className={`camera${cameraMoving ? ' camera-moving' : ''}`}>
         <div
-          className={`scene ${dragging ? 'scene-dragging' : ''}`}
+          ref={scene}
+          className="scene"
           style={{
             width: ROOM.width,
             height: ROOM.height,
             '--camera-x': `${camera.x}px`,
             '--camera-y': `${camera.y}px`,
-            '--camera-zoom-x': `${camera.x / camera.scale}px`,
-            '--camera-zoom-y': `${camera.y / camera.scale}px`,
             '--camera-scale': camera.scale,
           } as CSSProperties}
         >
@@ -276,16 +281,15 @@ export function App() {
                 )}
                 {board === 'testimonials' && (
                   <span className="board-preview board-preview-testimonials" aria-hidden="true">
-                    {testimonials.slice(0, 2).map((item) => (
-                      <span className="preview-testimonial-note" key={item.name}>
-                        <span className="preview-testimonial-opening">“</span>
-                        <span className="preview-testimonial-quote">{item.quote}</span>
-                        <span className="preview-testimonial-footer">
-                          <span className="preview-testimonial-avatar">{item.photo && <img src={item.photo} alt="" />}</span>
-                          <span className="preview-testimonial-name">{item.name}</span>
-                          {item.linkedin && <span className="preview-testimonial-link">in</span>}
-                        </span>
-                        <span className="preview-testimonial-corner" />
+                    {[0, 1].map((row) => (
+                      <span className="preview-testimonial-row" key={row}>
+                        <svg className="testimonial-string" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M 0 2 Q 200 48 400 2" /><path className="testimonial-string-grain" d="M 0 3 Q 200 49 400 3" /></svg>
+                        {testimonials.slice(row * 4, row * 4 + 4).map((item) => (
+                          <span className="preview-testimonial-note" key={item.name}>
+                            <span className="preview-testimonial-photo">{(item.boardPhoto || item.photo) && <img src={item.boardPhoto || item.photo} alt="" />}</span>
+                            <span className="preview-testimonial-name">{item.name}</span>
+                          </span>
+                        ))}
                       </span>
                     ))}
                   </span>
@@ -330,10 +334,11 @@ export function App() {
                   ))}
                 </div>
               )}
-              {board === 'testimonials' && <TestimonialBoard items={testimonials} scale={board === activeBoard ? camera.scale : boardScales.current[board] ?? camera.scale} active={board === activeBoard} />}
+              {board === 'testimonials' && <TestimonialBoard items={testimonials} />}
               {board === 'cv' && <CvPreview />}
             </section>
           ))}
+        </div>
         </div>
       </section>
 

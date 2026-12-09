@@ -73,6 +73,7 @@ describe('room interaction', () => {
   })
 
   it('switches boards directly and returns to the saved room view on an outside click', () => {
+    vi.useFakeTimers()
     const stage = container.querySelector<HTMLElement>('.stage')!
     stage.setPointerCapture = () => {}
     act(() => {
@@ -87,6 +88,7 @@ describe('room interaction', () => {
     expect(container.querySelector('.board-detail-testimonials')).not.toBeNull()
     act(() => container.querySelector<HTMLButtonElement>('.board-cv')!.click())
     expect(window.location.pathname).toBe('/cv')
+    act(() => vi.advanceTimersByTime(2000))
     act(() => container.querySelector<HTMLElement>('.scene')!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
     expect(window.location.pathname).toBe('/')
     expect(window.history.state.roomCenter).toBe(savedCenter)
@@ -129,7 +131,7 @@ describe('room interaction', () => {
     expect(Array.from(container.querySelectorAll('.project-note')).map((note) => note.textContent)).toEqual([
       'Uber for Ambulance',
       'Consultant attraction/retention platform',
-      'Inventory management system',
+      'Loyalty gift management',
       'Air quality app',
       '7NTime reporting & self-invoicing',
     ])
@@ -139,15 +141,30 @@ describe('room interaction', () => {
     expect(myDarize.querySelector('.project-note-subtitle wbr')).not.toBeNull()
   })
 
-  it('keeps layout zoom and the fallback camera at the same position', () => {
+  it('animates the scene camera to the board and ends on the target', () => {
+    vi.useFakeTimers()
+    const scene = container.querySelector<HTMLElement>('.scene')!
+    act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
+    const target = scene.style.getPropertyValue('--camera-x')
+    act(() => vi.advanceTimersByTime(100))
+    const midway = scene.style.transform
+    act(() => vi.advanceTimersByTime(2000))
+    expect(scene.style.transform).not.toBe(midway)
+    expect(scene.style.transform).toBe(`translate3d(${target}, ${scene.style.getPropertyValue('--camera-y')}, 0) scale(${scene.style.getPropertyValue('--camera-scale')})`)
+  })
+
+  it('does not close the board while its camera is moving', () => {
+    vi.useFakeTimers()
     act(() => container.querySelector<HTMLButtonElement>('.board-projects')!.click())
     const scene = container.querySelector<HTMLElement>('.scene')!
-    const scale = Number(scene.style.getPropertyValue('--camera-scale'))
-    for (const axis of ['x', 'y']) {
-      const position = parseFloat(scene.style.getPropertyValue(`--camera-${axis}`))
-      const zoomPosition = parseFloat(scene.style.getPropertyValue(`--camera-zoom-${axis}`))
-      expect(zoomPosition * scale).toBeCloseTo(position)
-    }
+    const camera = scene.parentElement!
+    expect(camera.classList.contains('camera-moving')).toBe(true)
+    act(() => scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+    expect(window.location.pathname).toBe('/projects')
+    act(() => vi.advanceTimersByTime(2000))
+    expect(camera.classList.contains('camera-moving')).toBe(false)
+    act(() => scene.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+    expect(window.location.pathname).toBe('/')
   })
 
   it('keeps board labels simple and uses the logo to return to the room', () => {
@@ -168,12 +185,12 @@ describe('room interaction', () => {
     expect(preview.getAttribute('aria-hidden')).toBe('true')
     expect(preview.children).toHaveLength(5)
     expect(preview.querySelectorAll('.preview-project-logo')).toHaveLength(4)
-    expect(Array.from(preview.children).map((note) => note.textContent)).toEqual(['Uber for Ambulance', 'Consultant attraction/retention platform', 'Inventory management system', 'Air quality app', '7NTime reporting & self-invoicing'])
+    expect(Array.from(preview.children).map((note) => note.textContent)).toEqual(['Uber for Ambulance', 'Consultant attraction/retention platform', 'Loyalty gift management', 'Air quality app', '7NTime reporting & self-invoicing'])
     expect(board.querySelectorAll('button, a')).toHaveLength(0)
-    expect(container.querySelectorAll('.preview-testimonial-note')).toHaveLength(2)
-    expect(container.querySelector('.preview-testimonial-quote')?.textContent).toBe(testimonials[0].quote)
+    expect(container.querySelectorAll('.preview-testimonial-note')).toHaveLength(8)
+    expect(container.querySelectorAll('.preview-testimonial-row')).toHaveLength(2)
     expect(container.querySelector('.board-preview-testimonials')?.getAttribute('aria-hidden')).toBe('true')
-    expect(container.querySelectorAll('.preview-testimonial-corner')).toHaveLength(2)
+    expect(container.querySelectorAll('.preview-testimonial-corner, .preview-testimonial-link')).toHaveLength(0)
     expect(container.querySelector<HTMLImageElement>('.preview-cv-sheet .cv-sheet')?.src).toContain('cv-mockup')
     act(() => board.click())
     expect(container.querySelectorAll('.project-note')).toHaveLength(5)
@@ -203,9 +220,13 @@ describe('room interaction', () => {
     act(() => container.querySelectorAll<HTMLButtonElement>('.project-note')[2].click())
     expect(window.location.pathname).toBe('/projects/rossmann')
     expect(container.querySelector('[role="dialog"]')?.textContent).toContain('promotional gift')
+    expect(container.querySelector('[role="dialog"]')?.textContent).toContain('Learning how employees already worked')
+    expect(container.querySelectorAll('.article-content img')).toHaveLength(10)
+    expect(container.querySelector('img[alt="Research photographs of store equipment, stock and checkout screens with screen details obscured"]')).not.toBeNull()
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Close article')
     const article = container.querySelector<HTMLElement>('.article-content')!
-    act(() => article.focus())
+    const lastImage = Array.from(article.querySelectorAll<HTMLAnchorElement>('.article-images a')).at(-1)!
+    act(() => lastImage.focus())
     const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
     act(() => document.dispatchEvent(tab))
     expect(tab.defaultPrevented).toBe(true)
@@ -298,22 +319,22 @@ describe('room interaction', () => {
     expect(mockup.alt).toBe('')
   })
 
-  it('shows supplied testimonials without inventing missing links or photos', () => {
+  it('shows all supplied testimonials in two rows without cycling', () => {
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    expect(container.textContent).toContain('Krzysztof Krzeszowski')
-    expect(container.textContent).toContain('Tomasz Kowacki')
-    const stacks = container.querySelectorAll<HTMLElement>('.testimonial-stack')
-    expect(stacks).toHaveLength(2)
-    const fronts = container.querySelectorAll<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')
-    expect(fronts[0].querySelector('.testimonial-avatar img')).not.toBeNull()
-    const link = fronts[0].querySelector<HTMLAnchorElement>('.testimonial-link')!
-    expect(link.href).toBe('https://www.linkedin.com/in/krzysztof-krzeszowski-6046781/')
-    expect(link.querySelector('.linkedin-mark')?.getAttribute('aria-hidden')).toBe('true')
-    expect(link.textContent).not.toContain('↗')
-    expect(fronts[1].querySelector<HTMLImageElement>('.testimonial-avatar img')?.src).toContain('tomasz-kowacki')
-    expect(fronts[1].querySelector('.testimonial-link')).toBeNull()
-    expect(testimonials.find((item) => item.name === 'Joanna Zabawa-Kalinowska')?.photo).toContain('joanna-zabawa-kalinowska')
-    expect(testimonials).toHaveLength(7)
+    const rows = container.querySelectorAll('.testimonial-row')
+    expect(Array.from(rows, (row) => row.querySelectorAll('.testimonial-print').length)).toEqual([4, 4])
+    const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
+    expect(Array.from(cards, (card) => card.querySelector('.testimonial-author')?.firstChild?.textContent)).toEqual(testimonials.map((item) => item.name))
+    expect(cards[0].querySelector('img')?.getAttribute('alt')).toBe('')
+    expect(cards[0].querySelector('img')?.getAttribute('src')).toBe(testimonials[0].boardPhoto)
+    expect(cards[0].querySelector('.testimonial-subtitle')?.nextElementSibling?.className).toBe('testimonial-author')
+    expect(cards[0].querySelector('.testimonial-arrow')).toBeNull()
+    expect(cards[0].querySelector('a')?.getAttribute('aria-label')).toBe("View Krzysztof Krzeszowski's LinkedIn profile")
+    expect(cards[0].querySelector('a')?.getAttribute('href')).toBe(testimonials[0].linkedin)
+    expect(cards[0].querySelector('a')?.getAttribute('target')).toBe('_blank')
+    expect(cards[0].querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer')
+    expect(cards[1].querySelector('a')).toBeNull()
+    expect(container.querySelector('.testimonial-list button')).toBeNull()
   })
 
   it('renders testimonial attribution, a highlighted ending and an accurately labelled profile link', () => {
@@ -347,179 +368,79 @@ describe('room interaction', () => {
     expect(contrast('#eeeeee', '#f4f2eb')).toBeLessThan(4.5)
   })
 
-  it('reserves unseen testimonials during concurrent peels and cycles without duplicates', () => {
-    const items = [
-      { name: 'Test A', quote: 'First test quote', photo: '/test-a.jpg', linkedin: 'https://example.test/a' },
-      { name: 'Test B', quote: 'Second test quote', photo: '/test-b.jpg', linkedin: 'https://example.test/b' },
-      { name: 'Test C', quote: 'Third test quote', photo: '/test-c.jpg', linkedin: 'https://example.test/c' },
-      { name: 'Test D', quote: 'Fourth test quote', photo: '/test-d.jpg', linkedin: 'https://example.test/d' },
-      { name: 'Test E', quote: 'Fifth test quote', photo: '/test-e.jpg', linkedin: 'https://example.test/e' },
-    ]
-    act(() => root.render(<TestimonialBoard items={items} scale={2} />))
-    const stacks = container.querySelectorAll<HTMLElement>('.testimonial-stack')
-    const note = stacks[0].querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
-    expect(stacks[0].querySelector('.testimonial-note-under')?.textContent).toContain('Third test quote')
-    expect(stacks[1].querySelector('.testimonial-note-under')?.textContent).toContain('Third test quote')
-    expect(stacks[0].querySelector('.testimonial-note-under')?.getAttribute('aria-hidden')).toBe('true')
-    expect(stacks[0].querySelector('.testimonial-note-under button, .testimonial-note-under a')).toBeNull()
-    expect(container.querySelector('.testimonial-hint')?.textContent).toContain('Next for more')
-    expect(stacks[0].querySelector('.testimonial-peel')?.textContent).toBe('Next →')
-    expect(stacks[0].querySelector('.testimonial-peel')?.getAttribute('aria-label')).toBe('Next recommendation after Test A')
-    const finish = (element: HTMLElement) => {
-      const event = new Event('animationend', { bubbles: true })
-      Object.defineProperty(event, 'animationName', { value: 'testimonial-peel' })
-      act(() => element.dispatchEvent(event))
-    }
-    note.setPointerCapture = () => {}
-    act(() => {
-      note.dispatchEvent(new TestPointerEvent('pointerdown', { bubbles: true, clientX: 100, pointerId: 1 }))
-      note.dispatchEvent(new TestPointerEvent('pointermove', { bubbles: true, clientX: 120, pointerId: 1 }))
+  it('uses only verbatim excerpts and exposes one link per linked print', () => {
+    act(() => root.render(<TestimonialBoard items={testimonials} />))
+    const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
+    cards.forEach((card, index) => {
+      const excerpt = card.querySelector('.testimonial-subtitle')!.textContent!
+      expect(testimonials[index].quote).toContain(excerpt)
+      expect(excerpt).toBe(testimonials[index].boardExcerpt)
+      expect(card.querySelectorAll('a')).toHaveLength(testimonials[index].linkedin ? 1 : 0)
     })
-    expect(note.style.transform).toContain('translateX(10px)')
-    act(() => {
-      note.dispatchEvent(new TestPointerEvent('pointerup', { bubbles: true, clientX: 160, pointerId: 1 }))
-      note.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
-      stacks[1].querySelector<HTMLButtonElement>('.testimonial-peel')!.click()
-      stacks[1].querySelector<HTMLButtonElement>('.testimonial-peel')!.click()
-    })
-    expect(note.classList.contains('is-peeling')).toBe(true)
-    expect(stacks[0].textContent).toContain('First test quote')
-    expect(stacks[1].textContent).toContain('Second test quote')
-    finish(note)
-    finish(stacks[1].querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!)
-    expect(stacks[0].textContent).toContain('Third test quote')
-    expect(stacks[1].textContent).toContain('Fourth test quote')
-    expect(stacks[0].querySelector('.testimonial-note-under')?.textContent).toContain('Fifth test quote')
-    act(() => {
-      note.click()
-      stacks[1].querySelector<HTMLButtonElement>('.testimonial-peel')!.click()
-    })
-    expect(stacks[1].querySelector('.testimonial-note:not(.testimonial-note-under)')?.classList.contains('is-peeling')).toBe(false)
-    finish(note)
-    expect(stacks[0].textContent).toContain('Fifth test quote')
-    expect(stacks[1].textContent).toContain('Fourth test quote')
-    const seen: string[] = []
-    for (let i = 0; i < 6; i++) {
-      expect(stacks[0].querySelector('.testimonial-peel')?.getAttribute('aria-disabled')).toBe('false')
-      act(() => note.click())
-      finish(note)
-      const current = note.querySelector('.testimonial-author')!.textContent!
-      expect(current).not.toBe('Test D')
-      seen.push(current)
-    }
-    expect(seen).toEqual(['Test A', 'Test B', 'Test C', 'Test A', 'Test B', 'Test E'])
+    expect(container.querySelectorAll('.testimonial-hanger > .testimonial-mobile-string')).toHaveLength(8)
+    expect(container.querySelector('.testimonial-list button, .testimonial-list blockquote')).toBeNull()
+  })
+
+  it('handles empty, short, unbroken and missing-photo content', () => {
     act(() => root.render(<TestimonialBoard items={[]} />))
-    expect(container.textContent).toContain('Recommendations will appear here')
-    act(() => root.render(<TestimonialBoard key="single" items={items.slice(0, 1)} />))
-    expect(container.querySelectorAll('.testimonial-note-under')).toHaveLength(1)
-    const single = container.querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
-    act(() => single.querySelector<HTMLButtonElement>('.testimonial-peel')!.click())
-    finish(single)
-    expect(single.querySelector('.testimonial-author')?.textContent).toBe('Test A')
-    expect(single.querySelector('.testimonial-peel')?.getAttribute('aria-disabled')).toBe('false')
+    expect(container.querySelector('.empty-note')).not.toBeNull()
+    const quote = `Start ${'😀unbroken'.repeat(100)} end`
+    act(() => root.render(<TestimonialBoard items={[{ name: 'Test Person', quote, highlight: 'end' }, { name: 'Short Quote', quote: 'Fine.' }]} />))
+    const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
+    expect(cards[0].querySelector('.testimonial-print-photo')?.textContent).toBe('TP')
+    expect(cards[0].querySelector('a')).toBeNull()
+    expect(cards[1].querySelector('.testimonial-subtitle')?.textContent).toBe('Fine.')
+    expect(cards[0].querySelector('.testimonial-subtitle')?.textContent).toBe(quote)
+    act(() => root.render(<TestimonialBoard items={[{ name: 'Test Person', quote: 'An honest quote.', boardExcerpt: 'fabricated' }]} />))
+    expect(container.querySelector('.testimonial-subtitle')?.textContent).toBe('An honest quote.')
   })
 
-  it('keeps two-item stacks peelable by swapping their notes', () => {
-    act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 2)} />))
-    const stacks = container.querySelectorAll<HTMLElement>('.testimonial-stack')
-    const first = stacks[0].querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
-    act(() => {
-      stacks[0].querySelector<HTMLButtonElement>('.testimonial-peel')!.click()
-      stacks[1].querySelector<HTMLButtonElement>('.testimonial-peel')!.click()
-    })
-    const event = new Event('animationend', { bubbles: true })
-    Object.defineProperty(event, 'animationName', { value: 'testimonial-peel' })
-    act(() => first.dispatchEvent(event))
-    expect(Array.from(container.querySelectorAll('.testimonial-note:not(.testimonial-note-under) .testimonial-author')).map((node) => node.textContent))
-      .toEqual([testimonials[1].name, testimonials[0].name])
-    expect(stacks[1].querySelector('.testimonial-peel')?.getAttribute('aria-disabled')).toBe('false')
-  })
-
-  it('opens and dismisses a readable testimonial with focus restored', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    const read = container.querySelector<HTMLButtonElement>('button.testimonial-read')!
-    act(() => { read.focus(); read.click() })
-    expect(document.querySelector('[role="dialog"]')?.textContent).toContain(testimonials[0].quote)
-    expect(document.querySelector('[role="dialog"] .testimonial-link .linkedin-mark')).not.toBeNull()
-    expect(document.querySelector('[role="dialog"] .testimonial-link')?.textContent).not.toContain('↗')
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close recommendation')
-    expect(container.querySelector<HTMLElement>('.app')?.inert).toBe(true)
-    act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
-    expect(document.querySelector('[role="dialog"]')).toBeNull()
-    expect(document.activeElement).toBe(read)
-    expect(window.location.pathname).toBe('/testimonials')
-  })
-
-  it('browses the full testimonial collection in the reading overlay', () => {
-    act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    const read = container.querySelectorAll<HTMLButtonElement>('button.testimonial-read')[1]
-    act(() => { read.focus(); read.click() })
-    const dialog = document.querySelector<HTMLElement>('.testimonial-dialog')!
-    const previous = dialog.querySelectorAll<HTMLButtonElement>('.testimonial-navigation button')[0]
-    const next = dialog.querySelectorAll<HTMLButtonElement>('.testimonial-navigation button')[1]
-    expect(dialog.textContent).toContain('02 / 07')
-    expect(dialog.querySelector('[aria-live="polite"]')?.textContent).toContain(testimonials[1].quote)
-    expect(dialog.querySelector('.testimonial-dialog-content')?.getAttribute('tabindex')).toBe('0')
-    act(() => { previous.focus(); previous.click() })
-    expect(document.activeElement).toBe(previous)
-    expect(dialog.getAttribute('aria-label')).toBe(`Recommendation from ${testimonials[0].name}`)
-    expect(dialog.textContent).toContain('01 / 07')
-    act(() => previous.click())
-    expect(dialog.textContent).toContain('07 / 07')
-    expect(dialog.textContent).toContain(testimonials[6].quote)
-    act(() => next.click())
-    expect(dialog.textContent).toContain('01 / 07')
-    act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
-    expect(document.activeElement).toBe(read)
-  })
-
-  it('omits collection navigation for a single recommendation', () => {
+  it('reveals the attribution when focusing a card taller than the scroll viewport', () => {
+    let frame: FrameRequestCallback | undefined
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { frame = callback; return 1 })
+    vi.stubGlobal('cancelAnimationFrame', () => {})
     act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 1)} />))
-    act(() => container.querySelector<HTMLButtonElement>('button.testimonial-read')!.click())
-    expect(document.querySelector('.testimonial-dialog')?.textContent).toContain('01 / 01')
-    expect(document.querySelector('.testimonial-navigation')).toBeNull()
+    const list = container.querySelector<HTMLElement>('.testimonial-list')!
+    const link = container.querySelector<HTMLAnchorElement>('.testimonial-print-content')!
+    const author = link.querySelector<HTMLElement>('.testimonial-author')!
+    const rect = (top: number, bottom: number) => ({ top, bottom, height: bottom - top, left: 0, right: 100, width: 100, x: 0, y: top, toJSON: () => ({}) })
+    Object.defineProperty(list, 'clientHeight', { value: 100 })
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(rect(0, 100))
+    vi.spyOn(link, 'getBoundingClientRect').mockReturnValue(rect(-50, 150))
+    vi.spyOn(author, 'getBoundingClientRect').mockReturnValue(rect(120, 140))
+    act(() => link.focus())
+    expect(frame).toBeDefined()
+    act(() => frame!(0))
+    expect(list.scrollTop).toBe(40)
   })
 
-  it('dismisses the testimonial overlay immediately when navigating away', () => {
+  it('animates the camera into the testimonials board like the other boards', () => {
+    const scene = container.querySelector<HTMLElement>('.scene')!
+    const before = scene.style.transform
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
-    act(() => container.querySelector<HTMLButtonElement>('button.testimonial-read')!.click())
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
-    act(() => {
-      window.history.replaceState(null, '', '/')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-    expect(document.querySelector('[role="dialog"]')).toBeNull()
-    expect(container.querySelector<HTMLElement>('.app')?.inert).toBe(false)
+    expect(scene.style.transform).toBe(before)
+    expect(parseFloat(scene.style.getPropertyValue('--camera-duration'))).toBeGreaterThan(0)
   })
 
-  it('uses the quote overlay when a smaller note cannot fit its text, and restores it when space permits', () => {
-    let bodyHeight = 120
-    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(20)
-    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(100)
-    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200)
-    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
-      return this.classList.contains('testimonial-body') ? bodyHeight : 0
-    })
-    const items = testimonials.slice(0, 1)
-    act(() => root.render(<TestimonialBoard items={items} scale={1} />))
-    const note = container.querySelector<HTMLElement>('.testimonial-note:not(.testimonial-note-under)')!
-    expect(note.classList.contains('is-compact')).toBe(true)
-    act(() => note.querySelector<HTMLButtonElement>('.testimonial-read')!.click())
-    expect(document.querySelector('[role="dialog"]')?.textContent).toContain(items[0].quote)
-    act(() => document.querySelector<HTMLButtonElement>('[aria-label="Close recommendation"]')!.click())
-    bodyHeight = 50
-    act(() => root.render(<TestimonialBoard items={items} scale={2} />))
-    expect(note.classList.contains('is-compact')).toBe(false)
-  })
-
-  it('finishes a peel if the animation completion event is missed', () => {
-    vi.useFakeTimers()
-    act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 3)} />))
-    act(() => container.querySelector<HTMLButtonElement>('.testimonial-peel')!.click())
-    expect(container.querySelector('.testimonial-note:not(.testimonial-note-under) .testimonial-author')?.textContent).toBe(testimonials[0].name)
-    act(() => vi.advanceTimersByTime(700))
-    expect(container.querySelector('.testimonial-note:not(.testimonial-note-under) .testimonial-author')?.textContent).toBe(testimonials[2].name)
-    vi.useRealTimers()
-    vi.restoreAllMocks()
+  it('moves cards only for a nearby mouse and resets on leaving', () => {
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }))
+    act(() => root.render(<TestimonialBoard items={testimonials.slice(0, 1)} />))
+    const list = container.querySelector<HTMLElement>('.testimonial-list')!
+    const card = container.querySelector<HTMLElement>('.testimonial-print')!
+    vi.spyOn(card, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100, x: 0, y: 0, toJSON: () => ({}) })
+    const move = (pointerType: string) => {
+      const event = new TestPointerEvent('pointermove', { bubbles: true, clientX: 100, clientY: 50, pointerId: 1 })
+      Object.defineProperty(event, 'pointerType', { value: pointerType })
+      act(() => list.dispatchEvent(event))
+    }
+    move('touch')
+    expect(card.style.getPropertyValue('--swing')).toBe('')
+    move('mouse')
+    expect(card.style.getPropertyValue('--swing')).not.toBe('0deg')
+    act(() => list.dispatchEvent(new TestPointerEvent('pointerout', { bubbles: true, pointerId: 1 })))
+    expect(card.style.getPropertyValue('--swing')).toBe('')
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }))
+    move('mouse')
+    expect(card.style.getPropertyValue('--swing')).toBe('')
   })
 })

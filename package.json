@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fontsource/alexandria": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
     "@fontsource/patrick-hand": "^5.3.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

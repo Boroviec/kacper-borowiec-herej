@@ -2,8 +2,8 @@
 
 An illustrated workspace with three interactive boards. The CV and contact
 details come from the supplied PDF. The Falck, ZONE and 7N case studies come
-from the supplied personal website; Rossmann uses the CV's project description,
-and MyDarize uses the supplied case study. Unverified estimated metrics are
+from the supplied personal website; Rossmann and MyDarize use supplied project
+details and designs. Unverified estimated metrics are
 omitted; the supplied 70% adoption figure and safeguard passage are confirmed.
 Selected testimonials are included; some LinkedIn links are pending.
 
@@ -21,21 +21,19 @@ The approved technical plan and backlog are in `docs/`.
 
 Project notes and the testimonial list live in `src/content.ts`; the imported
 case studies live in `src/case-studies.ts`.
-Each testimonial can include a role, highlighted closing phrase, photo and LinkedIn URL alongside its quote and name.
+Each testimonial can include a role, highlighted closing phrase, photo and LinkedIn URL alongside its quote and name. The room board uses supplied color source images separately from the social editor's existing photos.
 Click outside a focused board or activate the header logo to return to the room,
 or select another visible
-board to switch directly. Board content sits on the original illustration and
+board to switch directly. Board content sits over the scanned illustration and
 becomes interactive when that board is focused. Drag the surrounding room to
-pan while focused; select a testimonial quote to read it and browse the full
-collection, or use Next to peel to another recommendation. The CV sheet links
-to its PDF and download.
+pan while focused; linked testimonial prints open the person's supplied LinkedIn
+URL. The board contains seven supplied recommendations; an eighth is pending.
+The CV sheet links to its PDF and download.
 
 For social images, open `/testimonial-editor.html` on the local Vite server.
 The editor saves a draft in that browser and exports 1200×675 or 2400×1350 PNGs;
 it does not publish changes to the site and is not included in the production build.
 Use approved, verbatim recommendations and verified attribution.
-
-The peel sound is an edited excerpt of [“Sticky Note.mp3” by Keegan_Miner](https://freesound.org/people/Keegan_Miner/sounds/474580/), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Development harness
 

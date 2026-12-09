@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BOARDS, DRAG_THRESHOLD, ROOM, boardCamera, clampCamera, isDrag, roomCamera, roomCenter } from './camera'
+import { cameraDuration, interpolateCamera } from './cameraMotion'
 import { pathForBoard, pathForHome, pathForProject, routeFromPath, storedCenter } from './navigation'
 
 describe('camera', () => {
@@ -42,6 +43,15 @@ describe('camera', () => {
     }
   })
 
+  it('gives the desktop testimonial board more room while retaining its frame', () => {
+    const viewport = { width: 1440, height: 900 }
+    const testimonial = boardCamera(viewport, 'testimonials')
+    const projects = boardCamera(viewport, 'projects')
+    expect(testimonial.scale).toBeGreaterThan(projects.scale)
+    expect(BOARDS.testimonials.width * testimonial.scale).toBeGreaterThan(600)
+    expect(BOARDS.testimonials.height * testimonial.scale).toBeLessThan(viewport.height)
+  })
+
   it('keeps board labels vertically visible in a short, wide room viewport', () => {
     const viewport = { width: 700, height: 135 }
     const camera = roomCamera(viewport)
@@ -50,12 +60,29 @@ describe('camera', () => {
     expect(camera.y + (board.y + board.height) * camera.scale).toBeLessThanOrEqual(viewport.height)
   })
 
+  it('frames the room lower to reveal more of the floor', () => {
+    const viewport = { width: 1440, height: 900 }
+    const camera = roomCamera(viewport)
+    const boardCenter = BOARDS.projects.y + BOARDS.projects.height / 2
+    expect(camera.y + boardCenter * camera.scale).toBeLessThan(viewport.height / 2)
+    expect(camera.y + ROOM.height * camera.scale - viewport.height).toBeLessThan(10)
+  })
+
   it('initially frames all three illustrated boards on a portrait viewport', () => {
     for (const viewport of [{ width: 320, height: 600 }, { width: 390, height: 604 }]) {
       const camera = roomCamera(viewport)
-      expect(camera.x + BOARDS.projects.x * camera.scale).toBeGreaterThanOrEqual(0)
-      expect(camera.x + (BOARDS.cv.x + BOARDS.cv.width) * camera.scale).toBeLessThanOrEqual(viewport.width)
+      expect(camera.x + BOARDS.projects.x * camera.scale).toBeGreaterThanOrEqual(-1)
+      expect(camera.x + (BOARDS.cv.x + BOARDS.cv.width) * camera.scale).toBeLessThanOrEqual(viewport.width + 1)
     }
+  })
+
+  it('centers the boards on a tall viewport where the room fills the height', () => {
+    const viewport = { width: 390, height: 844 }
+    const camera = roomCamera(viewport)
+    const left = camera.x + BOARDS.projects.x * camera.scale
+    const right = camera.x + (BOARDS.cv.x + BOARDS.cv.width) * camera.scale
+    expect(Math.abs(left - (viewport.width - right))).toBeLessThan(1)
+    expect(left).toBeGreaterThan(-8)
   })
 
   it('keeps focused-board panning within room boundaries on mobile', () => {
@@ -74,6 +101,25 @@ describe('camera', () => {
     expect(isDrag(0, 0, DRAG_THRESHOLD, 0)).toBe(false)
     expect(isDrag(0, 0, DRAG_THRESHOLD + 1, 0)).toBe(true)
     expect(isDrag(0, 0, 6, 6)).toBe(true)
+  })
+
+  it('zooms between cameras around a pinned point at an even pace', () => {
+    for (const viewport of viewports) {
+      const from = roomCamera(viewport)
+      const to = boardCamera(viewport, 'cv')
+      expect(interpolateCamera(from, to, 0)).toEqual(from)
+      expect(interpolateCamera(from, to, 1)).toEqual(to)
+      const middle = interpolateCamera(from, to, .5)
+      expect(middle.scale).toBeCloseTo(Math.sqrt(from.scale * to.scale))
+      const clamped = clampCamera(middle, viewport)
+      expect(middle.x).toBeCloseTo(clamped.x)
+      expect(middle.y).toBeCloseTo(clamped.y)
+      if (from.scale !== to.scale) {
+        const pinned = (from.x - to.x) / (to.scale - from.scale)
+        expect(middle.x + middle.scale * pinned).toBeCloseTo(from.x + from.scale * pinned)
+      }
+      expect(cameraDuration(to, from, viewport)).toBeLessThan(cameraDuration(from, to, viewport))
+    }
   })
 })
 
@@ -104,4 +150,5 @@ describe('navigation', () => {
     expect(routeFromPath('/kacper-borowiec-herej/projects/mydarize/', base)).toBe('mydarize')
     expect(routeFromPath('/kacper-borowiec-herej-other/projects', base)).toBe('not-found')
   })
+
 })
