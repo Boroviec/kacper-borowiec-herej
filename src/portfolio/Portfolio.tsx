@@ -82,7 +82,7 @@ function Home({ posts }: { posts: Post[] }) {
       <section className="container section" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
         {projects.map((project) => <ProjectRow key={project.title} project={project} />)}
-        <h3 className="subheading">More projects</h3>
+        <h3 className="subheading">Vibe coded projects</h3>
         <div className="cards">{moreProjects.map((project) => <ProjectCard key={project.title} project={project} />)}</div>
       </section>
 

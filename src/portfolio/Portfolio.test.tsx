@@ -37,6 +37,8 @@ describe('portfolio', () => {
     const projectTitles = Array.from(container.querySelectorAll('#projects .project-row h3')).map((h) => h.textContent)
     expect(projectTitles).toEqual(['Darize / My7N / AgentHub', 'Rossmann', 'Falck'])
     expect(container.textContent).not.toContain('Featured project')
+    const vibe = Array.from(container.querySelectorAll('h3')).find((h) => h.textContent === 'Vibe coded projects')
+    expect(vibe?.nextElementSibling?.querySelector('h3')?.textContent).toBe('Life Calendar')
     expect(link('Workspace')?.getAttribute('href')).toBe('/interactive/')
     expect(link('Blog')).toBeUndefined()
   })
