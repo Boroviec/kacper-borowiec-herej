@@ -131,7 +131,7 @@ describe('room interaction', () => {
     expect(Array.from(container.querySelectorAll('.project-note')).map((note) => note.textContent)).toEqual([
       'Uber for Ambulance',
       'Consultant attraction/retention platform',
-      'Inventory management system',
+      'Loyalty gift management',
       'Air quality app',
       '7NTime reporting & self-invoicing',
     ])
@@ -185,7 +185,7 @@ describe('room interaction', () => {
     expect(preview.getAttribute('aria-hidden')).toBe('true')
     expect(preview.children).toHaveLength(5)
     expect(preview.querySelectorAll('.preview-project-logo')).toHaveLength(4)
-    expect(Array.from(preview.children).map((note) => note.textContent)).toEqual(['Uber for Ambulance', 'Consultant attraction/retention platform', 'Inventory management system', 'Air quality app', '7NTime reporting & self-invoicing'])
+    expect(Array.from(preview.children).map((note) => note.textContent)).toEqual(['Uber for Ambulance', 'Consultant attraction/retention platform', 'Loyalty gift management', 'Air quality app', '7NTime reporting & self-invoicing'])
     expect(board.querySelectorAll('button, a')).toHaveLength(0)
     expect(container.querySelectorAll('.preview-testimonial-note')).toHaveLength(8)
     expect(container.querySelectorAll('.preview-testimonial-row')).toHaveLength(2)
@@ -220,9 +220,13 @@ describe('room interaction', () => {
     act(() => container.querySelectorAll<HTMLButtonElement>('.project-note')[2].click())
     expect(window.location.pathname).toBe('/projects/rossmann')
     expect(container.querySelector('[role="dialog"]')?.textContent).toContain('promotional gift')
+    expect(container.querySelector('[role="dialog"]')?.textContent).toContain('Learning how employees already worked')
+    expect(container.querySelectorAll('.article-content img')).toHaveLength(10)
+    expect(container.querySelector('img[alt="Research photographs of store equipment, stock and checkout screens with screen details obscured"]')).not.toBeNull()
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Close article')
     const article = container.querySelector<HTMLElement>('.article-content')!
-    act(() => article.focus())
+    const lastImage = Array.from(article.querySelectorAll<HTMLAnchorElement>('.article-images a')).at(-1)!
+    act(() => lastImage.focus())
     const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
     act(() => document.dispatchEvent(tab))
     expect(tab.defaultPrevented).toBe(true)

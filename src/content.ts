@@ -36,12 +36,9 @@ export const projects = {
   rossmann: {
     name: 'Rossmann',
     logo: rossmannLogo,
-    subtitle: 'Inventory management system',
+    subtitle: 'Loyalty gift management',
     description: 'UX / Product Designer · 2023',
-    paragraphs: [
-      'Defined requirements, conducted in-store research and designed an internal promotional gift management platform integrated with point-of-sale systems during a two-month engagement.',
-      'Aligned data flows and edge cases across teams; the platform supported distribution of hundreds of thousands of promotional gifts across Poland.',
-    ],
+    paragraphs: [],
   },
   zone: {
     name: 'ZONE',

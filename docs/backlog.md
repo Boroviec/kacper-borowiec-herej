@@ -49,7 +49,7 @@ Acceptance:
   dismiss it, and focus returns appropriately. Long content remains readable.
 - Browser tests cover direct links, navigation history, focus and scrolling.
 - Falck, ZONE and 7N use the supplied personal website's case studies; Rossmann
-  uses the CV and MyDarize needs article content.
+  and MyDarize use supplied project details and designs.
 
 ## 4. Testimonial board
 

@@ -2,8 +2,8 @@
 
 An illustrated workspace with three interactive boards. The CV and contact
 details come from the supplied PDF. The Falck, ZONE and 7N case studies come
-from the supplied personal website; Rossmann uses the CV's project description,
-and MyDarize uses the supplied case study. Unverified estimated metrics are
+from the supplied personal website; Rossmann and MyDarize use supplied project
+details and designs. Unverified estimated metrics are
 omitted; the supplied 70% adoption figure and safeguard passage are confirmed.
 Selected testimonials are included; some LinkedIn links are pending.
 

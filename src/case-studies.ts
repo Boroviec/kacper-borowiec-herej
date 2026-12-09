@@ -31,12 +31,80 @@ import mydarizeParsing from './assets/case-studies/mydarize-parsing.png'
 import mydarizeSuccess from './assets/case-studies/mydarize-success.png'
 import mydarizeNotifications from './assets/case-studies/mydarize-notifications.png'
 import mydarizeStates from './assets/case-studies/mydarize-states.png'
+import rossmannHero from './assets/case-studies/rossmann-hero.webp'
+import rossmannIdentify from './assets/case-studies/rossmann-identify.webp'
+import rossmannGiftList from './assets/case-studies/rossmann-gift-list.webp'
+import rossmannLoyalCustomer from './assets/case-studies/rossmann-loyal-customer.webp'
+import rossmannConfirm from './assets/case-studies/rossmann-confirm.webp'
+import rossmannDesignReview from './assets/case-studies/rossmann-design-review.webp'
+import rossmannExistingSystem from './assets/case-studies/rossmann-existing-system.webp'
+import rossmannStoreResearch from './assets/case-studies/rossmann-store-research.webp'
+import rossmannMockups from './assets/case-studies/rossmann-mockups.webp'
+import rossmannSketches from './assets/case-studies/rossmann-sketches.webp'
 
 type CaseImage = { src: string; alt: string; caption?: string }
 type CaseSection = { phase: string; title: string; body: string; findings?: string[]; images?: CaseImage[] }
 type CaseStudy = { title: string; role: string; hero: CaseImage; prototype?: string; sections: CaseSection[] }
 
 export const caseStudies: Partial<Record<Project, CaseStudy>> = {
+  rossmann: {
+    title: 'Giving loyal customers more, without reinventing store workflows',
+    role: 'UX / Product Designer — Rossmann · 2023',
+    hero: { src: rossmannHero, alt: 'Rossmann gift-management designs for customer identification, gift selection and confirmation' },
+    sections: [
+      {
+        phase: 'Problem', title: 'A simple gift, a complex operation',
+        body: "Rossmann wanted to recognise loyal customers with a large promotional gift campaign. Customers could provide their phone number while shopping, and employees could give them a gift alongside their purchases. Behind that gesture, the business needed to record which gifts were given out, track stock and understand activity across stores. The workflow had to fit around existing checkout, customer-data and inventory systems.",
+      },
+      {
+        phase: 'Role', title: 'Finding where the new feature belonged',
+        body: "During a short, multi-month engagement, I researched store operations and designed a gift-management feature within Rossmann's internal application. I worked with the Rossmann product owner, developers and testers across the relevant products to understand the problem, map the process and develop the designs.",
+      },
+      {
+        phase: 'Research', title: 'Learning how employees already worked',
+        body: "I visited local stores to understand how employees managed stock, moved around the shop and used their inventory-management touch devices. My research materials also covered checkout, self-checkout and the customer app, providing context for the wider shopping journey. Employees already had established ways of ordering and managing products. Giving them another responsibility was unavoidable, but making them learn an entirely new interaction pattern wasn't. I used familiar inventory patterns and the existing design system as the starting point.",
+        images: [
+          { src: rossmannExistingSystem, alt: 'In-store research photographs of the existing handheld inventory system, with screen details blurred', caption: 'Existing store workflows observed during research; screen details obscured' },
+          { src: rossmannStoreResearch, alt: 'Research photographs of store equipment, stock and checkout screens with screen details obscured', caption: 'Store and checkout context; screen details obscured' },
+        ],
+      },
+      {
+        phase: 'Process', title: 'Connecting the customer journey to store operations',
+        body: 'I mapped the gift-giving process across checkout, customer data, inventory and the internal store-operations platform. The aim was to understand how customer recognition, gift selection and stock tracking fit together, including the handoffs between systems, and make the new task feel like part of the work employees already did.',
+        images: [
+          { src: rossmannSketches, alt: 'Hand-drawn explorations of customer identification and a gift prompt at checkout', caption: 'Early sketches exploring customer identification and the checkout journey' },
+        ],
+      },
+      {
+        phase: 'Design', title: 'Exploring and testing familiar interactions',
+        body: "I sketched flows and created early mockups for opening the gift feature, identifying a customer and confirming a gift. I also explored different ways to display and select gifts, including list and tile layouts with different selection controls. I proposed flows based on what I had learned in stores, and we tested them with store employees. Rossmann's product owner and team chose the final direction together.",
+        images: [
+          { src: rossmannMockups, alt: 'Early mockups of the store menu, customer phone-number entry and gift confirmation', caption: 'Early mockups: opening the feature, identifying a customer and issuing a gift' },
+          { src: rossmannGiftList, alt: 'Gift-selection design showing a list of gifts and an issue-gifts button', caption: 'A gift-selection screen from the design' },
+        ],
+      },
+      {
+        phase: 'Review', title: 'Making the details visible',
+        body: 'Design review notes highlighted practical details: showing the keyboard when the identification field is active, adding an error state, explaining how to scan a gift and improving the contrast of the loyal-customer label. The annotated screens made these questions visible during iteration.',
+        images: [
+          { src: rossmannDesignReview, alt: 'Annotated customer identification design with a note requesting the keyboard when the input is active', caption: 'Design review: showing the keyboard for an active input' },
+        ],
+      },
+      {
+        phase: 'Solution', title: 'A gift workflow inside the existing app',
+        body: 'The team built a gift-management capability inside the existing inventory application. The designs show how an employee can identify a customer, select or scan a gift and confirm its issue. The feature connected gift records with the systems needed for inventory tracking and reporting. In a later phase, stores could also order gifts to meet their needs.',
+        images: [
+          { src: rossmannIdentify, alt: 'Customer identification screen with a field for a card or phone number and an option for a customer without the app', caption: 'Identify the customer' },
+          { src: rossmannLoyalCustomer, alt: 'Customer gift screen with a loyalty marker, gift list and gift-history tab', caption: 'Review available gifts' },
+          { src: rossmannConfirm, alt: 'Confirmation dialog for issuing a selected gift', caption: 'Confirm the gift' },
+        ],
+      },
+      {
+        phase: 'Outcome', title: 'Hundreds of thousands of gifts',
+        body: "The system was introduced, and Rossmann's product owner reported that hundreds of thousands of gifts were given out. The campaign added a task to employees' already demanding work; the design opportunity was to respect their existing routines and fit that task into the way the shop actually worked.",
+      },
+    ],
+  },
   mydarize: {
     title: 'Getting consultants in front of clients faster: AI-assisted CV import in myDarize',
     role: 'Kacper Borowiec-Herej — Product Owner & Product Designer, myDarize · 7 December 2026',
