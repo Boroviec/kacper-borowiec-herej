@@ -27,18 +27,21 @@ describe('portfolio', () => {
   const render = (path: string, posts: Post[] = []) => act(() => root.render(<Portfolio path={path} posts={posts} />))
   const link = (name: string) => Array.from(container.querySelectorAll('a')).find((a) => a.textContent?.includes(name))
 
-  it('shows positioning, CV download and links to projects and the interactive portfolio', () => {
+  it('shows positioning, CV download and links to projects and the workspace', () => {
     render('/')
     expect(container.querySelector('h1')?.textContent).toContain('Product Manager')
     const cv = link('Download Senior Product Manager CV')!
     expect(cv.getAttribute('href')).toMatch(/\.pdf$/)
     expect(cv.hasAttribute('download')).toBe(true)
     expect(link('Darize / My7N / AgentHub')?.getAttribute('href')).toBe('/projects/darize')
-    expect(link('Interactive portfolio')?.getAttribute('href')).toBe('/interactive/')
+    const projectTitles = Array.from(container.querySelectorAll('#projects .project-row h3')).map((h) => h.textContent)
+    expect(projectTitles).toEqual(['Darize / My7N / AgentHub', 'Rossmann', 'Falck'])
+    expect(container.textContent).not.toContain('Featured project')
+    expect(link('Workspace')?.getAttribute('href')).toBe('/interactive/')
     expect(link('Blog')).toBeUndefined()
   })
 
-  it('renders the featured case study page with both existing studies', () => {
+  it('renders the Darize case study page with both existing studies', () => {
     render('/projects/darize/')
     const headings = Array.from(container.querySelectorAll('h2')).map((h) => h.textContent)
     expect(headings).toContain('At a glance')

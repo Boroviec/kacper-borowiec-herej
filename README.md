@@ -7,8 +7,11 @@ a reference only; no template code or assets are used. Portfolio content lives
 in `src/portfolio/data.ts`; blog posts go in `src/portfolio/posts.json` and the
 Blog section appears only when it is not empty.
 
-The original interactive portfolio, "The Three Boards", is preserved under
-`/interactive/` (entry `interactive/index.html`). The notes below describe it.
+The illustrated workspace (formerly the interactive portfolio, "The Three
+Boards") lives under `/interactive/` (entry `interactive/index.html`) as an
+experiment. It keeps only the testimonials board and links back to the
+portfolio; its old project and CV routes show a not-found page. The notes below
+describe it.
 
 ```sh
 npm install
@@ -17,13 +20,12 @@ npm run dev
 
 Open the local address printed by Vite. Run `npm test` for focused interaction
 tests and `npm run build` for a production build. The build generates app-shell
-pages for direct portfolio, project and interactive-board routes. Set `VITE_BASE_PATH` when deploying
+pages for direct portfolio, project and workspace routes. Set `VITE_BASE_PATH` when deploying
 under a subdirectory.
 
-## Interactive portfolio
+## Illustrated workspace
 
-An illustrated workspace with three interactive boards. The CV and contact
-details come from the supplied PDF. The Falck, ZONE and 7N case studies come
+An illustrated workspace with one interactive testimonials board. The Falck, ZONE and 7N case studies come
 from the supplied personal website; Rossmann and MyDarize use supplied project
 details and designs. Unverified estimated metrics are
 omitted; the supplied 70% adoption figure and safeguard passage are confirmed.
@@ -34,13 +36,11 @@ The approved technical plan and backlog are in `docs/`.
 Project notes and the testimonial list live in `src/content.ts`; the imported
 case studies live in `src/case-studies.ts`.
 Each testimonial can include a role, highlighted closing phrase, photo and LinkedIn URL alongside its quote and name. The room board uses supplied color source images separately from the social editor's existing photos.
-Click outside a focused board or activate the header logo to return to the room,
-or select another visible
-board to switch directly. Board content sits over the scanned illustration and
+Click outside the focused board or activate the header logo to return to the
+room. Board content sits over the scanned illustration and
 becomes interactive when that board is focused. Drag the surrounding room to
 pan while focused; linked testimonial prints open the person's supplied LinkedIn
 URL. The board contains seven supplied recommendations; an eighth is pending.
-The CV sheet links to its PDF and download.
 
 For social images, open `/testimonial-editor.html` on the local Vite server.
 The editor saves a draft in that browser and exports 1200×675 or 2400×1350 PNGs;

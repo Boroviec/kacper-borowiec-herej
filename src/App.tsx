@@ -1,29 +1,24 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { BOARDS, INITIAL_CENTER, ROOM, boardCamera, clampCamera, isDrag, roomCamera, roomCenter } from './camera'
 import type { Board, Camera, Viewport } from './camera'
-import { boardFromRoute, pathForBoard, pathForHome, pathForProject, projectFromRoute, routeFromPath, storedCenter } from './navigation'
-import { projects, testimonials } from './content'
-import type { Project } from './content'
-import { CvPreview, CvDownload, CvSheet } from './CvPreview'
-import { ProjectDialog } from './ProjectDialog'
+import { boardFromRoute, pathForBoard, pathForHome, routeFromPath, storedCenter } from './navigation'
+import type { RoomBoard } from './navigation'
+import { testimonials } from './content'
 import { TestimonialBoard } from './TestimonialStack'
 import { RoomArt } from './RoomArt'
 import '@fontsource/caveat/latin-600.css'
 import { useCameraMotion } from './cameraMotion'
 import './style.css'
 
-const boardContent: Record<Board, { label: string }> = {
-  projects: { label: 'Projects' },
+const boardContent: Record<RoomBoard, { label: string }> = {
   testimonials: { label: 'Testimonials' },
-  cv: { label: 'CV' },
 }
 
 export function App() {
   const stage = useRef<HTMLElement>(null)
   const scene = useRef<HTMLDivElement>(null)
-  const boardRefs = useRef<Partial<Record<Board, HTMLButtonElement | null>>>({})
-  const projectRefs = useRef<Partial<Record<Project, HTMLButtonElement | null>>>({})
+  const boardRefs = useRef<Partial<Record<RoomBoard, HTMLButtonElement | null>>>({})
   const boardHeadingRef = useRef<HTMLHeadingElement>(null)
   const drag = useRef<{ id: number; x: number; y: number; camera: Camera; moved: boolean } | null>(null)
   const suppressClick = useRef(false)
@@ -31,19 +26,16 @@ export function App() {
   const [viewport, setViewport] = useState<Viewport>({ width: window.innerWidth, height: window.innerHeight })
   const [hasDragged, setHasDragged] = useState(false)
   const [route, setRoute] = useState(() => routeFromPath(window.location.pathname))
-  const routeRef = useRef(route)
-  routeRef.current = route
   const [center, setCenter] = useState(() => storedCenter(history.state) ?? INITIAL_CENTER)
   const [boardOffset, setBoardOffset] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [cameraMoving, setCameraMoving] = useState(false)
-  const lastBoard = useRef<Board | null>(null)
+  const lastBoard = useRef<RoomBoard | null>(null)
   const boardScales = useRef<Partial<Record<Board, number>>>({})
   const activeBoard = boardFromRoute(route)
-  const project = projectFromRoute(route)
   const [previousActiveBoard, setPreviousActiveBoard] = useState(activeBoard)
-  const [renderedBoards, setRenderedBoards] = useState<Board[]>(() => activeBoard ? [activeBoard] : [])
-  const [revealedBoards, setRevealedBoards] = useState<Board[]>([])
+  const [renderedBoards, setRenderedBoards] = useState<RoomBoard[]>(() => activeBoard ? [activeBoard] : [])
+  const [revealedBoards, setRevealedBoards] = useState<RoomBoard[]>([])
   if (previousActiveBoard !== activeBoard) {
     setPreviousActiveBoard(activeBoard)
     if (activeBoard) {
@@ -58,7 +50,7 @@ export function App() {
 
   const focusRoom = useCallback(() => {
     restoringFocus.current = true
-    boardRefs.current[lastBoard.current ?? 'projects']?.focus({ preventScroll: true })
+    boardRefs.current[lastBoard.current ?? 'testimonials']?.focus({ preventScroll: true })
     restoringFocus.current = false
   }, [])
 
@@ -79,16 +71,13 @@ export function App() {
   useEffect(() => {
     const onPopState = (event: PopStateEvent) => {
       const next = routeFromPath(window.location.pathname)
-      const previousProject = projectFromRoute(routeRef.current)
       const nextBoard = boardFromRoute(next)
       setCenter(storedCenter(event.state) ?? INITIAL_CENTER)
       setBoardOffset(0)
       setRoute(next)
       if (next === 'room') {
         requestAnimationFrame(focusRoom)
-      } else if (next === 'projects' && previousProject) {
-        requestAnimationFrame(() => projectRefs.current[previousProject]?.focus())
-      } else if (nextBoard && !projectFromRoute(next)) {
+      } else if (nextBoard) {
         lastBoard.current = nextBoard
         requestAnimationFrame(() => boardHeadingRef.current?.focus({ preventScroll: true }))
       }
@@ -98,8 +87,8 @@ export function App() {
   }, [focusRoom])
 
   useEffect(() => {
-    document.title = project ? `${projects[project].name} — Kacper Borowiec-Herej` : activeBoard ? `${boardContent[activeBoard].label} — Kacper Borowiec-Herej` : route === 'not-found' ? 'Page not found — Kacper Borowiec-Herej' : 'Kacper Borowiec-Herej'
-  }, [route, project, activeBoard])
+    document.title = activeBoard ? `${boardContent[activeBoard].label} — Kacper Borowiec-Herej` : route === 'not-found' ? 'Page not found — Kacper Borowiec-Herej' : 'Kacper Borowiec-Herej'
+  }, [route, activeBoard])
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -117,7 +106,7 @@ export function App() {
     return () => cancelAnimationFrame(frame)
   }, [activeBoard, revealedBoards])
 
-  const openBoard = useCallback((board: Board, keyboard: boolean) => {
+  const openBoard = useCallback((board: RoomBoard, keyboard: boolean) => {
     if (suppressClick.current && !keyboard) {
       suppressClick.current = false
       return
@@ -137,22 +126,6 @@ export function App() {
     setRoute('room')
     requestAnimationFrame(focusRoom)
   }
-
-  const openProject = (selected: Project) => {
-    history.pushState({ roomCenter: center, fromProjects: true }, '', pathForProject(selected))
-    setRoute(selected)
-  }
-
-  const closeProject = useCallback(() => {
-    if (history.state?.fromProjects === true) {
-      history.back()
-      return
-    }
-    const previous = projectFromRoute(routeRef.current)
-    history.replaceState({ roomCenter: center }, '', pathForBoard('projects'))
-    setRoute('projects')
-    if (previous) requestAnimationFrame(() => projectRefs.current[previous]?.focus())
-  }, [center])
 
   const onPointerDown = (event: React.PointerEvent<HTMLElement>) => {
     if ((!activeBoard && route !== 'room') || event.button !== 0) return
@@ -189,9 +162,9 @@ export function App() {
   }
 
   const onRoomClick = (event: React.MouseEvent<HTMLElement>) => {
-    if (!activeBoard || project || cameraMoving) return
+    if (!activeBoard || cameraMoving) return
     const target = event.target as HTMLElement
-    if (target.closest('.board, .board-detail, .room-intro')) return
+    if (target.closest('.board, .board-detail, .room-intro, .portfolio-link')) return
     if (suppressClick.current && event.detail !== 0) {
       suppressClick.current = false
       return
@@ -201,7 +174,6 @@ export function App() {
 
   return (
     <main className="app" onClick={onRoomClick}>
-      <div inert={project !== null}>
       <section
         className={`stage${dragging ? ' is-dragging' : ''}${inRoom ? ' stage-room' : ''}${showHint ? ' stage-peek' : ''}`}
         ref={stage}
@@ -230,7 +202,7 @@ export function App() {
             <p>Welcome to my workspace.</p>
             <a className="room-intro-link" href="https://www.linkedin.com/in/kacperborowiec/" target="_blank" rel="noreferrer">LinkedIn ↗︎</a>
           </div>
-          {(Object.keys(BOARDS) as Board[]).map((board) => {
+          {(Object.keys(boardContent) as RoomBoard[]).map((board) => {
             const box = BOARDS[board]
             const content = boardContent[board]
             const available = board !== activeBoard
@@ -263,18 +235,6 @@ export function App() {
                 aria-hidden={!available}
               >
                 <span className="board-name">{content.label}</span>
-                {board === 'projects' && (
-                  <span className="board-preview board-preview-projects" aria-hidden="true">
-                    {(Object.keys(projects) as Project[]).map((item) => (
-                      <span className="preview-project-note" key={item}>
-                        {projects[item].logo
-                          ? <img className={`preview-project-logo${item === 'zone' ? ' preview-project-logo-zone' : ''}`} src={projects[item].logo} alt="" />
-                          : <span className="preview-project-mark">{projects[item].name}</span>}
-                        <span>{projects[item].subtitle}</span>
-                      </span>
-                    ))}
-                  </span>
-                )}
                 {board === 'testimonials' && (
                   <span className="board-preview board-preview-testimonials" aria-hidden="true">
                     {[0, 1].map((row) => (
@@ -288,11 +248,6 @@ export function App() {
                         ))}
                       </span>
                     ))}
-                  </span>
-                )}
-                {board === 'cv' && (
-                  <span className="board-preview board-preview-cv" aria-hidden="true">
-                    <span className="preview-cv-sheet"><CvSheet /></span>
                   </span>
                 )}
               </button>
@@ -312,26 +267,8 @@ export function App() {
             >
               <div className="board-detail-header">
                 <h1 id={`board-title-${board}`} ref={board === activeBoard ? boardHeadingRef : undefined} tabIndex={-1}>{boardContent[board].label}</h1>
-                {board === 'cv' && <CvDownload />}
               </div>
-              {board === 'projects' && (
-                <div className="project-notes" aria-label="Projects">
-                  {(Object.keys(projects) as Project[]).map((item) => (
-                    <button className="project-note" key={item} type="button" aria-label={`${projects[item].name}: ${projects[item].subtitle}`} ref={(element) => { projectRefs.current[item] = element }} onClick={() => openProject(item)}>
-                      {projects[item].logo
-                        ? <img className={`project-note-logo${item === 'zone' ? ' project-note-logo-zone' : ''}`} src={projects[item].logo} alt="" />
-                        : <span className="project-note-mark">{projects[item].name}</span>}
-                      <span className="project-note-subtitle">
-                        {projects[item].subtitle.split('/').map((part, index) => (
-                          <Fragment key={index}>{index > 0 && <>/<wbr /></>}{part}</Fragment>
-                        ))}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
               {board === 'testimonials' && <TestimonialBoard items={testimonials} />}
-              {board === 'cv' && <CvPreview />}
             </section>
           ))}
         </div>
@@ -350,8 +287,8 @@ export function App() {
           <div className="board-message"><p className="eyebrow">NOT FOUND</p><p>This page does not exist.</p></div>
         </div>
       )}
-      </div>
-      {project && <ProjectDialog project={project} onClose={closeProject} />}
+
+      <a className="portfolio-link" href={import.meta.env.BASE_URL}><span aria-hidden="true">←</span> Back to portfolio</a>
     </main>
   )
 }
