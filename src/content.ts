@@ -16,6 +16,7 @@ import piotrColor from './assets/testimonials/piotr-wronski-board.webp'
 import katarzynaColor from './assets/testimonials/katarzyna-borys.jpg'
 import joannaColor from './assets/testimonials/joanna-zabawa-kalinowska.jpg'
 import tomaszColor from './assets/testimonials/tomasz-kowacki.png'
+import kamilColor from './assets/testimonials/kamil-kaminski-board.webp'
 
 export const projects = {
   falk: {
@@ -128,5 +129,12 @@ export const testimonials: Testimonial[] = [
     photo: piotrPhoto,
     boardPhoto: piotrColor,
     linkedin: 'https://www.linkedin.com/in/piotr-w-1a39b1111/',
+  },
+  {
+    name: 'Kamil Kaminski',
+    quote: 'Kacper is someone you can trust to challenge your ideas, improve them, and help bring them to life.',
+    boardExcerpt: 'challenge your ideas, improve them, and help bring them to life',
+    boardPhoto: kamilColor,
+    linkedin: 'https://www.linkedin.com/in/kamil-kami%C5%84ski-73a698122/',
   },
 ]

@@ -191,7 +191,7 @@ describe('room interaction', () => {
     expect(preview.querySelectorAll('.preview-project-logo')).toHaveLength(4)
     expect(Array.from(preview.children).map((note) => note.textContent)).toEqual(['Uber for Ambulance', 'Consultant attraction/retention platform', 'Inventory management system', 'Air quality app', '7NTime reporting & self-invoicing'])
     expect(board.querySelectorAll('button, a')).toHaveLength(0)
-    expect(container.querySelectorAll('.preview-testimonial-note')).toHaveLength(7)
+    expect(container.querySelectorAll('.preview-testimonial-note')).toHaveLength(8)
     expect(container.querySelectorAll('.preview-testimonial-row')).toHaveLength(2)
     expect(container.querySelector('.board-preview-testimonials')?.getAttribute('aria-hidden')).toBe('true')
     expect(container.querySelectorAll('.preview-testimonial-corner, .preview-testimonial-link')).toHaveLength(0)
@@ -322,7 +322,7 @@ describe('room interaction', () => {
   it('shows all supplied testimonials in two rows without cycling', () => {
     act(() => container.querySelector<HTMLButtonElement>('.board-testimonials')!.click())
     const rows = container.querySelectorAll('.testimonial-row')
-    expect(Array.from(rows, (row) => row.querySelectorAll('.testimonial-print').length)).toEqual([4, 3])
+    expect(Array.from(rows, (row) => row.querySelectorAll('.testimonial-print').length)).toEqual([4, 4])
     const cards = container.querySelectorAll<HTMLElement>('.testimonial-print')
     expect(Array.from(cards, (card) => card.querySelector('.testimonial-author')?.firstChild?.textContent)).toEqual(testimonials.map((item) => item.name))
     expect(cards[0].querySelector('img')?.getAttribute('alt')).toBe('')
@@ -377,7 +377,7 @@ describe('room interaction', () => {
       expect(excerpt).toBe(testimonials[index].boardExcerpt)
       expect(card.querySelectorAll('a')).toHaveLength(testimonials[index].linkedin ? 1 : 0)
     })
-    expect(container.querySelectorAll('.testimonial-hanger > .testimonial-mobile-string')).toHaveLength(7)
+    expect(container.querySelectorAll('.testimonial-hanger > .testimonial-mobile-string')).toHaveLength(8)
     expect(container.querySelector('.testimonial-list button, .testimonial-list blockquote')).toBeNull()
   })
 
