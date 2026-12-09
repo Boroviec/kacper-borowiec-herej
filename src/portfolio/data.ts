@@ -1,7 +1,7 @@
 import type { Project } from '../content'
 import postData from './posts.json'
 import cvPdf from '../assets/kacper-borowiec-herej-senior-product-manager-cv.pdf'
-import portrait from '../assets/portrait.png'
+import portrait from '../assets/portrait.jpg'
 import mydarizeUpload from '../assets/case-studies/mydarize-upload.png'
 import rossmannHero from '../assets/case-studies/rossmann-hero.webp'
 import falckHero from '../assets/case-studies/falck-hero.webp'
