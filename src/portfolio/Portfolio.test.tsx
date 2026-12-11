@@ -51,9 +51,14 @@ describe('portfolio', () => {
       const word = () => container.querySelector('.role-word')?.textContent
       expect(word()).toBe('Manager')
       expect(h1.querySelector('.visually-hidden')?.textContent).toBe('Product Manager')
-      act(() => vi.advanceTimersByTime(2000))
+      act(() => vi.advanceTimersByTime(3400))
+      expect(word()).toBe('Manager')
+      act(() => vi.advanceTimersByTime(100))
       expect(word()).toBe('Vibe Coder')
-      act(() => vi.advanceTimersByTime(4000))
+      expect(container.querySelector('.role-exit')?.textContent).toBe('Manager')
+      act(() => vi.advanceTimersByTime(1800))
+      expect(word()).toBe('Designer')
+      act(() => vi.advanceTimersByTime(1800))
       expect(word()).toBe('Manager')
     } finally {
       vi.useRealTimers()
