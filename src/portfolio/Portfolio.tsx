@@ -71,28 +71,20 @@ const ROLE_INTERVAL = 2000
 function RoleTitle() {
   const [motion] = useState(() => typeof window.matchMedia !== 'function' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
   const words = profile.roleWords
   useEffect(() => {
-    if (!motion || paused) return
+    if (!motion) return
     const timer = window.setInterval(() => setIndex((current) => (current + 1) % words.length), ROLE_INTERVAL)
     return () => window.clearInterval(timer)
-  }, [motion, paused, words.length])
+  }, [motion, words.length])
   return (
-    <div className="title">
-      <h1>
-        {profile.name}
-        <span className="role">
-          <span className="visually-hidden">{profile.role}</span>
-          <span aria-hidden="true">Product <span key={index} className="role-word">{words[index]}</span></span>
-        </span>
-      </h1>
-      {motion && (
-        <button type="button" className="role-toggle" aria-pressed={paused} aria-label="Pause title animation" onClick={() => setPaused((value) => !value)}>
-          <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
-        </button>
-      )}
-    </div>
+    <h1>
+      {profile.name}
+      <span className="role">
+        <span className="visually-hidden">{profile.role}</span>
+        <span aria-hidden="true">Product <span key={index} className="role-word">{words[index]}</span></span>
+      </span>
+    </h1>
   )
 }
 

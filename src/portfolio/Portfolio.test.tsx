@@ -43,7 +43,7 @@ describe('portfolio', () => {
     expect(link('Blog')).toBeUndefined()
   })
 
-  it('cycles the role after Product, pauses on request and keeps a stable accessible name', () => {
+  it('cycles the role after Product and keeps a stable accessible name', () => {
     vi.useFakeTimers()
     try {
       render('/')
@@ -55,24 +55,18 @@ describe('portfolio', () => {
       expect(word()).toBe('Vibe Coder')
       act(() => vi.advanceTimersByTime(4000))
       expect(word()).toBe('Manager')
-      const toggle = container.querySelector<HTMLButtonElement>('.role-toggle')!
-      act(() => toggle.click())
-      expect(toggle.getAttribute('aria-pressed')).toBe('true')
-      act(() => vi.advanceTimersByTime(6000))
-      expect(word()).toBe('Manager')
     } finally {
       vi.useRealTimers()
     }
   })
 
-  it('shows a static role without a pause control when reduced motion is preferred', () => {
+  it('shows a static role when reduced motion is preferred', () => {
     vi.useFakeTimers()
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }))
     try {
       render('/')
       act(() => vi.advanceTimersByTime(6000))
       expect(container.querySelector('.role-word')?.textContent).toBe('Manager')
-      expect(container.querySelector('.role-toggle')).toBeNull()
     } finally {
       vi.useRealTimers()
     }
