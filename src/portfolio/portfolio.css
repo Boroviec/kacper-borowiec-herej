@@ -34,8 +34,16 @@ h2 a:hover, h3 a:hover { color: var(--accent); text-decoration: underline; }
 .nav nav a:hover { color: var(--accent); text-decoration: underline; }
 
 .intro { display: grid; gap: 2rem; padding-block: 3rem; align-items: center; }
-.intro h1 { font-size: clamp(2.2rem, 7vw, 3.75rem); }
-.intro h1 span { display: block; font-weight: 400; }
+.intro h1 { font-size: clamp(1.75rem, 8.5vw, 3.75rem); }
+.title { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+.title h1 { margin: 0; }
+.intro h1 .role { display: block; font-weight: 400; white-space: nowrap; }
+.role-word { display: inline-block; animation: role-in .4s ease-out; }
+@keyframes role-in { from { opacity: 0; transform: translateY(.15em); } }
+.role-toggle { flex: none; width: 2.75rem; height: 2.75rem; margin-bottom: .85rem; border: 2px solid var(--text); background: #fff; color: var(--text); cursor: pointer; font: inherit; line-height: 1; }
+.role-toggle:hover { background: var(--text); color: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .role-word { animation: none; } }
 .lead, .intro .button { font-size: 1.125rem; }
 .lead { margin-top: 0; }
 .portrait { width: min(14rem, 60vw); border-radius: 50%; justify-self: center; order: -1; }

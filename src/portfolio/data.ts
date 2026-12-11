@@ -10,6 +10,8 @@ import workspace from '../assets/workspace-drawing.webp'
 export const profile = {
   name: 'Kacper Borowiec-Herej',
   role: 'Product Manager',
+  // Homepage title cycles through these after "Product"; the first is the default.
+  roleWords: ['Manager', 'Vibe Coder', 'Designer'],
   intro: 'Over 12 years, I have progressed from UX research and product design into product ownership. At 7N, I took responsibility for two internal products serving 1,600 consultants and dozens of recruitment professionals, leading a six-person cross-functional team. My design background helps me connect user needs with business priorities with new AI capabilities.',
   portrait,
   cv: { href: cvPdf, filename: 'Kacper_Borowiec-Herej_Senior_Product_Manager.pdf' },
