@@ -43,6 +43,41 @@ describe('portfolio', () => {
     expect(link('Blog')).toBeUndefined()
   })
 
+  it('cycles the role after Product, pauses on request and keeps a stable accessible name', () => {
+    vi.useFakeTimers()
+    try {
+      render('/')
+      const h1 = container.querySelector('h1')!
+      const word = () => container.querySelector('.role-word')?.textContent
+      expect(word()).toBe('Manager')
+      expect(h1.querySelector('.visually-hidden')?.textContent).toBe('Product Manager')
+      act(() => vi.advanceTimersByTime(2000))
+      expect(word()).toBe('Vibe Coder')
+      act(() => vi.advanceTimersByTime(4000))
+      expect(word()).toBe('Manager')
+      const toggle = container.querySelector<HTMLButtonElement>('.role-toggle')!
+      act(() => toggle.click())
+      expect(toggle.getAttribute('aria-pressed')).toBe('true')
+      act(() => vi.advanceTimersByTime(6000))
+      expect(word()).toBe('Manager')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('shows a static role without a pause control when reduced motion is preferred', () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }))
+    try {
+      render('/')
+      act(() => vi.advanceTimersByTime(6000))
+      expect(container.querySelector('.role-word')?.textContent).toBe('Manager')
+      expect(container.querySelector('.role-toggle')).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('renders the Darize case study page with both existing studies', () => {
     render('/projects/darize/')
     const headings = Array.from(container.querySelectorAll('h2')).map((h) => h.textContent)
