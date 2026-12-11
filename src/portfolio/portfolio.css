@@ -36,10 +36,14 @@ h2 a:hover, h3 a:hover { color: var(--accent); text-decoration: underline; }
 .intro { display: grid; gap: 2rem; padding-block: 3rem; align-items: center; }
 .intro h1 { font-size: clamp(1.75rem, 8.5vw, 3.75rem); }
 .intro h1 .role { display: block; font-weight: 400; white-space: nowrap; }
-.role-word { display: inline-block; animation: role-in .4s ease-out; }
-@keyframes role-in { from { opacity: 0; transform: translateY(.15em); } }
+.role-slot { position: relative; display: inline-block; vertical-align: bottom; clip-path: inset(0 -100vw); }
+.role-word { display: inline-block; }
+.role-enter { animation: role-enter .5s cubic-bezier(.2, .8, .2, 1) .18s both; }
+.role-exit { position: absolute; left: 0; top: 0; animation: role-exit .3s cubic-bezier(.5, 0, .75, 0) forwards; }
+@keyframes role-enter { from { opacity: 0; transform: translateY(100%); } }
+@keyframes role-exit { to { opacity: 0; transform: translateY(-100%); } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .role-word { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .role-enter { animation: none; } .role-exit { display: none; } }
 .lead, .intro .button { font-size: 1.125rem; }
 .lead { margin-top: 0; }
 .portrait { width: min(14rem, 60vw); border-radius: 50%; justify-self: center; order: -1; }
