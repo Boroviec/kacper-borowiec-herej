@@ -2,6 +2,11 @@ import type { Project } from '../content'
 import postData from './posts.json'
 import cvPdf from '../assets/kacper-borowiec-herej-senior-product-manager-cv.pdf'
 import portrait from '../assets/portrait.webp'
+import glassesRound from '../assets/glasses/round.webp'
+import glassesSquare from '../assets/glasses/square.webp'
+import glassesBrowline from '../assets/glasses/browline.webp'
+import glassesAviator from '../assets/glasses/aviator.webp'
+import glassesStars from '../assets/glasses/stars.webp'
 import mydarizeUpload from '../assets/case-studies/mydarize-upload.png'
 import rossmannHero from '../assets/case-studies/rossmann-hero.webp'
 import falckHero from '../assets/case-studies/falck-hero.webp'
@@ -14,6 +19,15 @@ export const profile = {
   roleWords: ['Manager', 'Vibe Coder', 'Designer'],
   intro: 'Over 12 years, I have progressed from UX research and product design into product ownership. At 7N, I took responsibility for two internal products serving 1,600 consultants and dozens of recruitment professionals, leading a six-person cross-functional team. My design background helps me connect user needs with business priorities with new AI capabilities.',
   portrait,
+  // "Fix the glasses" cycles through these AI-edited portraits; only the glasses differ.
+  glasses: [
+    { src: portrait, label: 'original glasses' },
+    { src: glassesRound, label: 'levelled round glasses' },
+    { src: glassesSquare, label: 'rounded-square glasses' },
+    { src: glassesBrowline, label: 'browline glasses' },
+    { src: glassesAviator, label: 'aviator glasses' },
+    { src: glassesStars, label: 'star-shaped party glasses' },
+  ],
   cv: { href: cvPdf, filename: 'Kacper_Borowiec-Herej_Senior_Product_Manager.pdf' },
   email: 'kacperborowiec@gmail.com',
   linkedin: 'https://www.linkedin.com/in/kacperborowiec/',

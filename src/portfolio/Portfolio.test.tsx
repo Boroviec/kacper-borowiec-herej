@@ -77,6 +77,49 @@ describe('portfolio', () => {
     }
   })
 
+  it('fixes the glasses with a nudge and crossfade, ignores repeat clicks and loops', () => {
+    vi.useFakeTimers()
+    try {
+      render('/')
+      const button = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Fix the glasses')!
+      const portrait = () => container.querySelector('.portrait')!
+      const shown = () => portrait().querySelector(`img[alt="Kacper Borowiec-Herej"]`)!.getAttribute('src')
+      const live = container.querySelector('[aria-live="polite"]')!
+      const original = shown()
+      act(() => button.click())
+      expect(portrait().classList.contains('portrait-nudge')).toBe(true)
+      expect(button.getAttribute('aria-disabled')).toBe('true')
+      act(() => button.click())
+      act(() => vi.advanceTimersByTime(500))
+      expect(shown()).not.toBe(original)
+      expect(portrait().querySelectorAll('img')).toHaveLength(2)
+      expect(portrait().querySelector('img[aria-hidden="true"]')?.getAttribute('alt')).toBe('')
+      expect(live.textContent).toBe('Now wearing levelled round glasses')
+      act(() => vi.advanceTimersByTime(350))
+      expect(portrait().querySelectorAll('img')).toHaveLength(1)
+      expect(button.hasAttribute('aria-disabled')).toBe(false)
+      for (let i = 0; i < 5; i++) {
+        act(() => button.click())
+        act(() => vi.advanceTimersByTime(500))
+        act(() => vi.advanceTimersByTime(350))
+      }
+      expect(shown()).toBe(original)
+      expect(live.textContent).toBe('Now wearing original glasses')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('swaps the glasses instantly when reduced motion is preferred', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }))
+    render('/')
+    const button = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Fix the glasses')!
+    act(() => button.click())
+    expect(container.querySelector('.portrait-nudge')).toBeNull()
+    expect(container.querySelectorAll('.portrait img')).toHaveLength(1)
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('Now wearing levelled round glasses')
+  })
+
   it('renders the Darize case study page with both existing studies', () => {
     render('/projects/darize/')
     const headings = Array.from(container.querySelectorAll('h2')).map((h) => h.textContent)

@@ -46,7 +46,17 @@ h2 a:hover, h3 a:hover { color: var(--accent); text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .role-enter { animation: none; } .role-exit { display: none; } }
 .lead, .intro .button { font-size: 1.125rem; }
 .lead { margin-top: 0; }
-.portrait { width: min(14rem, 60vw); border-radius: 50%; justify-self: center; order: -1; }
+.portrait-wrap { display: grid; justify-items: center; gap: .75rem; justify-self: center; order: -1; }
+.portrait { position: relative; width: min(14rem, 60vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portrait-nudge { animation: portrait-nudge .5s ease-in-out; }
+.portrait-fade { animation: portrait-fade .35s ease-out both; }
+@keyframes portrait-nudge { 20% { transform: rotate(-4deg); } 45% { transform: rotate(3deg); } 70% { transform: rotate(-1.5deg); } }
+@keyframes portrait-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .portrait-nudge, .portrait-fade { animation: none; } }
+.button-secondary { font: inherit; font-size: .9rem; font-weight: 700; padding: .4rem 1rem; background: #fff; color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; cursor: pointer; }
+.button-secondary:hover { background: var(--accent); color: #fff; }
+.button-secondary[aria-disabled="true"] { cursor: progress; }
 .button { display: inline-block; margin-top: .75rem; padding: .85rem 1.5rem; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); }
 .button:hover { background: #fff; color: var(--accent); }
 
@@ -98,7 +108,8 @@ figcaption { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
 
 @media (min-width: 48rem) {
   .intro { grid-template-columns: 1fr auto; padding-block: 5rem 4rem; }
-  .portrait { order: 0; width: 15rem; }
+  .portrait-wrap { order: 0; }
+  .portrait { width: 15rem; }
   .band { padding-block: 4rem; }
   .band-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
   .cards { grid-template-columns: repeat(2, 1fr); }
