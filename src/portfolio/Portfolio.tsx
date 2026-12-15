@@ -66,6 +66,57 @@ export function Portfolio({ path = window.location.pathname, posts = defaultPost
   )
 }
 
+const GLASSES_TIMING = { nudge: 500, fade: 350 }
+
+function GlassesPortrait() {
+  const [motion] = useState(() => typeof window.matchMedia !== 'function' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [index, setIndex] = useState(0)
+  const [previous, setPrevious] = useState<number | null>(null)
+  const [phase, setPhase] = useState<'idle' | 'nudge' | 'fade'>('idle')
+  const [announcement, setAnnouncement] = useState('')
+  const looks = profile.glasses
+
+  useEffect(() => {
+    looks.forEach(({ src }) => { new Image().src = src })
+  }, [looks])
+
+  useEffect(() => {
+    if (phase === 'idle') return
+    const timer = window.setTimeout(() => {
+      if (phase === 'nudge') {
+        const next = (index + 1) % looks.length
+        setPrevious(index)
+        setIndex(next)
+        setAnnouncement(`Now wearing ${looks[next].label}`)
+        setPhase('fade')
+      } else {
+        setPrevious(null)
+        setPhase('idle')
+      }
+    }, GLASSES_TIMING[phase])
+    return () => window.clearTimeout(timer)
+  }, [phase, index, looks])
+
+  const fix = () => {
+    if (phase !== 'idle') return
+    if (motion) return setPhase('nudge')
+    const next = (index + 1) % looks.length
+    setIndex(next)
+    setAnnouncement(`Now wearing ${looks[next].label}`)
+  }
+
+  return (
+    <div className="portrait-wrap">
+      <div className={`portrait${phase === 'nudge' ? ' portrait-nudge' : ''}`}>
+        {previous !== null && <img src={looks[previous].src} alt="" aria-hidden="true" width="250" height="250" />}
+        <img key={index} className={previous !== null ? 'portrait-fade' : undefined} src={looks[index].src} alt={profile.name} width="250" height="250" />
+      </div>
+      <button type="button" className="button-secondary" onClick={fix} aria-disabled={phase !== 'idle' || undefined}>Fix the glasses</button>
+      <p className="visually-hidden" aria-live="polite">{announcement}</p>
+    </div>
+  )
+}
+
 // The first (primary) role holds longer than the others.
 const ROLE_HOLD = { first: 3500, other: 1800 }
 
@@ -108,7 +159,7 @@ function Home({ posts }: { posts: Post[] }) {
           <p className="lead">{profile.intro}</p>
           <a className="button" href={profile.cv.href} download={profile.cv.filename}>Download CV</a>
         </div>
-        <img className="portrait" src={profile.portrait} alt={profile.name} width="250" height="250" />
+        <GlassesPortrait />
       </section>
 
       <section className="container section" id="projects" aria-labelledby="projects-title">
