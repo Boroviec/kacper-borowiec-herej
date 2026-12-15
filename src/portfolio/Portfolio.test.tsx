@@ -39,6 +39,7 @@ describe('portfolio', () => {
     expect(container.textContent).not.toContain('Featured project')
     const vibe = Array.from(container.querySelectorAll('h3')).find((h) => h.textContent === 'Vibe coded projects')
     expect(vibe?.nextElementSibling?.querySelector('h3')?.textContent).toBe('Life Calendar')
+    expect(link('Open app (view only)')?.getAttribute('href')).toMatch(/^https:\/\/calendar\.kacperborowiecherej\.com\/\?view=/)
     expect(link('Workspace')?.getAttribute('href')).toBe('/interactive/')
     expect(link('Blog')).toBeUndefined()
   })

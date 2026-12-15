@@ -95,7 +95,8 @@ export const moreProjects: PortfolioProject[] = [
   {
     title: 'Life Calendar',
     label: 'Independent project · AI-assisted development',
-    summary: 'A life goals and activity tracker, built independently using AI-assisted coding.',
+    summary: 'A life goals and activity tracker, built independently using AI-assisted coding. I use it every day.',
+    links: [{ href: 'https://calendar.kacperborowiecherej.com/?view=eh65pRDKCwN2Iy7qBml1UqituLz2', label: 'Open app (view only)' }],
   },
   {
     title: 'AI development harness',
