@@ -113,6 +113,7 @@ describe('portfolio', () => {
   it('swaps the glasses instantly when reduced motion is preferred', () => {
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }))
     render('/')
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('')
     const button = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Fix the glasses')!
     act(() => button.click())
     expect(container.querySelector('.portrait-nudge')).toBeNull()

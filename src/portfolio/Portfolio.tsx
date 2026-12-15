@@ -84,8 +84,10 @@ function GlassesPortrait() {
     if (phase === 'idle') return
     const timer = window.setTimeout(() => {
       if (phase === 'nudge') {
+        const next = (index + 1) % looks.length
         setPrevious(index)
-        setIndex((index + 1) % looks.length)
+        setIndex(next)
+        setAnnouncement(`Now wearing ${looks[next].label}`)
         setPhase('fade')
       } else {
         setPrevious(null)
@@ -93,17 +95,14 @@ function GlassesPortrait() {
       }
     }, GLASSES_TIMING[phase])
     return () => window.clearTimeout(timer)
-  }, [phase, index, looks.length])
-
-  useEffect(() => {
-    if (phase === 'nudge') return
-    if (previous !== null || !motion) setAnnouncement(`Now wearing ${looks[index].label}`)
-  }, [index, previous, phase, motion, looks])
+  }, [phase, index, looks])
 
   const fix = () => {
     if (phase !== 'idle') return
-    if (motion) setPhase('nudge')
-    else setIndex((index + 1) % looks.length)
+    if (motion) return setPhase('nudge')
+    const next = (index + 1) % looks.length
+    setIndex(next)
+    setAnnouncement(`Now wearing ${looks[next].label}`)
   }
 
   return (
