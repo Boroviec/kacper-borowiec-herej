@@ -54,6 +54,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   mycalendar: {
     title: 'From idea to a live habit tracker in a day: building Life Calendar with AI coding agents',
     role: 'Kacper Borowiec-Herej — Product owner and builder, independent project · December 2026',
+    live: { href: 'https://calendar.kacperborowiecherej.com/?view=eh65pRDKCwN2Iy7qBml1UqituLz2', label: 'Open the calendar (view only)' },
     hero: { src: calendarHero, alt: 'Life Calendar year view: twelve month cards with days shaded teal by how much was logged' },
     sections: [
       {
@@ -62,7 +63,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
       },
       {
         phase: 'Approach', title: 'Product owner first, AI agents as the team',
-        body: 'I treated it like any product I own: define the outcome, set the rules, cut scope, review every change. AI coding agents wrote the code in small, reviewable commits; I decided what to build, checked each step against the behaviour I wanted and kept tests, linting and a production build as the bar for every change. The working app went from first scaffold to live on its own domain in a single day.',
+        body: 'I treated it like any product I own: define the outcome, set the rules, cut scope, review every change. AI coding agents from Anthropic (Claude) and OpenAI wrote the code in small, reviewable commits; I decided what to build, checked each step against the behaviour I wanted and kept tests, linting and a production build as the bar for every change. The working app went from first scaffold to live on its own domain in a single day.',
       },
       {
         phase: 'Design', title: 'A heatmap for the year, a single form for the day',

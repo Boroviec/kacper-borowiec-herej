@@ -135,11 +135,13 @@ describe('portfolio', () => {
     const links = Array.from(card.querySelectorAll('a')).map((a) => [a.textContent, a.getAttribute('href')])
     expect(links).toContainEqual(['Life Calendar', '/projects/life-calendar'])
     expect(links).toContainEqual(['Read case study →', '/projects/life-calendar'])
+    expect(links).toContainEqual(['Open calendar (view only) ↗', 'https://calendar.kacperborowiecherej.com/?view=eh65pRDKCwN2Iy7qBml1UqituLz2'])
     render('/projects/life-calendar')
     expect(container.querySelector('h1')?.textContent).toBe('Life Calendar')
     const headings = Array.from(container.querySelectorAll('h2')).map((h) => h.textContent)
     expect(headings.some((h) => h?.includes('building Life Calendar with AI coding agents'))).toBe(true)
     expect(container.querySelectorAll('.study-section')).toHaveLength(8)
+    expect(link('Open the calendar (view only)')?.getAttribute('target')).toBe('_blank')
   })
 
   it('maps legacy project links and reports unknown pages', () => {
