@@ -118,12 +118,21 @@ describe('portfolio', () => {
     expect(headings).toContain('Self Invoicing Platform')
   })
 
-  it('opens the Darize, Rossmann and Falck case studies with their splash images', () => {
-    for (const [path, heading] of [['/projects/darize/', '5× faster to the client'], ['/projects/rossmann/', 'Gifts for loyal customers'], ['/projects/falck/', 'Uber for Ambulance']]) {
+  it('opens every case study with its splash image', () => {
+    const pages: [string, string[]][] = [
+      ['/projects/darize/', ['5× faster to the client', 'Self invoicing platform']],
+      ['/projects/rossmann/', ['Gifts for loyal customers']],
+      ['/projects/falck/', ['Uber for Ambulance']],
+      ['/projects/life-calendar/', ['Scaffold to live in one day']],
+    ]
+    for (const [path, headings] of pages) {
       render(path)
-      const hero = container.querySelector('.study-hero')!
-      expect(hero.getAttribute('src')).toContain('splash')
-      expect(hero.getAttribute('alt')).toContain(heading)
+      const heroes = Array.from(container.querySelectorAll('.study-hero'))
+      expect(heroes).toHaveLength(headings.length)
+      heroes.forEach((hero, i) => {
+        expect(hero.getAttribute('src')).toContain('splash')
+        expect(hero.getAttribute('alt')).toContain(headings[i])
+      })
     }
   })
 

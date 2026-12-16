@@ -33,7 +33,7 @@ import mydarizeParsing from './assets/case-studies/mydarize-parsing.png'
 import mydarizeSuccess from './assets/case-studies/mydarize-success.png'
 import mydarizeNotifications from './assets/case-studies/mydarize-notifications.png'
 import mydarizeStates from './assets/case-studies/mydarize-states.png'
-import calendarHero from './assets/case-studies/mycalendar-hero.webp'
+import calendarHero from './assets/case-studies/mycalendar-splash.webp'
 import rossmannHero from './assets/case-studies/rossmann-splash.webp'
 import rossmannIdentify from './assets/case-studies/rossmann-identify.webp'
 import rossmannGiftList from './assets/case-studies/rossmann-gift-list.webp'
@@ -54,7 +54,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
     title: 'From first scaffold to live in a day: building Life Calendar with AI coding agents',
     role: 'Kacper Borowiec-Herej — Product owner and builder, independent project · December 2026',
     live: { href: lifeCalendarViewUrl, label: 'Open the calendar (view only)' },
-    hero: { src: calendarHero, alt: 'Life Calendar year view: twelve month cards with days shaded teal by how much was logged' },
+    hero: { src: calendarHero, alt: '“Scaffold to live in one day”: a smiling robot with a tiny heatmap on its chest, the Life Calendar year view with days shaded teal by how much was logged, and a “Live and in daily use” badge' },
     sections: [
       {
         phase: 'Problem', title: 'A year of small habits, with nowhere to see them',
