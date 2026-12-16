@@ -31,6 +31,10 @@ import mydarizeParsing from './assets/case-studies/mydarize-parsing.png'
 import mydarizeSuccess from './assets/case-studies/mydarize-success.png'
 import mydarizeNotifications from './assets/case-studies/mydarize-notifications.png'
 import mydarizeStates from './assets/case-studies/mydarize-states.png'
+import calendarHero from './assets/case-studies/mycalendar-hero.webp'
+import calendarEdit from './assets/case-studies/mycalendar-edit.webp'
+import calendarLocked from './assets/case-studies/mycalendar-locked.webp'
+import calendarShare from './assets/case-studies/mycalendar-share.webp'
 import rossmannHero from './assets/case-studies/rossmann-hero.webp'
 import rossmannIdentify from './assets/case-studies/rossmann-identify.webp'
 import rossmannGiftList from './assets/case-studies/rossmann-gift-list.webp'
@@ -44,9 +48,70 @@ import rossmannSketches from './assets/case-studies/rossmann-sketches.webp'
 
 type CaseImage = { src: string; alt: string; caption?: string }
 type CaseSection = { phase: string; title: string; body: string; findings?: string[]; images?: CaseImage[] }
-type CaseStudy = { title: string; role: string; hero: CaseImage; prototype?: string; sections: CaseSection[] }
+type CaseStudy = { title: string; role: string; hero: CaseImage; prototype?: string; live?: { href: string; label: string }; sections: CaseSection[] }
 
 export const caseStudies: Partial<Record<Project, CaseStudy>> = {
+  mycalendar: {
+    title: 'From idea to a live habit tracker in a day: building Life Calendar with AI coding agents',
+    role: 'Kacper Borowiec-Herej — Product owner and builder, independent project · December 2026',
+    hero: { src: calendarHero, alt: 'Life Calendar year view: twelve month cards with days shaded teal by how much was logged' },
+    sections: [
+      {
+        phase: 'Problem', title: 'A year of small habits, with nowhere to see them',
+        body: 'I wanted one place to log the things I try to do every day — creative coding, audiobooks, movie making, creative work, push-ups, pull-ups, sit-ups and 10,000 steps — and to see the whole year at a glance. It had to be quick enough to fill in from my phone every evening, and honest enough that the record meant something.',
+      },
+      {
+        phase: 'Approach', title: 'Product owner first, AI agents as the team',
+        body: 'I treated it like any product I own: define the outcome, set the rules, cut scope, review every change. AI coding agents wrote the code in small, reviewable commits; I decided what to build, checked each step against the behaviour I wanted and kept tests, linting and a production build as the bar for every change. The working app went from first scaffold to live on its own domain in a single day.',
+      },
+      {
+        phase: 'Design', title: 'A heatmap for the year, a single form for the day',
+        body: 'The home screen is the whole year: twelve month cards with Monday-start weeks, where each day is shaded by how much I did. Tapping a day opens one form with activities, exercise counts and a note, saved with a single “Save the Day” button.',
+        findings: [
+          'Shading grows with the number of activities and the total repetitions, so a light day still shows up and a big day stands out.',
+          'Today is outlined, and future days are faded so the year shows progress rather than empty space.',
+          'The form uses a native dialog, so focus, Escape and the background are handled consistently on desktop and mobile.',
+        ],
+      },
+      {
+        phase: 'Decisions', title: 'The rules that make the record trustworthy',
+        body: 'Most of the product work was deciding what the app should not let me do.',
+        findings: [
+          'Only today and yesterday can be edited. Yesterday covers late-night logging; older days are read-only, so I cannot quietly fill in a good week after the fact. Future days are locked.',
+          'Each day is stored as its own record, so saving one evening can never overwrite another.',
+          'A /?today link opens straight into today’s entry, so a phone shortcut takes me from home screen to logging in one tap.',
+          'Development builds can fill a year with clearly tagged sample data. I designed the heatmap against realistic patterns instead of an empty calendar, and could remove the samples in one click.',
+        ],
+        images: [
+          { src: calendarEdit, alt: 'Day editor for today with activity toggles, exercise counts, a daily note and a Save the Day button', caption: 'Today: editable' },
+          { src: calendarLocked, alt: 'Read-only past day with the message “Only today and yesterday can be edited.”', caption: 'Older days: read-only' },
+        ],
+      },
+      {
+        phase: 'Sharing', title: 'Accountability without accounts',
+        body: 'I wanted to share progress with people close to me without asking them to sign up. I can switch on a view-only link: anyone with it sees the calendar without signing in and cannot change anything. Switching it off blocks the link immediately.',
+        findings: [
+          'Access rules allow reading a shared calendar but never listing users, so shared links cannot be discovered by browsing.',
+          'The share dialog warns that daily notes are included before the link is sent.',
+          'Viewers see the owner’s first name and a “View only” label; account controls are hidden.',
+          'A wrong or revoked link shows a neutral “private or the link is wrong” message and hides anything already loaded.',
+        ],
+        images: [{ src: calendarShare, alt: 'Share dialog with a view-only link switch, the link to copy and a note that daily notes are included', caption: 'View-only sharing' }],
+      },
+      {
+        phase: 'Delivery', title: 'Shipping to a real domain — and the phone',
+        body: 'The app runs on Firebase Hosting with Google sign-in and Firestore on the free tier, behind its own subdomain. Using it on my phone surfaced the one bug tests had not caught: Google sign-in failed in iOS Safari. Serving sign-in from the app’s own domain fixed it.',
+      },
+      {
+        phase: 'Outcome', title: 'A tool I use every day',
+        body: 'I log in Life Calendar daily and share the view-only link with friends and family.',
+      },
+      {
+        phase: 'Reflection', title: 'The product decisions were still the hard part',
+        body: 'AI agents made building fast, but not the choices: what counts as a good day, when the record becomes final and what a viewer is allowed to see. Small commits, clear acceptance criteria and checks on every step let me move at that speed without losing control of the product.',
+      },
+    ],
+  },
   rossmann: {
     title: 'Giving loyal customers more, without reinventing store workflows',
     role: 'UX / Product Designer — Rossmann · 2023',

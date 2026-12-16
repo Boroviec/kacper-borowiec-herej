@@ -47,6 +47,13 @@ export const projects = {
     description: 'UX Designer · 2020',
     paragraphs: [],
   },
+  mycalendar: {
+    name: 'Life Calendar',
+    logo: null,
+    subtitle: 'Personal habit tracker',
+    description: 'Independent project · 2026',
+    paragraphs: [],
+  },
   'time-reporting': {
     name: '7N',
     logo: null,
