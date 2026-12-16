@@ -28,10 +28,8 @@ import zoneScreen2 from './assets/case-studies/air-screen2.webp'
 import zoneScreen3 from './assets/case-studies/air-screen3.webp'
 import mydarizeUpload from './assets/case-studies/mydarize-upload.png'
 import mydarizeSplash from './assets/case-studies/mydarize-splash.webp'
-import mydarizeUploading from './assets/case-studies/mydarize-uploading.png'
 import mydarizeParsing from './assets/case-studies/mydarize-parsing.png'
 import mydarizeSuccess from './assets/case-studies/mydarize-success.png'
-import mydarizeNotifications from './assets/case-studies/mydarize-notifications.png'
 import mydarizeStates from './assets/case-studies/mydarize-states.png'
 import calendarHero from './assets/case-studies/mycalendar-splash.webp'
 import rossmannHero from './assets/case-studies/rossmann-splash.webp'
@@ -46,7 +44,7 @@ import rossmannMockups from './assets/case-studies/rossmann-mockups.webp'
 import rossmannSketches from './assets/case-studies/rossmann-sketches.webp'
 
 type CaseImage = { src: string; alt: string; caption?: string }
-type CaseSection = { phase: string; title: string; body: string; findings?: string[]; images?: CaseImage[] }
+type CaseSection = { phase: string; title: string; body?: string; findings?: string[]; images?: CaseImage[] }
 type CaseStudy = { title: string; role: string; hero: CaseImage; prototype?: string; live?: { href: string; label: string }; sections: CaseSection[] }
 
 export const caseStudies: Partial<Record<Project, CaseStudy>> = {
@@ -142,53 +140,37 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
     ],
   },
   mydarize: {
-    title: 'Presenting candidates to clients 5× faster at Darize',
-    role: 'Kacper Borowiec-Herej — Product Owner & Product Designer, myDarize · 7 December 2026',
+    title: 'Presenting candidates to clients 5× faster',
+    role: 'Product Owner & Product Designer · myDarize',
     hero: { src: mydarizeSplash, alt: '“5× faster to the client”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge' },
     sections: [
       {
-        phase: 'Problem', title: 'Losing sales to faster competitors',
-        body: "Recruiters at Darize present candidates to clients with a branded CV built in myDarize. Speed matters: 60% of lost sales went to competitors who delivered faster. Yet it took five days from inviting a verified candidate to presenting them to a client. New applicants waited for an invitation and a manually created contact record before they could start. Candidates who already had a CV then had to retype it field by field.",
+        phase: 'Problem', title: 'Clients expect a CV within 24 hours',
+        body: "Clients expect a candidate's CV within 24 hours. Our consultants usually took 1 to 5 days or more, because they had to retype their existing CV into our system by hand. For a new consultant that took about 40 minutes, and many were slow to do it or didn't respond at all. Meanwhile, 60% of client job requests were lost to other companies that delivered candidates.",
       },
       {
-        phase: 'Approach', title: 'Looking beyond the CV editor',
-        body: 'I joined myDarize as a designer and later became its Product Owner, responsible for the roadmap, backlog and releases. On this initiative I defined the problem, designed the solution, facilitated the work with engineers and the recruitment team, and tested the result. The brief was a better CV editor. Recruiter interviews and Power BI data on the time from invitation to client presentation showed that faster typing alone would leave the manual setup in place, so I made the case to remove both delays.',
+        phase: 'Goal', title: 'Less effort, a faster path to the client',
+        body: "Cut the consultant's effort and shorten the time it takes to present a candidate.",
       },
       {
-        phase: 'Solution', title: 'A rule, an AI draft and a human decision',
-        body: "Creating a contact record follows a fixed rule, so myDarize now creates it automatically for new applicants in the recruitment workflow: no AI was needed. CVs vary in layout and wording, so AI turns an uploaded CV into a structured draft. How a candidate's experience is presented is a judgment call, so candidates review and correct the imported fields before the CV goes to their recruiter.",
-        images: [
-          { src: mydarizeUpload, alt: 'CV upload dialog with guidance for choosing a suitable PDF', caption: 'Choosing a CV to import' },
-          { src: mydarizeUploading, alt: 'CV list showing a file upload in progress', caption: 'Uploading a CV' },
-        ],
-      },
-      {
-        phase: 'Design', title: 'The import flow, state by state',
-        body: 'Parsing takes time and can fail, so I designed for the states a candidate might encounter rather than just the happy path. A status ribbon and notification let candidates keep working while parsing runs, and explain what happens when it succeeds or fails.',
+        phase: 'Solution', title: 'The CV fills itself in',
         findings: [
-          'Before import, candidates can start from an existing CV and see guidance on choosing a suitable PDF.',
-          'The interface confirms when upload starts and shows parsing progress. Cancellation requires confirmation.',
-          'Success and failure states offer a next step, while the notification panel keeps a record of each parse.',
-          'Only one CV can be parsed at a time; the interface explains this when parsing is already in progress.',
+          'AI parsing. Text recognition (OCR) reads the CV the consultant has already provided, and an OpenAI model turns it into our format. The consultant only checks the result and fills in what’s missing.',
+          'Automatic parsing. At first, parsing was a manual step. We automated it, so every new consultant who opens their invitation email finds their profile already filled in.',
         ],
         images: [
+          { src: mydarizeUpload, alt: 'CV upload dialog with guidance for choosing a suitable PDF', caption: 'Choosing a CV to parse' },
           { src: mydarizeParsing, alt: 'CV parsing in progress with status ribbon and explanation that only one CV can be parsed at a time', caption: 'Parsing in progress' },
           { src: mydarizeSuccess, alt: 'Successful parsing status and notification on the CV list', caption: 'Success and notification' },
-          { src: mydarizeNotifications, alt: 'Parsing success and failure notifications alongside a progress state', caption: 'Notifications and progress' },
           { src: mydarizeStates, alt: 'Desktop and mobile parsing ribbon designs for progress, success and failure', caption: 'Desktop and mobile status states' },
         ],
       },
       {
-        phase: 'Learning', title: 'Protecting work after import',
-        body: 'Recruiters reported that re-importing a CV could overwrite edits made after the first import. I prioritised a safeguard: save time on the first draft and protect the work people do afterwards.',
-      },
-      {
-        phase: 'Outcome', title: 'Ready for the client in a day',
-        body: 'Interview, CV creation and sending to the client now fit into one day instead of five: a 5× faster path to the client. With an imported draft to review instead of a CV to recreate, hands-on CV work fell from 40 minutes to 5. Import adoption reached 70%. Both times were measured in Power BI.',
-      },
-      {
-        phase: 'Reflection', title: 'Match the approach to the step',
-        body: 'If a task follows a rule, automate it. If the input varies, as CVs do, use AI to produce a draft people can work from. If the outcome depends on judgment, keep a person in control. Start where people wait or repeat work, and judge the technology by what it changes for the business: here, how quickly a candidate reaches a client.',
+        phase: 'Outcome', title: 'Ready within the client’s 24-hour window',
+        findings: [
+          '5× faster to present a candidate: from 5 days to 1, within the client’s 24-hour window.',
+          '8× less hands-on work (40 → 5 minutes).',
+        ],
       },
     ],
   },
