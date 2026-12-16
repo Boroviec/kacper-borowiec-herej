@@ -22,11 +22,11 @@ export const profile = {
   // "Fix the glasses" cycles through these AI-edited portraits; only the glasses differ.
   glasses: [
     { src: portrait, label: 'original glasses' },
-    { src: glassesRound, label: 'levelled round glasses' },
-    { src: glassesSquare, label: 'rounded-square glasses' },
-    { src: glassesBrowline, label: 'browline glasses' },
-    { src: glassesAviator, label: 'aviator glasses' },
     { src: glassesStars, label: 'star-shaped party glasses' },
+    { src: glassesAviator, label: 'aviator glasses' },
+    { src: glassesRound, label: 'levelled round glasses' },
+    { src: glassesBrowline, label: 'browline glasses' },
+    { src: glassesSquare, label: 'rounded-square glasses' },
   ],
   cv: { href: cvPdf, filename: 'Kacper_Borowiec-Herej_Senior_Product_Manager.pdf' },
   email: 'kacperborowiec@gmail.com',

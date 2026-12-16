@@ -95,7 +95,7 @@ describe('portfolio', () => {
       expect(shown()).not.toBe(original)
       expect(portrait().querySelectorAll('img')).toHaveLength(2)
       expect(portrait().querySelector('img[aria-hidden="true"]')?.getAttribute('alt')).toBe('')
-      expect(live.textContent).toBe('Now wearing levelled round glasses')
+      expect(live.textContent).toBe('Now wearing star-shaped party glasses')
       act(() => vi.advanceTimersByTime(350))
       expect(portrait().querySelectorAll('img')).toHaveLength(1)
       expect(button.hasAttribute('aria-disabled')).toBe(false)
@@ -119,7 +119,9 @@ describe('portfolio', () => {
     act(() => button.click())
     expect(container.querySelector('.portrait-nudge')).toBeNull()
     expect(container.querySelectorAll('.portrait img')).toHaveLength(1)
-    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('Now wearing levelled round glasses')
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('Now wearing star-shaped party glasses')
+    act(() => button.click())
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('Now wearing aviator glasses')
   })
 
   it('renders the Darize case study page with both existing studies', () => {
