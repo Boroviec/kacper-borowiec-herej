@@ -142,18 +142,18 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   mydarize: {
     title: 'Presenting candidates to clients 5× faster',
     role: 'Product Owner & Product Designer · myDarize',
-    hero: { src: mydarizeSplash, alt: '“5× faster to the client”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge' },
+    hero: { src: mydarizeSplash, alt: '“5× faster to the client”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
     sections: [
       {
         phase: 'Problem', title: 'Clients expect a CV within 24 hours',
-        body: "Clients expect a candidate's CV within 24 hours. Our consultants usually took 1 to 5 days or more, because they had to retype their existing CV into our system by hand. For a new consultant that took about 40 minutes, and many were slow to do it or didn't respond at all. Meanwhile, 60% of client job requests were lost to other companies that delivered candidates.",
+        body: "Clients expect a candidate’s CV within 24 hours. Our consultants usually took 1 to 5 days or more, because they had to retype their existing CV into our system by hand. For a new consultant that took about 40 minutes, and many were slow to do it or didn’t respond at all. Meanwhile, 60% of client job requests were lost to other companies that delivered candidates.",
       },
       {
         phase: 'Goal', title: 'Less effort, a faster path to the client',
-        body: "Cut the consultant's effort and shorten the time it takes to present a candidate.",
+        body: "Cut the consultant’s effort and shorten the time it takes to present a candidate.",
       },
       {
-        phase: 'Solution', title: 'The CV fills itself in',
+        phase: 'Solution', title: 'AI parsing, then automatic parsing',
         findings: [
           'AI parsing. Text recognition (OCR) reads the CV the consultant has already provided, and an OpenAI model turns it into our format. The consultant only checks the result and fills in what’s missing.',
           'Automatic parsing. At first, parsing was a manual step. We automated it, so every new consultant who opens their invitation email finds their profile already filled in.',
@@ -168,8 +168,8 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
       {
         phase: 'Outcome', title: 'Ready within the client’s 24-hour window',
         findings: [
-          '5× faster to present a candidate: from 5 days to 1, within the client’s 24-hour window.',
-          '8× less hands-on work (40 → 5 minutes).',
+          '5× faster to present a candidate: from 5 days to 1, within the client’s 24-hour window',
+          '8× less hands-on work (40 → 5 minutes)',
         ],
       },
     ],
