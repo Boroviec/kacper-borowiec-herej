@@ -33,9 +33,6 @@ import mydarizeSuccess from './assets/case-studies/mydarize-success.png'
 import mydarizeNotifications from './assets/case-studies/mydarize-notifications.png'
 import mydarizeStates from './assets/case-studies/mydarize-states.png'
 import calendarHero from './assets/case-studies/mycalendar-hero.webp'
-import calendarEdit from './assets/case-studies/mycalendar-edit.webp'
-import calendarLocked from './assets/case-studies/mycalendar-locked.webp'
-import calendarShare from './assets/case-studies/mycalendar-share.webp'
 import rossmannHero from './assets/case-studies/rossmann-hero.webp'
 import rossmannIdentify from './assets/case-studies/rossmann-identify.webp'
 import rossmannGiftList from './assets/case-studies/rossmann-gift-list.webp'
@@ -76,41 +73,12 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
         ],
       },
       {
-        phase: 'Decisions', title: 'The rules that make the record trustworthy',
-        body: 'Most of the product work was deciding what the app should not let me do.',
-        findings: [
-          'The app only lets me edit today and yesterday. Yesterday covers late-night logging; older days are read-only, so I cannot quietly fill in a good week after the fact. Future days are locked.',
-          'Each day is stored as its own record, so saving one evening can never overwrite another.',
-          'A /?today link opens straight into today’s entry, so a phone shortcut takes me from home screen to logging in one tap.',
-          'Development builds can fill a year with clearly tagged sample data. I designed the heatmap against realistic patterns instead of an empty calendar, and could remove the samples in one click.',
-        ],
-        images: [
-          { src: calendarEdit, alt: 'Day editor for today with activity toggles, exercise counts, a daily note and a Save the Day button', caption: 'Today: editable' },
-          { src: calendarLocked, alt: 'Read-only past day with the message “Only today and yesterday can be edited.”', caption: 'Older days: read-only' },
-        ],
-      },
-      {
-        phase: 'Sharing', title: 'Accountability without accounts',
-        body: 'I wanted to share progress with people close to me without asking them to sign up. I can switch on a view-only link: anyone with it sees the calendar without signing in and cannot change anything. Switching it off blocks the link immediately.',
-        findings: [
-          'Access rules allow reading a shared calendar but never listing users, so shared links cannot be discovered by browsing.',
-          'The share dialog warns that daily notes are included before the link is sent.',
-          'Viewers see the owner’s first name and a “View only” label; account controls are hidden.',
-          'A wrong or revoked link shows a neutral “private or the link is wrong” message and hides anything already loaded.',
-        ],
-        images: [{ src: calendarShare, alt: 'Share dialog with a view-only link switch, the link to copy and a note that daily notes are included', caption: 'View-only sharing' }],
-      },
-      {
-        phase: 'Delivery', title: 'Shipping to a real domain — and the phone',
-        body: 'The app runs on Firebase Hosting with Google sign-in and Firestore on the free tier, behind its own subdomain. Using it on my phone surfaced a bug tests had not caught: Google sign-in failed in iOS Safari. Serving sign-in from the app’s own domain fixed it.',
+        phase: 'Delivery', title: 'Shipping to a real domain',
+        body: 'The app runs on Firebase Hosting with Google sign-in and Firestore on the free tier, behind its own subdomain.',
       },
       {
         phase: 'Outcome', title: 'A tool I use every day',
-        body: 'I log in Life Calendar daily and share the view-only link with friends and family.',
-      },
-      {
-        phase: 'Reflection', title: 'The product decisions were still the hard part',
-        body: 'AI agents made building fast, but not the choices: what counts as a good day, when the record becomes final and what a viewer is allowed to see. Small commits, clear acceptance criteria and checks on every step let me move at that speed without losing control of the product.',
+        body: 'I log in Life Calendar daily and share it with friends and family.',
       },
     ],
   },

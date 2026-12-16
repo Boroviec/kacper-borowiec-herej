@@ -141,7 +141,7 @@ describe('portfolio', () => {
     expect(container.querySelector('h1')?.textContent).toBe('Life Calendar')
     const headings = Array.from(container.querySelectorAll('h2')).map((h) => h.textContent)
     expect(headings.some((h) => h?.includes('building Life Calendar with AI coding agents'))).toBe(true)
-    expect(container.querySelectorAll('.study-section')).toHaveLength(8)
+    expect(container.querySelectorAll('.study-section')).toHaveLength(5)
     const live = link('Open the calendar (view only)')!
     expect(live.getAttribute('href')).toBe(lifeCalendarViewUrl)
     expect(live.getAttribute('target')).toBe('_blank')
