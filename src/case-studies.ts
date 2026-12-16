@@ -1,6 +1,6 @@
 import type { Project } from './content'
 import { lifeCalendarViewUrl } from './portfolio/data'
-import falckHero from './assets/case-studies/falck-hero.webp'
+import falckHero from './assets/case-studies/falck-splash.webp'
 import falckBookings from './assets/case-studies/falck-bookings.webp'
 import falckTracking from './assets/case-studies/falck-tracking.webp'
 import falckFeedback from './assets/case-studies/falck-feedback.webp'
@@ -9,7 +9,7 @@ import falckCompetitors from './assets/case-studies/falck-competitors.webp'
 import falckDesign from './assets/case-studies/falck-design.webp'
 import falckCancel from './assets/case-studies/falck-cancel.webp'
 import falckGuide from './assets/case-studies/falck-guide.webp'
-import sevenHero from './assets/case-studies/7n-hero.webp'
+import sevenHero from './assets/case-studies/7n-splash.webp'
 import sevenProcess from './assets/case-studies/7n-process.webp'
 import sevenPersonas from './assets/case-studies/7n-personas.webp'
 import sevenCompetitors from './assets/case-studies/7n-competitors.webp'
@@ -86,7 +86,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   rossmann: {
     title: 'Giving loyal customers more, without reinventing store workflows',
     role: 'UX / Product Designer — Rossmann · 2023',
-    hero: { src: rossmannHero, alt: '“Gifts for loyal customers” beside a smiling gift box and three Rossmann gift-management screens for identifying a customer, choosing a gift and confirming it' },
+    hero: { src: rossmannHero, alt: '“Gifts for loyal customers”: a smiling gift box with sparkles and three Rossmann phone screens for identifying a customer, confirming a gift and choosing from the gift list' },
     sections: [
       {
         phase: 'Problem', title: 'A simple gift, a complex operation',
@@ -144,7 +144,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   mydarize: {
     title: 'Presenting candidates to clients 5× faster at Darize',
     role: 'Kacper Borowiec-Herej — Product Owner & Product Designer, myDarize · 7 December 2026',
-    hero: { src: mydarizeSplash, alt: '“5× faster to the client” beside a smiling calendar with four days crossed out and one ticked, and myDarize screens for uploading a CV and a successful parse' },
+    hero: { src: mydarizeSplash, alt: '“5× faster to the client”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge' },
     sections: [
       {
         phase: 'Problem', title: 'Losing sales to faster competitors',
@@ -195,7 +195,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   falk: {
     title: 'Uber for Ambulance',
     role: 'UX Designer — Falck Private Ambulance Services · 2022',
-    hero: { src: falckHero, alt: 'Uber for Ambulance project overview' },
+    hero: { src: falckHero, alt: '“Uber for Ambulance”: a smiling ambulance and three Falck app screens for bookings, live driver tracking and ride feedback' },
     prototype: 'https://www.figma.com/proto/eqGwTOs6WdPwMSsl6l4v1u/Falk-Prototype?kind=proto&node-id=1-1972&scaling=min-zoom',
     sections: [
       {
@@ -251,7 +251,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   'time-reporting': {
     title: 'Self Invoicing Platform',
     role: 'Senior UX Designer — 7N Consulting · 2021 – present',
-    hero: { src: sevenHero, alt: 'Self Invoicing Platform project overview' },
+    hero: { src: sevenHero, alt: '“Self invoicing platform”: a smiling receipt with a paid tick and three 7N screens for monthly reports, hours and expenses, and the invoice summary' },
     sections: [
       {
         phase: 'Problem', title: 'Finance was drowning in manual invoices',
