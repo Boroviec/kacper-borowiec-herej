@@ -95,11 +95,11 @@ describe('portfolio', () => {
       expect(shown()).not.toBe(original)
       expect(portrait().querySelectorAll('img')).toHaveLength(2)
       expect(portrait().querySelector('img[aria-hidden="true"]')?.getAttribute('alt')).toBe('')
-      expect(live.textContent).toBe('Now wearing star-shaped party glasses')
+      expect(live.textContent).toBe('Now wearing sunset mirrored visor')
       act(() => vi.advanceTimersByTime(350))
       expect(portrait().querySelectorAll('img')).toHaveLength(1)
       expect(button.hasAttribute('aria-disabled')).toBe(false)
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 7; i++) {
         act(() => button.click())
         act(() => vi.advanceTimersByTime(500))
         act(() => vi.advanceTimersByTime(350))
@@ -119,9 +119,9 @@ describe('portfolio', () => {
     act(() => button.click())
     expect(container.querySelector('.portrait-nudge')).toBeNull()
     expect(container.querySelectorAll('.portrait img')).toHaveLength(1)
-    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('Now wearing star-shaped party glasses')
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('Now wearing sunset mirrored visor')
     act(() => button.click())
-    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('Now wearing aviator glasses')
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('Now wearing pixelated deal-with-it shades')
   })
 
   it('renders the Darize case study page with both existing studies', () => {

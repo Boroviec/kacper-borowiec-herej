@@ -2,6 +2,8 @@ import type { Project } from '../content'
 import postData from './posts.json'
 import cvPdf from '../assets/kacper-borowiec-herej-senior-product-manager-cv.pdf'
 import portrait from '../assets/portrait.webp'
+import sunsetVisor from '../assets/glasses/sunset-visor.jpg'
+import pixelShades from '../assets/glasses/pixel-shades.jpg'
 import glassesRound from '../assets/glasses/round.webp'
 import glassesSquare from '../assets/glasses/square.webp'
 import glassesBrowline from '../assets/glasses/browline.webp'
@@ -22,6 +24,8 @@ export const profile = {
   // "Fix the glasses" cycles through these AI-edited portraits; only the glasses differ.
   glasses: [
     { src: portrait, label: 'original glasses' },
+    { src: sunsetVisor, label: 'sunset mirrored visor' },
+    { src: pixelShades, label: 'pixelated deal-with-it shades' },
     { src: glassesStars, label: 'star-shaped party glasses' },
     { src: glassesAviator, label: 'aviator glasses' },
     { src: glassesRound, label: 'levelled round glasses' },
