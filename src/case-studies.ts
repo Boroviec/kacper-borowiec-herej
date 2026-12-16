@@ -141,30 +141,30 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
     ],
   },
   mydarize: {
-    title: 'Getting consultants in front of clients faster: AI-assisted CV import in myDarize',
+    title: 'Presenting candidates to clients 5× faster at Darize',
     role: 'Kacper Borowiec-Herej — Product Owner & Product Designer, myDarize · 7 December 2026',
     hero: { src: mydarizeUpload, alt: 'CV upload dialog with guidance for choosing a suitable PDF' },
     sections: [
       {
-        phase: 'Problem', title: 'Two delays before a recruiter could present a consultant',
-        body: "Recruiters at Darize present consultants to clients with a branded CV built in myDarize. New applicants had to wait for an invitation and contact record before they could start. Consultants who already had a CV then had to retype it field by field. Recruiter interviews and Power BI data on invitation-to-submission time showed where the waiting happened.",
+        phase: 'Problem', title: 'Losing sales to faster competitors',
+        body: "Recruiters at Darize present candidates to clients with a branded CV built in myDarize. Speed matters: 60% of lost sales went to competitors who delivered faster. Yet it took five days from inviting a verified candidate to presenting them to a client. New applicants waited for an invitation and a manually created contact record before they could start. Candidates who already had a CV then had to retype it field by field.",
       },
       {
         phase: 'Approach', title: 'Looking beyond the CV editor',
-        body: 'I joined myDarize as a designer and later became its Product Owner, responsible for the roadmap, backlog and releases. On this initiative I designed the CV creation experience and worked with engineers and the recruitment team. The brief was a better CV editor, but mapping the journey showed that cutting typing alone would leave the manual setup untouched. I made the case to address both delays.',
+        body: 'I joined myDarize as a designer and later became its Product Owner, responsible for the roadmap, backlog and releases. On this initiative I defined the problem, designed the solution, facilitated the work with engineers and the recruitment team, and tested the result. The brief was a better CV editor. Recruiter interviews and Power BI data on the time from invitation to client presentation showed that faster typing alone would leave the manual setup in place, so I made the case to remove both delays.',
       },
       {
-        phase: 'Solution', title: 'Automating setup and importing a draft',
-        body: 'For new applicants in the recruitment workflow, myDarize creates the contact record automatically. A fixed rule was enough: no AI was needed. Consultants can upload an existing CV into a structured draft, review imported fields, correct them and send the finished CV to their recruiter. AI moves the information; consultants decide how their experience is represented.',
+        phase: 'Solution', title: 'A rule, an AI draft and a human decision',
+        body: "Creating a contact record follows a fixed rule, so myDarize now creates it automatically for new applicants in the recruitment workflow: no AI was needed. CVs vary in layout and wording, so AI turns an uploaded CV into a structured draft. How a candidate's experience is presented is a judgment call, so candidates review and correct the imported fields before the CV goes to their recruiter.",
         images: [
           { src: mydarizeUploading, alt: 'CV list showing a file upload in progress', caption: 'Uploading a CV' },
         ],
       },
       {
         phase: 'Design', title: 'The import flow, state by state',
-        body: 'Parsing takes time and can fail, so I designed for the states a consultant might encounter rather than just the happy path. A status ribbon and notification let consultants keep working while parsing runs, and explain what happens when it succeeds or fails.',
+        body: 'Parsing takes time and can fail, so I designed for the states a candidate might encounter rather than just the happy path. A status ribbon and notification let candidates keep working while parsing runs, and explain what happens when it succeeds or fails.',
         findings: [
-          'Before import, consultants can start from an existing CV and see guidance on choosing a suitable PDF.',
+          'Before import, candidates can start from an existing CV and see guidance on choosing a suitable PDF.',
           'The interface confirms when upload starts and shows parsing progress. Cancellation requires confirmation.',
           'Success and failure states offer a next step, while the notification panel keeps a record of each parse.',
           'Only one CV can be parsed at a time; the interface explains this when parsing is already in progress.',
@@ -181,12 +181,12 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
         body: 'Recruiters reported that re-importing a CV could overwrite edits made after the first import. I prioritised a safeguard: save time on the first draft and protect the work people do afterwards.',
       },
       {
-        phase: 'Outcome', title: 'From recreating a CV to reviewing one',
-        body: 'The workflow was designed to remove a manual handoff and let consultants review an imported draft instead of recreating their CV. Import adoption reached 70%. Power BI recruitment reporting tracked invitation-to-submission time, while myDarize timestamps tracked the work from starting a CV to sending it to a recruiter.',
+        phase: 'Outcome', title: 'Ready for the client in a day',
+        body: 'Interview, CV creation and sending to the client now fit into one day instead of five: a 5× faster path to the client. With an imported draft to review instead of a CV to recreate, hands-on CV work fell from 40 minutes to 5. Import adoption reached 70%. Both times were measured in Power BI.',
       },
       {
         phase: 'Reflection', title: 'Match the approach to the step',
-        body: 'If a task follows a rule, automate it. If the input varies, as CVs do, use AI to produce a draft people can work from. If the outcome depends on judgment, keep a person in control. Start where people wait or repeat work, then judge the technology by what it changes for users and the business.',
+        body: 'If a task follows a rule, automate it. If the input varies, as CVs do, use AI to produce a draft people can work from. If the outcome depends on judgment, keep a person in control. Start where people wait or repeat work, and judge the technology by what it changes for the business: here, how quickly a candidate reaches a client.',
       },
     ],
   },
