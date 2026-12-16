@@ -1,4 +1,5 @@
 import type { Project } from './content'
+import { lifeCalendarViewUrl } from './portfolio/data'
 import falckHero from './assets/case-studies/falck-hero.webp'
 import falckBookings from './assets/case-studies/falck-bookings.webp'
 import falckTracking from './assets/case-studies/falck-tracking.webp'
@@ -52,9 +53,9 @@ type CaseStudy = { title: string; role: string; hero: CaseImage; prototype?: str
 
 export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   mycalendar: {
-    title: 'From idea to a live habit tracker in a day: building Life Calendar with AI coding agents',
+    title: 'From first scaffold to live in a day: building Life Calendar with AI coding agents',
     role: 'Kacper Borowiec-Herej — Product owner and builder, independent project · December 2026',
-    live: { href: 'https://calendar.kacperborowiecherej.com/?view=eh65pRDKCwN2Iy7qBml1UqituLz2', label: 'Open the calendar (view only)' },
+    live: { href: lifeCalendarViewUrl, label: 'Open the calendar (view only)' },
     hero: { src: calendarHero, alt: 'Life Calendar year view: twelve month cards with days shaded teal by how much was logged' },
     sections: [
       {
@@ -78,7 +79,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
         phase: 'Decisions', title: 'The rules that make the record trustworthy',
         body: 'Most of the product work was deciding what the app should not let me do.',
         findings: [
-          'Only today and yesterday can be edited. Yesterday covers late-night logging; older days are read-only, so I cannot quietly fill in a good week after the fact. Future days are locked.',
+          'The app only lets me edit today and yesterday. Yesterday covers late-night logging; older days are read-only, so I cannot quietly fill in a good week after the fact. Future days are locked.',
           'Each day is stored as its own record, so saving one evening can never overwrite another.',
           'A /?today link opens straight into today’s entry, so a phone shortcut takes me from home screen to logging in one tap.',
           'Development builds can fill a year with clearly tagged sample data. I designed the heatmap against realistic patterns instead of an empty calendar, and could remove the samples in one click.',
@@ -101,7 +102,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
       },
       {
         phase: 'Delivery', title: 'Shipping to a real domain — and the phone',
-        body: 'The app runs on Firebase Hosting with Google sign-in and Firestore on the free tier, behind its own subdomain. Using it on my phone surfaced the one bug tests had not caught: Google sign-in failed in iOS Safari. Serving sign-in from the app’s own domain fixed it.',
+        body: 'The app runs on Firebase Hosting with Google sign-in and Firestore on the free tier, behind its own subdomain. Using it on my phone surfaced a bug tests had not caught: Google sign-in failed in iOS Safari. Serving sign-in from the app’s own domain fixed it.',
       },
       {
         phase: 'Outcome', title: 'A tool I use every day',

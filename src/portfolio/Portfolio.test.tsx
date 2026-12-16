@@ -3,6 +3,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Portfolio, pageFromPath } from './Portfolio'
+import { lifeCalendarViewUrl } from './data'
 import type { Post } from './data'
 
 const post: Post = { slug: 'first', title: 'First post', date: '2026-12-09', summary: 'Summary', paragraphs: ['Body'] }
@@ -135,13 +136,16 @@ describe('portfolio', () => {
     const links = Array.from(card.querySelectorAll('a')).map((a) => [a.textContent, a.getAttribute('href')])
     expect(links).toContainEqual(['Life Calendar', '/projects/life-calendar'])
     expect(links).toContainEqual(['Read case study →', '/projects/life-calendar'])
-    expect(links).toContainEqual(['Open calendar (view only) ↗', 'https://calendar.kacperborowiecherej.com/?view=eh65pRDKCwN2Iy7qBml1UqituLz2'])
+    expect(links).toContainEqual(['Open calendar (view only) ↗', lifeCalendarViewUrl])
     render('/projects/life-calendar')
     expect(container.querySelector('h1')?.textContent).toBe('Life Calendar')
     const headings = Array.from(container.querySelectorAll('h2')).map((h) => h.textContent)
     expect(headings.some((h) => h?.includes('building Life Calendar with AI coding agents'))).toBe(true)
     expect(container.querySelectorAll('.study-section')).toHaveLength(8)
-    expect(link('Open the calendar (view only)')?.getAttribute('target')).toBe('_blank')
+    const live = link('Open the calendar (view only)')!
+    expect(live.getAttribute('href')).toBe(lifeCalendarViewUrl)
+    expect(live.getAttribute('target')).toBe('_blank')
+    expect(live.getAttribute('rel')).toBe('noopener noreferrer')
   })
 
   it('maps legacy project links and reports unknown pages', () => {

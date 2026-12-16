@@ -36,6 +36,9 @@ export const profile = {
 
 type Image = { src: string; alt: string }
 
+// The owner's view-only share link; anyone with it can read the calendar, including daily notes.
+export const lifeCalendarViewUrl = 'https://calendar.kacperborowiecherej.com/?view=eh65pRDKCwN2Iy7qBml1UqituLz2'
+
 export type PortfolioProject = {
   title: string
   label: string
@@ -96,15 +99,15 @@ export const moreProjects: PortfolioProject[] = [
     slug: 'life-calendar',
     title: 'Life Calendar',
     label: 'Independent project · AI-assisted development · 2026',
-    summary: 'A daily habit tracker with a year heatmap and view-only sharing, taken from idea to a live app in a day with AI coding agents.',
+    summary: 'A daily habit tracker with a year heatmap and view-only sharing, taken from first scaffold to a live app in a day with AI coding agents.',
     highlights: [
       'Owned the product end to end: outcome, scope, rules and review of every change; Claude and OpenAI coding agents wrote the code.',
       'Year heatmap of daily activities, exercises and steps, with a one-tap phone shortcut into today’s entry.',
-      'Only today and yesterday are editable, keeping the record honest.',
+      'The app only lets me edit today and yesterday, keeping the record honest.',
       'View-only link sharing without sign-in, protected by access rules and revocable at any time.',
       'Used daily and shared with friends and family.',
     ],
-    links: [{ href: 'https://calendar.kacperborowiecherej.com/?view=eh65pRDKCwN2Iy7qBml1UqituLz2', label: 'Open calendar (view only)' }],
+    links: [{ href: lifeCalendarViewUrl, label: 'Open calendar (view only)' }],
     studies: ['mycalendar'],
   },
   {
