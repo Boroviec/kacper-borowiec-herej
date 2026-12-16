@@ -65,7 +65,7 @@ export const projects: PortfolioProject[] = [
       'Progressed from UX Designer to Product Owner of My7N and AgentHub, managing roadmap, prioritisation, backlog and delivery for a six-person cross-functional team.',
       'Owned products serving 1,600 consultants and dozens of recruitment professionals, supporting recruitment workflows and tens of thousands of candidate profiles.',
       'Led stakeholder interviews and discovery to identify high-impact opportunities across recruitment, finance and internal operations.',
-      'Made the case to automate applicant setup as well as CV entry; CV import adoption reached 70%.',
+      'Defined and designed automated applicant setup and AI-assisted CV import; the time from inviting a verified candidate to presenting them to a client fell from five days to one, and import adoption reached 70%.',
       'Facilitated team experimentation with AI and its adoption in everyday product development.',
     ],
     studies: ['mydarize', 'time-reporting'],
