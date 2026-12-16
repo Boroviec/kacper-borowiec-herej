@@ -34,9 +34,9 @@ describe('portfolio', () => {
     const cv = link('Download CV')!
     expect(cv.getAttribute('href')).toMatch(/\.pdf$/)
     expect(cv.hasAttribute('download')).toBe(true)
-    expect(link('Darize / My7N / AgentHub')?.getAttribute('href')).toBe('/projects/darize')
+    expect(link('Darize')?.getAttribute('href')).toBe('/projects/darize')
     const projectTitles = Array.from(container.querySelectorAll('#projects .project-row h3')).map((h) => h.textContent)
-    expect(projectTitles).toEqual(['Darize / My7N / AgentHub', 'Rossmann', 'Falck'])
+    expect(projectTitles).toEqual(['Darize', 'Rossmann', 'Falck'])
     expect(container.textContent).not.toContain('Featured project')
     const vibe = Array.from(container.querySelectorAll('h3')).find((h) => h.textContent === 'Vibe coded projects')
     expect(vibe?.nextElementSibling?.querySelector('h3')?.textContent).toBe('Life Calendar')
