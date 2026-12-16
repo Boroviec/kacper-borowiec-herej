@@ -222,6 +222,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
       <h3>{link ? <a href={link}>{project.title}</a> : project.title}</h3>
       <p className="meta">{project.label}</p>
       <p>{project.summary}</p>
+      {link && <p><a className="text-link" href={link}>Read case study <span aria-hidden="true">→</span></a></p>}
       {project.links && (
         <p className="card-links">
           {project.links.map((item) => (
@@ -253,6 +254,7 @@ function ProjectPage({ project }: { project: PortfolioProject }) {
             <p className="meta">{study.role}</p>
             <img className="study-hero" src={study.hero.src} alt={study.hero.alt} />
             {study.prototype && <p><a className="text-link" href={study.prototype} target="_blank" rel="noopener noreferrer">View live prototype <span aria-hidden="true">↗</span></a></p>}
+            {study.live && <p><a className="text-link" href={study.live.href} target="_blank" rel="noopener noreferrer">{study.live.label} <span aria-hidden="true">↗</span></a></p>}
             {study.sections.map((section) => (
               <section className="study-section" key={section.title}>
                 <p className="kicker">{section.phase}</p>

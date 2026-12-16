@@ -11,7 +11,7 @@ async function write(route, html) {
   await writeFile(join(directory, 'index.html'), html)
 }
 
-for (const slug of ['darize', 'rossmann', 'falck', 'mydarize', 'time-reporting', 'falk']) await write(`projects/${slug}`, site)
+for (const slug of ['darize', 'rossmann', 'falck', 'life-calendar', 'mydarize', 'time-reporting', 'falk']) await write(`projects/${slug}`, site)
 for (const post of posts) await write(`blog/${post.slug}`, site)
 await writeFile('dist/404.html', site)
 
