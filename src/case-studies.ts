@@ -27,13 +27,14 @@ import zoneScreen1 from './assets/case-studies/air-screen1.webp'
 import zoneScreen2 from './assets/case-studies/air-screen2.webp'
 import zoneScreen3 from './assets/case-studies/air-screen3.webp'
 import mydarizeUpload from './assets/case-studies/mydarize-upload.png'
+import mydarizeSplash from './assets/case-studies/mydarize-splash.webp'
 import mydarizeUploading from './assets/case-studies/mydarize-uploading.png'
 import mydarizeParsing from './assets/case-studies/mydarize-parsing.png'
 import mydarizeSuccess from './assets/case-studies/mydarize-success.png'
 import mydarizeNotifications from './assets/case-studies/mydarize-notifications.png'
 import mydarizeStates from './assets/case-studies/mydarize-states.png'
 import calendarHero from './assets/case-studies/mycalendar-hero.webp'
-import rossmannHero from './assets/case-studies/rossmann-hero.webp'
+import rossmannHero from './assets/case-studies/rossmann-splash.webp'
 import rossmannIdentify from './assets/case-studies/rossmann-identify.webp'
 import rossmannGiftList from './assets/case-studies/rossmann-gift-list.webp'
 import rossmannLoyalCustomer from './assets/case-studies/rossmann-loyal-customer.webp'
@@ -85,7 +86,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   rossmann: {
     title: 'Giving loyal customers more, without reinventing store workflows',
     role: 'UX / Product Designer — Rossmann · 2023',
-    hero: { src: rossmannHero, alt: 'Rossmann gift-management designs for customer identification, gift selection and confirmation' },
+    hero: { src: rossmannHero, alt: '“Gifts for loyal customers” beside a smiling gift box and three Rossmann gift-management screens for identifying a customer, choosing a gift and confirming it' },
     sections: [
       {
         phase: 'Problem', title: 'A simple gift, a complex operation',
@@ -143,7 +144,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   mydarize: {
     title: 'Presenting candidates to clients 5× faster at Darize',
     role: 'Kacper Borowiec-Herej — Product Owner & Product Designer, myDarize · 7 December 2026',
-    hero: { src: mydarizeUpload, alt: 'CV upload dialog with guidance for choosing a suitable PDF' },
+    hero: { src: mydarizeSplash, alt: '“5× faster to the client” beside a smiling calendar with four days crossed out and one ticked, and myDarize screens for uploading a CV and a successful parse' },
     sections: [
       {
         phase: 'Problem', title: 'Losing sales to faster competitors',
@@ -157,6 +158,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
         phase: 'Solution', title: 'A rule, an AI draft and a human decision',
         body: "Creating a contact record follows a fixed rule, so myDarize now creates it automatically for new applicants in the recruitment workflow: no AI was needed. CVs vary in layout and wording, so AI turns an uploaded CV into a structured draft. How a candidate's experience is presented is a judgment call, so candidates review and correct the imported fields before the CV goes to their recruiter.",
         images: [
+          { src: mydarizeUpload, alt: 'CV upload dialog with guidance for choosing a suitable PDF', caption: 'Choosing a CV to import' },
           { src: mydarizeUploading, alt: 'CV list showing a file upload in progress', caption: 'Uploading a CV' },
         ],
       },
