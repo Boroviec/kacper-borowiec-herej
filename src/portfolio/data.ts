@@ -60,7 +60,7 @@ export const projects: PortfolioProject[] = [
     title: 'Darize',
     label: 'Product Owner & Senior UX Designer · 7N / Darize · 2019 – present',
     summary: 'Product ownership of two internal products serving 1,600 consultants and dozens of recruitment professionals, delivered with a six-person cross-functional team.',
-    image: { src: mydarizeSplash, alt: '“5× faster to the client”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
+    image: { src: mydarizeSplash, alt: '“5× faster candidate delivery”: a calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
     highlights: [
       'Progressed from UX Designer to Product Owner of My7N and AgentHub, managing roadmap, prioritisation, backlog and delivery for a six-person cross-functional team.',
       'Owned products serving 1,600 consultants and dozens of recruitment professionals, supporting recruitment workflows and tens of thousands of candidate profiles.',
@@ -75,7 +75,7 @@ export const projects: PortfolioProject[] = [
     title: 'Rossmann',
     label: 'UX / Product Designer · 2023',
     summary: 'Turned a loyalty-gift campaign across Poland into an internal store tool integrated with point-of-sale systems.',
-    image: { src: rossmannHero, alt: '“Gifts for loyal customers”: a smiling gift box with sparkles and three Rossmann phone screens for identifying a customer, confirming a gift and choosing from the gift list' },
+    image: { src: rossmannHero, alt: '“Gifts for loyal customers”: a gift box with sparkles and three Rossmann phone screens for identifying a customer, confirming a gift and choosing from the gift list' },
     highlights: [
       'Defined requirements, conducted in-store research and designed an internal promotional gift management platform integrated with point-of-sale systems during a two-month engagement.',
       'Aligned data flows and edge cases across teams.',
@@ -88,7 +88,7 @@ export const projects: PortfolioProject[] = [
     title: 'Falck',
     label: 'Product Designer · 2022',
     summary: 'A patient-facing mobile app concept for booking and tracking medical transport, aiming to reduce calls to the call centre.',
-    image: { src: falckHero, alt: '“Uber for Ambulance”: a smiling ambulance and three Falck app screens for bookings, live driver tracking and ride feedback' },
+    image: { src: falckHero, alt: '“Uber for Ambulance”: an ambulance and three Falck app screens for bookings, live driver tracking and ride feedback' },
     highlights: [
       'Facilitated product discovery through stakeholder workshops, requirements gathering, prototyping and usability testing.',
       'Designed a patient-facing mobile app concept for booking and managing medical transportation to hospitals, aiming to reduce the need to contact the call centre.',

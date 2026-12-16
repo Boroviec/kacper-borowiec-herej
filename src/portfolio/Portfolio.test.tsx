@@ -120,7 +120,7 @@ describe('portfolio', () => {
 
   it('opens every case study with its splash image', () => {
     const pages: [string, string[]][] = [
-      ['/projects/darize/', ['5× faster to the client', 'Self invoicing platform']],
+      ['/projects/darize/', ['5× faster candidate delivery', 'Self invoicing platform']],
       ['/projects/rossmann/', ['Gifts for loyal customers']],
       ['/projects/falck/', ['Uber for Ambulance']],
       ['/projects/life-calendar/', ['Scaffold to live in one day']],
