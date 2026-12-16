@@ -54,7 +54,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
     title: 'From first scaffold to live in a day: building Life Calendar with AI coding agents',
     role: 'Kacper Borowiec-Herej — Product owner and builder, independent project · December 2026',
     live: { href: lifeCalendarViewUrl, label: 'Open the calendar (view only)' },
-    hero: { src: calendarHero, alt: '“Scaffold to live in one day”: a smiling robot with a tiny heatmap on its chest, the Life Calendar year view with days shaded teal by how much was logged, and a “Live and in daily use” badge' },
+    hero: { src: calendarHero, alt: '“Scaffold to live in one day”: a smiling robot with a tiny heatmap on its chest, the Life Calendar year view (January to August) with days shaded teal by how much was logged, and a “Live and in daily use” badge' },
     sections: [
       {
         phase: 'Problem', title: 'A year of small habits, with nowhere to see them',
