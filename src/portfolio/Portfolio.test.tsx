@@ -118,6 +118,15 @@ describe('portfolio', () => {
     expect(headings).toContain('Self Invoicing Platform')
   })
 
+  it('opens the Darize and Rossmann case studies with their splash images', () => {
+    for (const [path, heading] of [['/projects/darize/', '5× faster to the client'], ['/projects/rossmann/', 'Gifts for loyal customers']]) {
+      render(path)
+      const hero = container.querySelector('.study-hero')!
+      expect(hero.getAttribute('src')).toContain('splash')
+      expect(hero.getAttribute('alt')).toContain(heading)
+    }
+  })
+
   it('links the Life Calendar card to its case study page', () => {
     render('/')
     const card = Array.from(container.querySelectorAll('.card')).find((c) => c.querySelector('h3')?.textContent === 'Life Calendar')!
