@@ -60,7 +60,7 @@ export const projects: PortfolioProject[] = [
     title: 'Darize / My7N / AgentHub',
     label: 'Product Owner & Senior UX Designer · 7N / Darize · 2019 – present',
     summary: 'Product ownership of two internal products serving 1,600 consultants and dozens of recruitment professionals, delivered with a six-person cross-functional team.',
-    image: { src: mydarizeSplash, alt: 'Splash: “5× faster to the client” beside a smiling calendar with four days crossed out and one ticked, and myDarize screens for uploading a CV and a successful parse' },
+    image: { src: mydarizeSplash, alt: '“5× faster to the client” beside a smiling calendar with four days crossed out and one ticked, and myDarize screens for uploading a CV and a successful parse' },
     highlights: [
       'Progressed from UX Designer to Product Owner of My7N and AgentHub, managing roadmap, prioritisation, backlog and delivery for a six-person cross-functional team.',
       'Owned products serving 1,600 consultants and dozens of recruitment professionals, supporting recruitment workflows and tens of thousands of candidate profiles.',
@@ -75,7 +75,7 @@ export const projects: PortfolioProject[] = [
     title: 'Rossmann',
     label: 'UX / Product Designer · 2023',
     summary: 'Turned a loyalty-gift campaign across Poland into an internal store tool integrated with point-of-sale systems.',
-    image: { src: rossmannHero, alt: 'Splash: “Gifts for loyal customers” beside a smiling gift box and three Rossmann gift-management screens for identifying a customer, choosing a gift and confirming it' },
+    image: { src: rossmannHero, alt: '“Gifts for loyal customers” beside a smiling gift box and three Rossmann gift-management screens for identifying a customer, choosing a gift and confirming it' },
     highlights: [
       'Defined requirements, conducted in-store research and designed an internal promotional gift management platform integrated with point-of-sale systems during a two-month engagement.',
       'Aligned data flows and edge cases across teams.',

@@ -86,7 +86,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   rossmann: {
     title: 'Giving loyal customers more, without reinventing store workflows',
     role: 'UX / Product Designer — Rossmann · 2023',
-    hero: { src: rossmannHero, alt: 'Splash: “Gifts for loyal customers” beside a smiling gift box and three Rossmann gift-management screens for identifying a customer, choosing a gift and confirming it' },
+    hero: { src: rossmannHero, alt: '“Gifts for loyal customers” beside a smiling gift box and three Rossmann gift-management screens for identifying a customer, choosing a gift and confirming it' },
     sections: [
       {
         phase: 'Problem', title: 'A simple gift, a complex operation',
@@ -144,7 +144,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   mydarize: {
     title: 'Presenting candidates to clients 5× faster at Darize',
     role: 'Kacper Borowiec-Herej — Product Owner & Product Designer, myDarize · 7 December 2026',
-    hero: { src: mydarizeSplash, alt: 'Splash: “5× faster to the client” beside a smiling calendar with four days crossed out and one ticked, and myDarize screens for uploading a CV and a successful parse' },
+    hero: { src: mydarizeSplash, alt: '“5× faster to the client” beside a smiling calendar with four days crossed out and one ticked, and myDarize screens for uploading a CV and a successful parse' },
     sections: [
       {
         phase: 'Problem', title: 'Losing sales to faster competitors',
@@ -158,6 +158,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
         phase: 'Solution', title: 'A rule, an AI draft and a human decision',
         body: "Creating a contact record follows a fixed rule, so myDarize now creates it automatically for new applicants in the recruitment workflow: no AI was needed. CVs vary in layout and wording, so AI turns an uploaded CV into a structured draft. How a candidate's experience is presented is a judgment call, so candidates review and correct the imported fields before the CV goes to their recruiter.",
         images: [
+          { src: mydarizeUpload, alt: 'CV upload dialog with guidance for choosing a suitable PDF', caption: 'Choosing a CV to import' },
           { src: mydarizeUploading, alt: 'CV list showing a file upload in progress', caption: 'Uploading a CV' },
         ],
       },
@@ -171,7 +172,6 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
           'Only one CV can be parsed at a time; the interface explains this when parsing is already in progress.',
         ],
         images: [
-          { src: mydarizeUpload, alt: 'CV upload dialog with guidance for choosing a suitable PDF', caption: 'Choosing a CV to import' },
           { src: mydarizeParsing, alt: 'CV parsing in progress with status ribbon and explanation that only one CV can be parsed at a time', caption: 'Parsing in progress' },
           { src: mydarizeSuccess, alt: 'Successful parsing status and notification on the CV list', caption: 'Success and notification' },
           { src: mydarizeNotifications, alt: 'Parsing success and failure notifications alongside a progress state', caption: 'Notifications and progress' },
