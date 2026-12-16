@@ -229,7 +229,7 @@ function ProjectPage({ project }: { project: PortfolioProject }) {
               <section className="study-section" key={section.title}>
                 <p className="kicker">{section.phase}</p>
                 <h3>{section.title}</h3>
-                <p>{section.body}</p>
+                {section.body && <p>{section.body}</p>}
                 {section.findings && <ul>{section.findings.map((finding) => <li key={finding}>{finding}</li>)}</ul>}
                 {section.images && (
                   <div className="study-images">

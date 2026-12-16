@@ -113,8 +113,8 @@ describe('portfolio', () => {
     render('/projects/darize/')
     const headings = Array.from(container.querySelectorAll('h2')).map((h) => h.textContent)
     expect(headings).toContain('At a glance')
-    expect(headings).toContain('Presenting candidates to clients 5× faster at Darize')
-    expect(container.textContent).toContain('fit into one day instead of five')
+    expect(headings).toContain('Presenting candidates to clients 5× faster')
+    expect(container.textContent).toContain('from 5 days to 1, within the client’s 24-hour window')
     expect(headings).toContain('Self Invoicing Platform')
   })
 

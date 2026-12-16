@@ -28,7 +28,8 @@ under a subdirectory.
 An illustrated workspace with one interactive testimonials board. The Falck, ZONE and 7N case studies come
 from the supplied personal website; Rossmann and MyDarize use supplied project
 details and designs. Unverified estimated metrics are
-omitted; the supplied 70% adoption figure and safeguard passage are confirmed.
+omitted; the myDarize figures (5 days to 1, 40 to 5 minutes, 60% of lost
+requests) were supplied by the owner.
 Selected testimonials are included; some LinkedIn links are pending.
 
 The approved technical plan and backlog are in `docs/`.
