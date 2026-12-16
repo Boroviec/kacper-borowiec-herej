@@ -60,7 +60,7 @@ export const projects: PortfolioProject[] = [
     title: 'Darize',
     label: 'Product Owner & Senior UX Designer · 7N / Darize · 2019 – present',
     summary: 'Product ownership of two internal products serving 1,600 consultants and dozens of recruitment professionals, delivered with a six-person cross-functional team.',
-    image: { src: mydarizeSplash, alt: '“5× faster to the client”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
+    image: { src: mydarizeSplash, alt: '“5× faster candidate delivery”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
     highlights: [
       'Progressed from UX Designer to Product Owner of My7N and AgentHub, managing roadmap, prioritisation, backlog and delivery for a six-person cross-functional team.',
       'Owned products serving 1,600 consultants and dozens of recruitment professionals, supporting recruitment workflows and tens of thousands of candidate profiles.',

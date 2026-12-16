@@ -142,7 +142,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   mydarize: {
     title: 'Presenting candidates to clients 5× faster',
     role: 'Product Owner & Product Designer · myDarize',
-    hero: { src: mydarizeSplash, alt: '“5× faster to the client”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
+    hero: { src: mydarizeSplash, alt: '“5× faster candidate delivery”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
     sections: [
       {
         phase: 'Problem', title: 'Clients expect a CV within 24 hours',
