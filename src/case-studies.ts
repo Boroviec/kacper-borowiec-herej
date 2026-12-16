@@ -52,7 +52,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
     title: 'From first scaffold to live in a day: building Life Calendar with AI coding agents',
     role: 'Kacper Borowiec-Herej — Product owner and builder, independent project · December 2026',
     live: { href: lifeCalendarViewUrl, label: 'Open the calendar (view only)' },
-    hero: { src: calendarHero, alt: '“Scaffold to live in one day”: a smiling robot with a tiny heatmap on its chest, the Life Calendar year view (January to August) with days shaded teal by how much was logged, and a “Live and in daily use” badge' },
+    hero: { src: calendarHero, alt: '“Scaffold to live in one day”: a robot with a code symbol on its screen and a tiny heatmap on its chest, the Life Calendar year view (January to August) with days shaded teal by how much was logged, and a “Live and in daily use” badge' },
     sections: [
       {
         phase: 'Problem', title: 'A year of small habits, with nowhere to see them',
@@ -84,7 +84,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   rossmann: {
     title: 'Giving loyal customers more, without reinventing store workflows',
     role: 'UX / Product Designer — Rossmann · 2023',
-    hero: { src: rossmannHero, alt: '“Gifts for loyal customers”: a smiling gift box with sparkles and three Rossmann phone screens for identifying a customer, confirming a gift and choosing from the gift list' },
+    hero: { src: rossmannHero, alt: '“Gifts for loyal customers”: a gift box with sparkles and three Rossmann phone screens for identifying a customer, confirming a gift and choosing from the gift list' },
     sections: [
       {
         phase: 'Problem', title: 'A simple gift, a complex operation',
@@ -142,7 +142,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   mydarize: {
     title: 'Presenting candidates to clients 5× faster',
     role: 'Product Owner & Product Designer · myDarize',
-    hero: { src: mydarizeSplash, alt: '“5× faster candidate delivery”: a smiling calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
+    hero: { src: mydarizeSplash, alt: '“5× faster candidate delivery”: a calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
     sections: [
       {
         phase: 'Problem', title: 'Clients expect a CV within 24 hours',
@@ -177,7 +177,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   falk: {
     title: 'Uber for Ambulance',
     role: 'UX Designer — Falck Private Ambulance Services · 2022',
-    hero: { src: falckHero, alt: '“Uber for Ambulance”: a smiling ambulance and three Falck app screens for bookings, live driver tracking and ride feedback' },
+    hero: { src: falckHero, alt: '“Uber for Ambulance”: an ambulance and three Falck app screens for bookings, live driver tracking and ride feedback' },
     prototype: 'https://www.figma.com/proto/eqGwTOs6WdPwMSsl6l4v1u/Falk-Prototype?kind=proto&node-id=1-1972&scaling=min-zoom',
     sections: [
       {
@@ -233,7 +233,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   'time-reporting': {
     title: 'Self Invoicing Platform',
     role: 'Senior UX Designer — 7N Consulting · 2021 – present',
-    hero: { src: sevenHero, alt: '“Self invoicing platform”: a smiling receipt with a paid tick and three 7N screens for monthly reports, hours and expenses, and the invoice summary' },
+    hero: { src: sevenHero, alt: '“Self invoicing platform”: a receipt with a paid tick and three 7N screens for monthly reports, hours and expenses, and the invoice summary' },
     sections: [
       {
         phase: 'Problem', title: 'Finance was drowning in manual invoices',
