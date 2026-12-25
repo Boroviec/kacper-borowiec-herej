@@ -1,25 +1,23 @@
 {
   "name": "Kacper Borowiec-Herej",
   "title": "Senior Product Designer",
-  "tagline": "Product discovery · Working prototypes · AI-assisted product development",
+  "tagline": "Internal tools · Discovery workshops · AI-assisted prototypes",
   "location": "Warsaw, Poland",
   "email": "kacperborowiec@gmail.com",
   "linkedin": "https://www.linkedin.com/in/kacperborowiec/",
   "website": "https://kacperborowiecherej.com",
-  "summary": "I turn unclear business problems into products people use. I run the workshop, frame the problem, prototype a solution and test it with users. I have designed digital products since 2014, mostly internal tools and complex business software, and I now use AI tools to turn concepts into working software.",
+  "summary": "I turn messy business processes into tools people use. I bring the right people together, find the real problem, prototype a solution and test it with users. I have designed digital products since 2014, including tools for recruitment, finance, retail and healthcare, and I now use AI to get from idea to working software faster.",
   "jobs": [
     {
       "company": "7N / Darize",
       "role": "Senior Product Designer & Product Owner",
       "dates": "Feb 2019 – Present",
       "bullets": [
-        "Helped deliver AI-supported CV processing that made candidate preparation about 5× faster.",
-        "Designed and evolved two internal products serving about 1,600 consultants and dozens of recruitment professionals.",
-        "Introduced self-service password reset, cutting all support tickets by about 30%.",
-        "Designed self-service invoicing and internal ticketing to replace manual, error-prone work.",
-        "Led stakeholder interviews and discovery to find high-impact opportunities across recruitment, finance and internal operations.",
-        "Helped establish an AI-supported workflow from Figma design to developer-reviewed code.",
-        "Progressed from UX design into product ownership, coordinating a cross-functional team of about six."
+        "Preparing candidate CVs by hand slowed recruitment down. Helped deliver AI-supported processing that turns incoming CVs into recruiter-ready profiles, making preparation about 5× faster.",
+        "Password recovery created repetitive support work. Introduced self-service reset, cutting all support tickets by about 30%.",
+        "Finance and internal requests relied on manual, error-prone work. Designed self-service invoicing and internal ticketing to replace it.",
+        "Progressed from UX design into ownership of two internal products serving about 1,600 consultants and dozens of recruitment professionals: discovery, roadmap, priorities and delivery with a cross-functional team of about six.",
+        "Facilitated the team’s adoption of AI and helped establish a workflow from Figma design to tested, developer-reviewed code."
       ]
     },
     {
@@ -27,8 +25,7 @@
       "role": "Product Designer",
       "dates": "2023",
       "bullets": [
-        "Designed a promotional gift management system integrated with checkout, which supported the distribution of hundreds of thousands of gifts across Poland.",
-        "Conducted in-store research, defined requirements and aligned data flows and edge cases across teams in a two-month engagement."
+        "Researched in stores, defined requirements and designed a promotional gift system integrated with checkout, in a two-month engagement. It supported the distribution of hundreds of thousands of gifts across Poland."
       ]
     },
     {
@@ -36,8 +33,7 @@
       "role": "Product Designer",
       "dates": "2022",
       "bullets": [
-        "Facilitated discovery through stakeholder workshops, requirements gathering, prototyping and usability testing.",
-        "Designed a patient-facing app concept for booking and managing medical transport, and handed over validated designs to engineering."
+        "Ran stakeholder workshops, prototyped and user-tested an app concept for booking and managing medical transport, then handed over validated designs to engineering."
       ]
     },
     {
@@ -45,7 +41,7 @@
       "role": "UX Designer",
       "dates": "May 2018 – Jan 2019",
       "bullets": [
-        "Worked in a discovery team turning product ideas into concepts for rapid market validation and iteration."
+        "Turned product ideas into concepts in a discovery team, for rapid market validation and iteration."
       ]
     },
     {
@@ -53,8 +49,7 @@
       "role": "UX Designer",
       "dates": "Jan 2016 – May 2018",
       "bullets": [
-        "Audited enterprise products, validated a new visual language and worked with developers on a coded design system used by teams rebuilding legacy applications.",
-        "Designed features for enterprise pricing software and improved stock management workflows through structured usability testing."
+        "Improved enterprise pricing and stock management tools through usability testing, and worked with developers on a coded design system."
       ]
     },
     {
@@ -62,7 +57,7 @@
       "role": "UX Designer",
       "dates": "Jan 2015 – Jan 2016",
       "bullets": [
-        "Translated business requirements into UX solutions, ran moderated usability tests and iterated on mobile and web prototypes."
+        "Turned business requirements into mobile and web prototypes, and improved them through moderated usability tests."
       ]
     },
     {
@@ -70,7 +65,7 @@
       "role": "Junior UX Designer",
       "dates": "Aug 2014 – Dec 2014",
       "bullets": [
-        "Created information architecture, storyboards, wireframes, personas and UI flows."
+        "Created information architecture, wireframes, personas and UI flows."
       ]
     },
     {
@@ -78,7 +73,7 @@
       "role": "Junior Service Designer",
       "dates": "2010 – 2013",
       "bullets": [
-        "Conducted consumer research and competitive analysis; designed brands, products and services."
+        "Conducted consumer research and designed brands, products and services."
       ]
     }
   ],
@@ -88,22 +83,22 @@
       "description": "Website design and AI-assisted development",
       "website": "ctmalachit.pl",
       "bullets": [
-        "Built and launched a multi-page website for a psychotherapy practice, with service pages, specialist profiles, pricing and booking links."
+        "Built and launched a multi-page website for a psychotherapy practice."
       ]
     }
   ],
   "skills": [
     {
-      "name": "Discovery and validation",
-      "items": "workshops, problem framing, user research, service design, usability testing"
+      "name": "Discovery",
+      "items": "workshop facilitation, problem framing, user research, usability testing"
     },
     {
       "name": "Design and building",
-      "items": "prototyping, information architecture, workflow design, design systems, LLM-assisted coding, HTML/CSS"
+      "items": "workflow design, prototyping, AI-assisted coding, HTML/CSS"
     },
     {
       "name": "Tools",
-      "items": "Figma, Claude, ChatGPT, Codex, Cursor, GitHub, Jira, Confluence"
+      "items": "Figma, Claude, Cursor, Codex, GitHub, Jira"
     }
   ],
   "education": [
