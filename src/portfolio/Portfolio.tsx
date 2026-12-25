@@ -87,45 +87,12 @@ function GlassesPortrait() {
   )
 }
 
-// The first (primary) role holds longer than the others.
-const ROLE_HOLD = { first: 3500, other: 1800 }
-
-function RoleTitle() {
-  const [motion] = useState(() => typeof window.matchMedia !== 'function' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [{ index, previous }, setRole] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null })
-  const words = profile.roleWords
-  useEffect(() => {
-    if (!motion) return
-    const timer = window.setTimeout(
-      () => setRole({ index: (index + 1) % words.length, previous: index }),
-      index === 0 ? ROLE_HOLD.first : ROLE_HOLD.other,
-    )
-    return () => window.clearTimeout(timer)
-  }, [motion, index, words.length])
-  const entering = previous === null ? '' : ' role-enter'
-  return (
-    <h1>
-      {profile.name}
-      <span className="role">
-        <span className="visually-hidden">{profile.role}</span>
-        <span aria-hidden="true">
-          Product{' '}
-          <span className="role-slot">
-            <span key={`in-${index}`} className={`role-word${entering}`}>{words[index]}</span>
-            {previous !== null && <span key={`out-${previous}-${index}`} className="role-exit">{words[previous]}</span>}
-          </span>
-        </span>
-      </span>
-    </h1>
-  )
-}
-
 function Home({ posts }: { posts: Post[] }) {
   return (
     <>
       <section className="container intro">
         <div>
-          <RoleTitle />
+          <h1>{profile.name} <span className="role">{profile.role}</span></h1>
           <p className="lead">{profile.intro}</p>
           <a className="button" href={profile.cv.href} download={profile.cv.filename}>Download CV</a>
         </div>

@@ -19,8 +19,6 @@ import workspace from '../assets/workspace-drawing.webp'
 export const profile = {
   name: cv.name,
   role: cv.title,
-  // Homepage title cycles through these after "Product"; the first is the default.
-  roleWords: ['Designer', 'Owner', 'Vibe Coder'],
   intro: cv.summary,
   portrait,
   // "Fix the glasses" cycles through these AI-edited portraits; only the glasses differ.
