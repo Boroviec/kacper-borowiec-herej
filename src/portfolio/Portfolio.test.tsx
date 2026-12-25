@@ -31,7 +31,7 @@ describe('portfolio', () => {
 
   it('shows positioning, CV download and links to projects and the workspace', () => {
     render('/')
-    expect(container.querySelector('h1')?.textContent).toBe(`${master.name} Senior Product Designer`)
+    expect(container.querySelector('h1')?.textContent).toContain(master.title)
     expect(container.textContent).toContain(master.summary)
     const cv = link('Download CV')!
     expect(cv.getAttribute('href')).toMatch(/\.pdf$/)
@@ -44,6 +44,44 @@ describe('portfolio', () => {
     expect(vibe?.nextElementSibling?.querySelector('h3')?.textContent).toBe('Life Calendar')
     expect(link('Workspace')?.getAttribute('href')).toBe('/interactive/')
     expect(link('Blog')).toBeUndefined()
+  })
+
+  it('cycles the role after Product and keeps a stable accessible name', () => {
+    vi.useFakeTimers()
+    try {
+      render('/')
+      const h1 = container.querySelector('h1')!
+      const word = () => container.querySelector('.role-word')?.textContent
+      expect(word()).toBe('Designer')
+      expect(h1.querySelector('.visually-hidden')?.textContent).toBe('Senior Product Designer')
+      act(() => vi.advanceTimersByTime(3400))
+      expect(word()).toBe('Designer')
+      act(() => vi.advanceTimersByTime(100))
+      expect(word()).toBe('Manager')
+      expect(container.querySelector('.role-exit')?.textContent).toBe('Designer')
+      for (const next of ['Owner', 'Builder', 'Designer']) {
+        act(() => vi.advanceTimersByTime(1800))
+        expect(word()).toBe(next)
+      }
+      expect(h1.querySelector('.visually-hidden')?.textContent).toBe('Senior Product Designer')
+      expect(h1.querySelector('.role-slot')?.closest('[aria-hidden="true"]')).not.toBeNull()
+      expect(document.title).toBe(`${master.name} — Senior Product Designer`)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('shows a static role when reduced motion is preferred', () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }))
+    try {
+      render('/')
+      act(() => vi.advanceTimersByTime(6000))
+      expect(container.querySelector('.role-word')?.textContent).toBe('Designer')
+      expect(container.querySelector('.role-exit')).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('cuts immediately on consecutive clicks and loops back to the original portrait', () => {
