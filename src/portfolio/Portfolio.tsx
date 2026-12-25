@@ -89,30 +89,35 @@ function GlassesPortrait() {
 
 // The first (primary) role holds longer than the others.
 const ROLE_HOLD = { first: 3500, other: 1800 }
+// After this many full rounds the title settles on the first role until the next page load.
+const ROLE_ROUNDS = 2
 
 function RoleTitle() {
   const [motion] = useState(() => typeof window.matchMedia !== 'function' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [{ index, previous }, setRole] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null })
+  const [step, setStep] = useState(0)
   const words = profile.roleWords
+  const index = step % words.length
+  const settled = step >= words.length * ROLE_ROUNDS
   useEffect(() => {
-    if (!motion) return
+    if (!motion || settled) return
     const timer = window.setTimeout(
-      () => setRole({ index: (index + 1) % words.length, previous: index }),
+      () => setStep(step + 1),
       index === 0 ? ROLE_HOLD.first : ROLE_HOLD.other,
     )
     return () => window.clearTimeout(timer)
-  }, [motion, index, words.length])
-  const entering = previous === null ? '' : ' role-enter'
+  }, [motion, settled, step, index])
+  const entering = step === 0 ? '' : ' role-enter'
+  const nameBreak = profile.name.lastIndexOf(' ') + 1
   return (
     <h1>
-      {profile.name}{' '}
+      {profile.name.slice(0, nameBreak)}<span className="surname">{profile.name.slice(nameBreak)}</span>{' '}
       <span className="role">
         <span className="visually-hidden">{profile.role}</span>
         <span aria-hidden="true">
           Product{' '}
           <span className="role-slot">
-            <span key={`in-${index}`} className={`role-word${entering}`}>{words[index]}</span>
-            {previous !== null && <span key={`out-${previous}-${index}`} className="role-exit">{words[previous]}</span>}
+            <span key={`in-${step}`} className={`role-word${entering}`}>{words[index]}</span>
+            {step > 0 && <span key={`out-${step}`} className="role-exit">{words[(step - 1) % words.length]}</span>}
           </span>
         </span>
       </span>

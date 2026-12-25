@@ -35,6 +35,7 @@ h2 a:hover, h3 a:hover { color: var(--accent); text-decoration: underline; }
 
 .intro { display: grid; gap: 2rem; padding-block: 3rem; align-items: center; }
 .intro h1 { font-size: clamp(1.75rem, 8.5vw, 3.75rem); }
+.surname { display: inline-block; }
 .intro h1 .role { display: block; font-weight: 400; white-space: nowrap; }
 .role-slot { position: relative; display: inline-block; vertical-align: bottom; clip-path: inset(0 -100vw); }
 .role-word { display: inline-block; }
