@@ -19,7 +19,7 @@ import workspace from '../assets/workspace-drawing.webp'
 export const profile = {
   name: cv.name,
   role: cv.title,
-  // Homepage title cycles through these after "Product"; the first is the default.
+  // Homepage title cycles through these after "Product", then settles on the first.
   roleWords: ['Designer', 'Manager', 'Owner', 'Builder'],
   intro: cv.summary,
   portrait,

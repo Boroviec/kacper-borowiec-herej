@@ -71,6 +71,26 @@ describe('portfolio', () => {
     }
   })
 
+  it('settles on the first role after two rounds and leaves no timer running', () => {
+    vi.useFakeTimers()
+    try {
+      render('/')
+      const word = () => container.querySelector('.role-word')?.textContent
+      const shown = [word()]
+      for (const hold of [3500, 1800, 1800, 1800, 3500, 1800, 1800, 1800]) {
+        expect(vi.getTimerCount()).toBe(1)
+        act(() => vi.advanceTimersByTime(hold))
+        shown.push(word())
+      }
+      expect(shown).toEqual(['Designer', 'Manager', 'Owner', 'Builder', 'Designer', 'Manager', 'Owner', 'Builder', 'Designer'])
+      expect(vi.getTimerCount()).toBe(0)
+      act(() => vi.advanceTimersByTime(60_000))
+      expect(word()).toBe('Designer')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('shows a static role when reduced motion is preferred', () => {
     vi.useFakeTimers()
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }))
