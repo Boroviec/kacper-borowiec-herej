@@ -19,6 +19,8 @@ import workspace from '../assets/workspace-drawing.webp'
 export const profile = {
   name: cv.name,
   role: cv.title,
+  // Homepage title cycles through these after "Product"; the first is the default.
+  roleWords: ['Designer', 'Manager', 'Owner', 'Builder'],
   intro: cv.summary,
   portrait,
   // "Fix the glasses" cycles through these AI-edited portraits; only the glasses differ.
@@ -63,7 +65,7 @@ export const projects: PortfolioProject[] = [
     slug: 'darize',
     title: 'Darize',
     label: `${sevenN.role} · ${sevenN.company} · ${sevenN.dates}`,
-    summary: 'Design and product ownership of two internal products serving about 1,600 consultants and dozens of recruitment professionals.',
+    summary: 'Design and product ownership of two internal products, covering AI-supported CV processing, self-service invoicing and internal ticketing.',
     image: { src: mydarizeSplash, alt: '“5× faster candidate delivery”: a calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
     highlights: sevenN.bullets,
     studies: ['mydarize', 'time-reporting'],

@@ -1,12 +1,12 @@
 {
   "name": "Kacper Borowiec-Herej",
   "title": "Senior Product Designer",
-  "tagline": "Internal tools · Discovery workshops · AI-assisted prototypes",
+  "tagline": "Complex products · End-to-end design · AI-assisted prototyping",
   "location": "Warsaw, Poland",
   "email": "kacperborowiec@gmail.com",
   "linkedin": "https://www.linkedin.com/in/kacperborowiec/",
   "website": "https://kacperborowiecherej.com",
-  "summary": "I turn messy business processes into tools people use. I bring the right people together, find the real problem, prototype a solution and test it with users. I have designed digital products since 2014, including tools for recruitment, finance, retail and healthcare, and I now use AI to get from idea to working software faster.",
+  "summary": "I make complex products simple to use. I design end to end, from discovery workshops and user research to tested prototypes and developer handover. I have designed digital products since 2014, including business software for recruitment, finance and retail, and I use AI tools to get from idea to working prototype faster.",
   "jobs": [
     {
       "company": "7N / Darize",
@@ -94,7 +94,7 @@
     },
     {
       "name": "Design and building",
-      "items": "workflow design, prototyping, AI-assisted coding, HTML/CSS"
+      "items": "end-to-end product design, prototyping, design systems, AI-assisted coding, HTML/CSS"
     },
     {
       "name": "Tools",
