@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import cv from './cv/cv.json'
 
 export default defineConfig(({ mode }) => {
   const base = loadEnv(mode, '.', 'VITE_').VITE_BASE_PATH || '/'
@@ -9,6 +10,12 @@ export default defineConfig(({ mode }) => {
     define: { 'import.meta.env.VITE_ROOM_BASE': JSON.stringify(mode === 'test' ? base : `${base}interactive/`) },
     build: { rollupOptions: { input: { main: 'index.html', interactive: 'interactive/index.html' } } },
     plugins: [react(), {
+      name: 'cv-metadata',
+      transformIndexHtml: (html: string) => html
+        .replaceAll('%CV_NAME%', cv.name)
+        .replaceAll('%CV_TITLE%', cv.title)
+        .replaceAll('%CV_TAGLINE%', cv.tagline),
+    }, {
       name: 'interactive-dev-fallback',
       configureServer(server) {
         const room = `${base}interactive/`

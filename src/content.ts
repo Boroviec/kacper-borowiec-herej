@@ -23,21 +23,21 @@ export const projects = {
     name: 'Falck',
     logo: falckLogo,
     subtitle: 'Uber for Ambulance',
-    description: 'UX Designer · 2022',
+    description: 'Product Designer · 2022',
     paragraphs: [],
   },
   mydarize: {
     name: 'MyDarize',
     logo: darizeLogo,
     subtitle: 'Consultant attraction/retention platform',
-    description: 'Product Owner & Product Designer',
+    description: 'Senior Product Designer & Product Owner',
     paragraphs: [],
   },
   rossmann: {
     name: 'Rossmann',
     logo: rossmannLogo,
     subtitle: 'Loyalty gift management',
-    description: 'UX / Product Designer · 2023',
+    description: 'Product Designer · 2023',
     paragraphs: [],
   },
   zone: {
@@ -58,7 +58,7 @@ export const projects = {
     name: '7N',
     logo: null,
     subtitle: 'Time reporting & self-invoicing',
-    description: 'Senior UX Designer · 2021 – present',
+    description: 'Senior Product Designer · 2021 – present',
     paragraphs: [],
   },
 } as const

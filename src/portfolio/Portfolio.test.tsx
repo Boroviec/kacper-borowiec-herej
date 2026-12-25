@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Portfolio, pageFromPath } from './Portfolio'
 import { lifeCalendarViewUrl } from './data'
 import type { Post } from './data'
+import master from '../../cv/cv.json'
 
 const post: Post = { slug: 'first', title: 'First post', date: '2026-12-09', summary: 'Summary', paragraphs: ['Body'] }
 
@@ -30,10 +31,11 @@ describe('portfolio', () => {
 
   it('shows positioning, CV download and links to projects and the workspace', () => {
     render('/')
-    expect(container.querySelector('h1')?.textContent).toContain('Product Manager')
+    expect(container.querySelector('h1')?.textContent).toBe(`${master.name} Senior Product Designer`)
+    expect(container.textContent).toContain(master.summary)
     const cv = link('Download CV')!
     expect(cv.getAttribute('href')).toMatch(/\.pdf$/)
-    expect(cv.hasAttribute('download')).toBe(true)
+    expect(cv.getAttribute('download')).toBe('Kacper_Borowiec-Herej_Senior_Product_Designer.pdf')
     expect(link('Darize')?.getAttribute('href')).toBe('/projects/darize')
     const projectTitles = Array.from(container.querySelectorAll('#projects .project-row h3')).map((h) => h.textContent)
     expect(projectTitles).toEqual(['Darize', 'Rossmann', 'Falck'])
@@ -42,40 +44,6 @@ describe('portfolio', () => {
     expect(vibe?.nextElementSibling?.querySelector('h3')?.textContent).toBe('Life Calendar')
     expect(link('Workspace')?.getAttribute('href')).toBe('/interactive/')
     expect(link('Blog')).toBeUndefined()
-  })
-
-  it('cycles the role after Product and keeps a stable accessible name', () => {
-    vi.useFakeTimers()
-    try {
-      render('/')
-      const h1 = container.querySelector('h1')!
-      const word = () => container.querySelector('.role-word')?.textContent
-      expect(word()).toBe('Manager')
-      expect(h1.querySelector('.visually-hidden')?.textContent).toBe('Product Manager')
-      act(() => vi.advanceTimersByTime(3400))
-      expect(word()).toBe('Manager')
-      act(() => vi.advanceTimersByTime(100))
-      expect(word()).toBe('Vibe Coder')
-      expect(container.querySelector('.role-exit')?.textContent).toBe('Manager')
-      act(() => vi.advanceTimersByTime(1800))
-      expect(word()).toBe('Designer')
-      act(() => vi.advanceTimersByTime(1800))
-      expect(word()).toBe('Manager')
-    } finally {
-      vi.useRealTimers()
-    }
-  })
-
-  it('shows a static role when reduced motion is preferred', () => {
-    vi.useFakeTimers()
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }))
-    try {
-      render('/')
-      act(() => vi.advanceTimersByTime(6000))
-      expect(container.querySelector('.role-word')?.textContent).toBe('Manager')
-    } finally {
-      vi.useRealTimers()
-    }
   })
 
   it('cuts immediately on consecutive clicks and loops back to the original portrait', () => {
@@ -116,6 +84,15 @@ describe('portfolio', () => {
     expect(headings).toContain('Presenting candidates to clients 5× faster')
     expect(container.textContent).toContain('from 5 days to 1, within the client’s 24-hour window')
     expect(headings).toContain('Self Invoicing Platform')
+  })
+
+  it.each([['darize', '7N / Darize'], ['rossmann', 'Rossmann'], ['falck', 'Falck']])('takes the %s role, dates and highlights from the master CV', (slug, company) => {
+    const job = master.jobs.find((item) => item.company === company)!
+    render(`/projects/${slug}`)
+    const label = container.querySelector('.page > .meta')?.textContent
+    expect(label).toContain(job.role)
+    expect(label).toContain(job.dates)
+    expect(Array.from(container.querySelectorAll('.summary li')).map((li) => li.textContent)).toEqual(job.bullets)
   })
 
   it('opens every case study with its splash image', () => {

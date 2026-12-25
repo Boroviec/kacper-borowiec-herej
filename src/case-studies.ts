@@ -1,4 +1,5 @@
 import type { Project } from './content'
+import { job } from './portfolio/cv'
 import { lifeCalendarViewUrl } from './portfolio/data'
 import falckHero from './assets/case-studies/falck-splash.webp'
 import falckBookings from './assets/case-studies/falck-bookings.webp'
@@ -83,7 +84,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   },
   rossmann: {
     title: 'Giving loyal customers more, without reinventing store workflows',
-    role: 'UX / Product Designer — Rossmann · 2023',
+    role: `${job('Rossmann').role} — Rossmann · ${job('Rossmann').dates}`,
     hero: { src: rossmannHero, alt: '“Gifts for loyal customers”: a gift box with sparkles and three Rossmann phone screens for identifying a customer, confirming a gift and choosing from the gift list' },
     sections: [
       {
@@ -92,7 +93,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
       },
       {
         phase: 'Role', title: 'Finding where the new feature belonged',
-        body: "During a short, multi-month engagement, I researched store operations and designed a gift-management feature within Rossmann's internal application. I worked with the Rossmann product owner, developers and testers across the relevant products to understand the problem, map the process and develop the designs.",
+        body: "During a two-month engagement, I researched store operations and designed a gift-management feature within Rossmann's internal application. I worked with the Rossmann product owner, developers and testers across the relevant products to understand the problem, map the process and develop the designs.",
       },
       {
         phase: 'Research', title: 'Learning how employees already worked',
@@ -141,7 +142,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   },
   mydarize: {
     title: 'Presenting candidates to clients 5× faster',
-    role: 'Product Owner & Product Designer · myDarize',
+    role: `${job('7N / Darize').role} · myDarize`,
     hero: { src: mydarizeSplash, alt: '“5× faster candidate delivery”: a calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
     sections: [
       {
@@ -176,7 +177,7 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
   },
   falk: {
     title: 'Uber for Ambulance',
-    role: 'UX Designer — Falck Private Ambulance Services · 2022',
+    role: `${job('Falck').role} — Falck Private Ambulance Services · ${job('Falck').dates}`,
     hero: { src: falckHero, alt: '“Uber for Ambulance”: an ambulance and three Falck app screens for bookings, live driver tracking and ride feedback' },
     prototype: 'https://www.figma.com/proto/eqGwTOs6WdPwMSsl6l4v1u/Falk-Prototype?kind=proto&node-id=1-1972&scaling=min-zoom',
     sections: [
@@ -226,13 +227,13 @@ export const caseStudies: Partial<Record<Project, CaseStudy>> = {
       },
       {
         phase: 'Outcome', title: 'A dev-ready mobile experience',
-        body: "Delivered a fully tested, dev-ready mobile experience that replaced a phone-operator bottleneck with a self-serve tracking app — bringing Falck's patient experience in line with modern on-demand services.",
+        body: "Handed over a validated, dev-ready design for a self-serve booking and tracking app — a concept aimed at easing the phone-operator bottleneck and bringing Falck's patient experience in line with modern on-demand services.",
       },
     ],
   },
   'time-reporting': {
     title: 'Self Invoicing Platform',
-    role: 'Senior UX Designer — 7N Consulting · 2021 – present',
+    role: 'Senior Product Designer — 7N Consulting · 2021 – present',
     hero: { src: sevenHero, alt: '“Self invoicing platform”: a receipt with a paid tick and three 7N screens for monthly reports, hours and expenses, and the invoice summary' },
     sections: [
       {
