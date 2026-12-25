@@ -16,7 +16,7 @@ const entry = (heading, meta, bullets) =>
   `<section class=job><h3>${escape(heading)}</h3><div class=role>${escape(meta)}</div><ul>${bullets.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>`
 
 const css = `
-@page{size:A4;margin:15mm 17mm}*{box-sizing:border-box}body{font:10.2pt/1.4 Lato,"Helvetica Neue",Arial,sans-serif;color:#1c1c1c;margin:0}
+@page{size:A4;margin:13mm 17mm}*{box-sizing:border-box}body{font:9.9pt/1.36 Lato,"Helvetica Neue",Arial,sans-serif;color:#1c1c1c;margin:0}
 h1{font-size:25pt;line-height:1.1;margin:0}.t{font-size:13pt;font-weight:700;text-transform:uppercase;margin:3pt 0}p{margin:0 0 3pt}
 h2{font-size:11pt;text-transform:uppercase;border-bottom:1.2pt solid #222;padding-bottom:3pt;margin:13pt 0 6pt;break-after:avoid}
 h3{font-size:11pt;margin:8pt 0 0}.role{margin-bottom:2pt}.job{break-inside:avoid}ul{margin:0;padding-left:12pt}li{margin-bottom:1.5pt}a{color:inherit;text-decoration:none}`
