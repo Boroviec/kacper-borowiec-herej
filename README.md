@@ -1,6 +1,6 @@
 # Kacper Borowiec-Herej — portfolio
 
-A Product Manager portfolio: homepage, case-study pages and an optional blog.
+A product design portfolio: homepage, case-study pages and an optional blog.
 Its layout follows the structure of the unlicensed
 [product_portfolio](https://github.com/lisafeets/product_portfolio) template as
 a reference only; no template code or assets are used. Portfolio content lives
@@ -22,6 +22,15 @@ Open the local address printed by Vite. Run `npm test` for focused interaction
 tests and `npm run build` for a production build. The build generates app-shell
 pages for direct portfolio, project and workspace routes. Set `VITE_BASE_PATH` when deploying
 under a subdirectory.
+
+## CV
+
+`cv/cv.json` is the master CV. This repository is public, so it holds only text
+meant for publication. It feeds the site's title, intro, metadata, contact links and the
+role, dates and highlights of the 7N / Darize, Rossmann and Falck pages. After editing it, run
+`npm run cv` to rebuild the downloadable PDF (needs Google Chrome; set
+`CHROME_PATH` if it is not in `/Applications`) and commit both. `npm test` fails
+when the PDF is out of date. Case-study articles stay in `src/case-studies.ts`.
 
 ## Illustrated workspace
 

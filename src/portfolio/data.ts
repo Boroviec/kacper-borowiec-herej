@@ -1,6 +1,8 @@
 import type { Project } from '../content'
 import postData from './posts.json'
-import cvPdf from '../assets/kacper-borowiec-herej-senior-product-manager-cv.pdf'
+import cv from '../../cv/cv.json'
+import { job } from './cv'
+import cvPdf from '../assets/kacper-borowiec-herej-cv.pdf'
 import portrait from '../assets/portrait.webp'
 import sunsetVisor from '../assets/glasses/sunset-visor.jpg'
 import pixelShades from '../assets/glasses/pixel-shades.jpg'
@@ -15,11 +17,11 @@ import falckHero from '../assets/case-studies/falck-splash.webp'
 import workspace from '../assets/workspace-drawing.webp'
 
 export const profile = {
-  name: 'Kacper Borowiec-Herej',
-  role: 'Product Manager',
+  name: cv.name,
+  role: cv.title,
   // Homepage title cycles through these after "Product"; the first is the default.
-  roleWords: ['Manager', 'Vibe Coder', 'Designer'],
-  intro: 'Over 12 years, I have progressed from UX research and product design into product ownership. At 7N, I took responsibility for two internal products serving 1,600 consultants and dozens of recruitment professionals, leading a six-person cross-functional team. My design background helps me connect user needs with business priorities with new AI capabilities.',
+  roleWords: ['Designer', 'Owner', 'Vibe Coder'],
+  intro: cv.summary,
   portrait,
   // "Fix the glasses" cycles through these AI-edited portraits; only the glasses differ.
   glasses: [
@@ -32,9 +34,9 @@ export const profile = {
     { src: glassesBrowline, label: 'browline glasses' },
     { src: glassesSquare, label: 'rounded-square glasses' },
   ],
-  cv: { href: cvPdf, filename: 'Kacper_Borowiec-Herej_Senior_Product_Manager.pdf' },
-  email: 'kacperborowiec@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/kacperborowiec/',
+  cv: { href: cvPdf, filename: `${cv.name} ${cv.title}.pdf`.replaceAll(' ', '_') },
+  email: cv.email,
+  linkedin: cv.linkedin,
   github: 'https://github.com/Boroviec',
 }
 
@@ -54,46 +56,36 @@ export type PortfolioProject = {
   studies?: Project[]
 }
 
+const sevenN = job('7N / Darize')
+const rossmann = job('Rossmann')
+const falck = job('Falck')
+
 export const projects: PortfolioProject[] = [
   {
     slug: 'darize',
     title: 'Darize',
-    label: 'Product Owner & Senior UX Designer · 7N / Darize · 2019 – present',
-    summary: 'Product ownership of two internal products serving 1,600 consultants and dozens of recruitment professionals, delivered with a six-person cross-functional team.',
+    label: `${sevenN.role} · ${sevenN.company} · ${sevenN.dates}`,
+    summary: 'Design and product ownership of two internal products serving about 1,600 consultants and dozens of recruitment professionals.',
     image: { src: mydarizeSplash, alt: '“5× faster candidate delivery”: a calendar with four days crossed out and one ticked, the myDarize Parse CV dialog, a finished CV card and a “Ready for the client” badge, with the subtitle “Five days to one with automatic AI CV parsing”' },
-    highlights: [
-      'Progressed from UX Designer to Product Owner of My7N and AgentHub, managing roadmap, prioritisation, backlog and delivery for a six-person cross-functional team.',
-      'Owned products serving 1,600 consultants and dozens of recruitment professionals, supporting recruitment workflows and tens of thousands of candidate profiles.',
-      'Led stakeholder interviews and discovery to identify high-impact opportunities across recruitment, finance and internal operations.',
-      'Defined and designed automatic AI CV parsing (OCR plus an OpenAI model) for new consultants; presenting a candidate went from five days to one, within the client’s 24-hour window, and hands-on CV work from 40 minutes to 5.',
-      'Facilitated team experimentation with AI and its adoption in everyday product development.',
-    ],
+    highlights: sevenN.bullets,
     studies: ['mydarize', 'time-reporting'],
   },
   {
     slug: 'rossmann',
     title: 'Rossmann',
-    label: 'UX / Product Designer · 2023',
+    label: `${rossmann.role} · ${rossmann.dates}`,
     summary: 'Turned a loyalty-gift campaign across Poland into an internal store tool integrated with point-of-sale systems.',
     image: { src: rossmannHero, alt: '“Gifts for loyal customers”: a gift box with sparkles and three Rossmann phone screens for identifying a customer, confirming a gift and choosing from the gift list' },
-    highlights: [
-      'Defined requirements, conducted in-store research and designed an internal promotional gift management platform integrated with point-of-sale systems during a two-month engagement.',
-      'Aligned data flows and edge cases across teams.',
-      'The platform supported distribution of hundreds of thousands of promotional gifts across Poland.',
-    ],
+    highlights: rossmann.bullets,
     studies: ['rossmann'],
   },
   {
     slug: 'falck',
     title: 'Falck',
-    label: 'Product Designer · 2022',
+    label: `${falck.role} · ${falck.dates}`,
     summary: 'A patient-facing mobile app concept for booking and tracking medical transport, aiming to reduce calls to the call centre.',
     image: { src: falckHero, alt: '“Uber for Ambulance”: an ambulance and three Falck app screens for bookings, live driver tracking and ride feedback' },
-    highlights: [
-      'Facilitated product discovery through stakeholder workshops, requirements gathering, prototyping and usability testing.',
-      'Designed a patient-facing mobile app concept for booking and managing medical transportation to hospitals, aiming to reduce the need to contact the call centre.',
-      'Prepared validated designs for engineering handover.',
-    ],
+    highlights: falck.bullets,
     studies: ['falk'],
   },
 ]
